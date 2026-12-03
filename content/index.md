@@ -1,5 +1,5 @@
 ---
-title: Isopink
+title: Lorem ipsum
 ---
 
 <!-- posts:start -->
