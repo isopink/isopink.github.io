@@ -65,6 +65,9 @@ plugins:
     enabled: false
   - source: "@quartz-community/footer"
     enabled: false
+  # 링크 미리보기 이미지: 자동 생성 대신 quartz/static/og-image.png 하나만 사용
+  - source: "@quartz-community/og-image"
+    enabled: false
 layout:
   # 좌/우 사이드바 없는 한 단 레이아웃
   byPageType:

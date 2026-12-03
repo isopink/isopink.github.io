@@ -115,6 +115,20 @@ lines.push(END, "");
 const block = lines.join("\n");
 
 let index = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf8") : "";
+
+// index.md에 제목/설명이 없으면 채움 (링크 미리보기 제목이 "index"로 나오는 것 방지)
+{
+  const cfgP = path.join(path.dirname(path.resolve(root)), "quartz.config.yaml");
+  const cfgTitle = fs.existsSync(cfgP)
+    ? ((fs.readFileSync(cfgP, "utf8").match(/^\s*pageTitle:\s*(.*)$/m) || [])[1] || "").trim().replace(/^["']|["']$/g, "")
+    : "";
+  const { fm, body } = splitFrontmatter(index);
+  let lines = fm ? fm.split(/\r?\n/) : [];
+  const t = fmValue(fm, "title") || cfgTitle || "Home";
+  if (!fmValue(fm, "title")) lines = lines.filter((l) => !/^title\s*:/i.test(l)).concat(`title: ${JSON.stringify(t)}`);
+  if (!fmValue(fm, "description")) lines = lines.filter((l) => !/^description\s*:/i.test(l)).concat(`description: ${JSON.stringify(t)}`);
+  index = "---\n" + lines.join("\n") + "\n---\n" + body;
+}
 const a = index.indexOf(START);
 const b = index.indexOf(END);
 if (a !== -1 && b > a) index = index.slice(0, a).replace(/\s+$/, "") + "\n\n" + index.slice(b + END.length).replace(/^\s+/, "");
