@@ -228,8 +228,19 @@ for (const file of walk(root)) {
   }
 }
 
+function toHref(rel) {
+  if (rel === "index") return "/";
+  const isIdx = /\/index$/i.test(rel);
+  const clean = isIdx ? rel.replace(/\/index$/i, "") : rel;
+  const slug = clean
+    .split("/")
+    .map((seg) => encodeURI(seg.trim().replace(/\s+/g, "-")))
+    .join("/");
+  return "/" + slug + (isIdx ? "/" : "");
+}
+
 function langToggleBlock(targetSlug, label) {
-  return `<div class="lang-toggle">\n\n[[${targetSlug}|${label}]]\n\n</div>`;
+  return `<div class="lang-toggle"><a href="${toHref(targetSlug)}">${label}</a></div>`;
 }
 
 // 각 글(사이트용 복사본)에: 언어 전환 버튼 + 맨 끝 돌아가기 링크 추가

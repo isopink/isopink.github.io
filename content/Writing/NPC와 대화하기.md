@@ -1,8 +1,4 @@
-<div class="lang-toggle">
-
-[[en/Writing/NPC와 대화하기|EN]]
-
-</div>
+<div class="lang-toggle"><a href="/en/Writing/NPC%EC%99%80-%EB%8C%80%ED%99%94%ED%95%98%EA%B8%B0">EN</a></div>
 
 한 달전, 스타트업의 CEO K와 커피챗을 나눴다. 
 

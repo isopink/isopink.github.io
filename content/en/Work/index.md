@@ -5,11 +5,7 @@ description: "W"
 
 <!-- posts:start -->
 
-<div class="lang-toggle">
-
-[[Work/index|KR]]
-
-</div>
+<div class="lang-toggle"><a href="/Work/">KR</a></div>
 
 <div class="post-list">
 

@@ -5,11 +5,7 @@ description: "W"
 
 <!-- posts:start -->
 
-<div class="lang-toggle">
-
-[[en/Writing/index|EN]]
-
-</div>
+<div class="lang-toggle"><a href="/en/Writing/">EN</a></div>
 
 <div class="post-list">
 

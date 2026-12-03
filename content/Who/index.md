@@ -5,11 +5,7 @@ description: "W"
 
 <!-- posts:start -->
 
-<div class="lang-toggle">
-
-[[en/Who/index|EN]]
-
-</div>
+<div class="lang-toggle"><a href="/en/Who/">EN</a></div>
 
 <p class="back-link"><a href="/">← 홈</a></p>
 
