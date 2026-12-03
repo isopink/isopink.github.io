@@ -1,40 +1,40 @@
 ---
-title: "Talking to an NPC"
+title: "Talking with NPCs"
 ---
 <div class="lang-toggle"><a href="/Writing/NPC%EC%99%80-%EB%8C%80%ED%99%94%ED%95%98%EA%B8%B0">KR</a></div>
 
-About a month ago, I grabbed coffee with K, a startup CEO.
+A month ago, I had a coffee chat with K, the CEO of a startup.
 
-I went without even knowing what a "coffee chat" really was—or even the name of his company.
+I went without knowing what a coffee chat was or even the name of the company.
 
-Global power shifts, Korea's future, manufacturing, AI, defense...
+We talked about global hegemony, Korea's future, manufacturing, and AI, and defense.
 
-K kept going on about stuff that sounded totally wild.
+K often rambled on about absurd things.
 
-At least, that's what I thought back then.
+That's what I thought at the time.
 
-On my way home, walking around a robotics expo,
+On my way back, while looking at a robot expo,
 
-what K said kept sticking in my head.
+K's words kept popping into my head.
 
-**What if K is actually right?**
+**What if K's words are true?**
 
 ---
 
 ![](https://www.youtube.com/watch?v=CsuXCyiSdF4)
 
-I usually try to stick with English content,
+I usually try to stay close to English,
 
-but lately I just watch it when a translated version comes out.
+but lately, I've been watching translated versions.
 
-Don't live like an NPC.. don't just coast through life..
+Don't live like an NPC... don't live passively...
 
-Be proactive.
+Let's live proactively.
 
-K kept popping back into my head.
+K kept coming to mind.
 
-Predictable answers, canned reactions, boring small talk.
+Expected answers, predictable reactions, boring conversations.
 
-Yeah—K was definitely talking to an NPC that day.
+K must have talked with NPCs that day.
 
 <p class="back-link"><a href="/en/Writing/">← Writing</a></p>

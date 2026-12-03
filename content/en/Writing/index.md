@@ -15,15 +15,15 @@ description: "W"
 
 - [[en/Writing/쓰나미에서 살아남는법|How to Survive a Tsunami]]
 
-- [[en/Writing/친절하자|Be Kind]]
+- [[en/Writing/친절하자|Let's Be Kind]]
 
-- [[en/Writing/NPC와 대화하기|Talking to an NPC]]
+- [[en/Writing/NPC와 대화하기|Talking with NPCs]]
 
 - [[en/Writing/세대를 넘겨주다|Passing Down Generations]]
 
 - [[en/Writing/1원칙 사고|Principle Thinking]]
 
-- [[en/Writing/모두의 창업|Startups for Everyone]]
+- [[en/Writing/모두의 창업|Everyone's Startup]]
 
 </div>
 

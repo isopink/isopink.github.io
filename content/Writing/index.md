@@ -9,9 +9,9 @@ description: "W"
 
 <div class="post-list">
 
-- [[Writing/건축학과에서 배운 것|건축학과에서 배운 것]]
+- [[Writing/천을귀인 시리즈 1|천을귀인 시리즈 1]]
 
-- [[Writing/천을귀인|천을귀인]]
+- [[Writing/건축학과에서 배운 것|건축학과에서 배운 것]]
 
 - [[Writing/쓰나미에서 살아남는법|쓰나미에서 살아남는법]]
 
