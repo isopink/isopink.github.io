@@ -9,9 +9,15 @@ description: "W"
 
 <div class="post-list">
 
-- [[en/Writing/건축학과에서 배운 것|Lessons Learned in Architecture School]]
+- [[en/Writing/천을귀인 시리즈 4|Series 4 of Cheon-eul-gwi-in]]
 
-- [[en/Writing/천을귀인|The Amazing People]]
+- [[en/Writing/천을귀인 시리즈 3|The Cheon-eul-gwi-in Series 3]]
+
+- [[en/Writing/천을귀인 시리즈 2|The Cheonulgwine Series 2]]
+
+- [[en/Writing/천을귀인 시리즈 1|The Cheonul Gwiin Series 1]]
+
+- [[en/Writing/건축학과에서 배운 것|Lessons Learned in Architecture School]]
 
 - [[en/Writing/쓰나미에서 살아남는법|How to Survive a Tsunami]]
 
