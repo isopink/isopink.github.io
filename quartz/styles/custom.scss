@@ -210,9 +210,12 @@ body[data-slug="index"] {
   }
 
   main.full-width,
-  article {
+  article,
+  article > .markdown-preview-view,
+  article .el-nav {
     flex: 1 1 auto;
     min-height: 0;
+    height: 100%;
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -369,18 +372,6 @@ body[data-slug="writing"] .page-header .article-title::first-letter {
   body[data-slug="index"] {
     .page-header header {
       padding: 1rem 1.375rem;
-    }
-
-    .home-nav {
-      grid-template-columns: 1fr;
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-
-      a.home-half:first-child,
-      a.home-half.internal:first-child,
-      a.home-half.external:first-child {
-        border-right: none;
-        border-bottom: 1px solid var(--lightgray);
-      }
     }
   }
 
