@@ -1,10 +1,10 @@
----
-title: Lorem Ipsum
----
+
 
 <!-- posts:start -->
 
 <div class="post-list">
+
+- [[바나나를 찾아라|바나나를 찾아라]] <time>2026-12-03</time>
 
 - [[NPC와 대화하기|NPC와 대화하기]] <time>2026-12-03</time>
 
@@ -14,7 +14,7 @@ title: Lorem Ipsum
 
 - [[세대를 넘겨주다|세대를 넘겨주다]] <time>2026-12-03</time>
 
-- [[First Principle|First Principle]] <time>2026-12-03</time>
+- [[1원칙 사고|1원칙 사고]] <time>2026-12-03</time>
 
 </div>
 
