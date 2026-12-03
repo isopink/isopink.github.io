@@ -123,7 +123,7 @@ article .back-link {
 
 // 본문
 article {
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.8;
   color: var(--darkgray);
 
@@ -353,21 +353,21 @@ body[data-slug="en/writing"] .page-header .article-title::first-letter {
   }
 
   .page-header .article-title {
-    font-size: 1.3rem;
-    margin-bottom: 1.75rem;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
   }
 
   article {
-    font-size: 1.0625rem;   // 17px: 명조 본문이 폰에서 편하게 읽히는 크기
-    line-height: 1.85;
+    font-size: 0.90625rem;   // ~14.5px: 모바일에서 명조 본문이 깔끔하게 읽히는 크기
+    line-height: 1.8;
 
     p {
-      margin-bottom: 1.35em;
+      margin-bottom: 1.25em;
     }
 
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.3rem; }
-    h3 { font-size: 1.15rem; }
+    h1 { font-size: 1.3rem; }
+    h2 { font-size: 1.15rem; }
+    h3 { font-size: 1.025rem; }
   }
 
   .post-list li {
@@ -377,7 +377,7 @@ body[data-slug="en/writing"] .page-header .article-title::first-letter {
       margin-bottom: 0.2rem;
 
       a {
-        font-size: 1.0625rem;
+        font-size: 0.96875rem;
       }
     }
 

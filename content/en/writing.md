@@ -13,9 +13,9 @@ description: "W"
 
 <div class="post-list">
 
-- [[en/친절에 대하여|On Kindness]]
-
 - [[en/쓰나미에서 살아남는법|How to Survive a Tsunami]]
+
+- [[en/친절에 대하여|On Kindness]]
 
 - [[en/모두의 창업|Startups for Everyone]]
 
