@@ -265,7 +265,8 @@ for (const file of walk(root)) {
     : work
       ? '<p class="back-link"><a href="/Work/">← Work</a></p>'
       : '<p class="back-link"><a href="/Writing/">← Writing</a></p>';
-  t = head + toggle + "\n\n" + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + back + "\n";
+  const cleanBody = body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD";
+  t = head + toggle + "\n\n" + cleanBody + "\n\n" + back + "\n";
   fs.writeFileSync(file, t, "utf8");
 }
 

@@ -118,6 +118,37 @@ async function translateNote(title, body) {
   return { title: parsed.title.trim(), body: parsed.body.trim() };
 }
 
+async function translateTitleOnly(title) {
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      temperature: 0.3,
+      response_format: { type: "json_object" },
+      messages: [
+        {
+          role: "system",
+          content:
+            'Translate the given Korean personal blog post title into a natural, concise English title. Return JSON: {"title": "<translated title>"}',
+        },
+        { role: "user", content: title },
+      ],
+    }),
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    throw new Error(`OpenAI API HTTP ${res.status}: ${errText.slice(0, 200)}`);
+  }
+  const data = await res.json();
+  const parsed = JSON.parse(data?.choices?.[0]?.message?.content || "{}");
+  if (typeof parsed.title !== "string") throw new Error("Unexpected JSON shape from OpenAI API");
+  return { title: parsed.title.trim(), body: "TBD" };
+}
+
 const cache = loadCache();
 let cacheDirty = false;
 const activeKeys = new Set();
@@ -131,7 +162,7 @@ for (const file of walk(siteDir)) {
   const raw = fs.readFileSync(file, "utf8");
   const { fm, body } = splitFrontmatter(raw);
   if (/^draft[ \t]*:[ \t]*true\b/mi.test(fm)) continue;
-  if (!body.trim()) continue; // 빈 초안은 건너뜀
+  if (!body.trim() && key.startsWith("who/")) continue; // 빈 Who만 건너뜀
 
   activeKeys.add(key);
   const hash = sha(raw);
@@ -167,7 +198,9 @@ let translatedCount = 0;
 for (const item of todo) {
   try {
     console.log(`[translate] ${item.rel} ...`);
-    const result = await translateNote(item.title, item.body);
+    const result = item.body.trim()
+      ? await translateNote(item.title, item.body)
+      : await translateTitleOnly(item.title);
     const finalTitle = item.key.startsWith("who/") ? "Who" : result.title;
     const fmLines = [`title: ${JSON.stringify(finalTitle)}`];
     if (item.date) fmLines.push(`date: ${JSON.stringify(item.date)}`);

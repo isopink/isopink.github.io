@@ -9,17 +9,17 @@ description: "W"
 
 <div class="post-list">
 
-- [[Writing/친절하자|친절하자]]
-
 - [[Writing/천을귀인|천을귀인]]
 
-- [[Writing/건축학과에서 배운 것|건축학과에서 배운 것]]
-
 - [[Writing/1원칙 사고|1원칙 사고]]
+
+- [[Writing/건축학과에서 배운 것|건축학과에서 배운 것]]
 
 - [[Writing/세대를 넘겨주다|세대를 넘겨주다]]
 
 - [[Writing/쓰나미에서 살아남는법|쓰나미에서 살아남는법]]
+
+- [[Writing/친절하자|친절하자]]
 
 - [[Writing/모두의 창업|모두의 창업]]
 

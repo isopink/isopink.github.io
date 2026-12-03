@@ -9,6 +9,12 @@ description: "W"
 
 <div class="post-list">
 
+- [[en/Writing/세대를 넘겨주다|Passing Down Generations]]
+
+- [[en/Writing/건축학과에서 배운 것|Lessons Learned in Architecture School]]
+
+- [[en/Writing/1원칙 사고|Principle Thinking]]
+
 - [[en/Writing/친절하자|Be Kind]]
 
 - [[en/Writing/천을귀인|The Amazing People]]
