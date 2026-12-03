@@ -36,6 +36,7 @@ article,
 
 // 가운데 좁은 한 단
 .page[data-frame="full-width"] > #quartz-body .center.full-width {
+  position: relative;
   width: 100%;
   min-width: 0;
   max-width: $col;
@@ -204,10 +205,56 @@ main.full-width .page-footer {
   }
 }
 
-// Work / Writing 섹션 제목의 W 강조
+// ── 언어 전환 버튼 (다크모드 버튼 왼쪽) ──────────
+.lang-toggle {
+  position: absolute;
+  top: 4.5rem;
+  right: calc(1.5rem + 2.25rem);
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  z-index: 10;
+
+  p {
+    margin: 0;
+    line-height: 1;
+  }
+
+  a,
+  a.internal,
+  a.external {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--gray);
+    opacity: 0.65;
+    text-decoration: none;
+    background: none;
+    transition: color 0.15s ease, opacity 0.15s ease;
+
+    &:hover {
+      color: var(--dark);
+      opacity: 1;
+    }
+  }
+}
+
+// 영어 홈에서는 article-title 숨김 (한국어 홈과 동일하게)
+body[data-slug="en/index"] .page-header .article-title {
+  display: none;
+}
+
+// Who / Work / Writing 섹션 제목의 W 강조
+body[data-slug="who"] .page-header .article-title::first-letter,
 body[data-slug="Work/index"] .page-header .article-title::first-letter,
 body[data-slug="work/index"] .page-header .article-title::first-letter,
-body[data-slug="writing"] .page-header .article-title::first-letter {
+body[data-slug="writing"] .page-header .article-title::first-letter,
+body[data-slug="en/who"] .page-header .article-title::first-letter,
+body[data-slug="en/Work/index"] .page-header .article-title::first-letter,
+body[data-slug="en/work/index"] .page-header .article-title::first-letter,
+body[data-slug="en/writing"] .page-header .article-title::first-letter {
   color: var(--w-accent);
 }
 
@@ -289,6 +336,11 @@ body[data-slug="writing"] .page-header .article-title::first-letter {
 
   .page[data-frame="full-width"] > #quartz-body .center.full-width {
     padding: 1.75rem 1.375rem 4rem;
+  }
+
+  .lang-toggle {
+    top: 1.75rem;
+    right: calc(1.375rem + 2.1rem);
   }
 
   .page-header header {

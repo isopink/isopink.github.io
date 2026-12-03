@@ -5,6 +5,12 @@ description: "W"
 
 <!-- posts:start -->
 
+<div class="lang-toggle">
+
+[[en/writing|EN]]
+
+</div>
+
 <div class="post-list">
 
 - [[쓰나미에서 살아남는법|쓰나미에서 살아남는법]]

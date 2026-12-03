@@ -131,20 +131,48 @@ function postDate(fm, file) {
 }
 
 const indexPath = path.join(root, "index.md");
-const workDir = path.join(root, "Work");
-const workIndexPath = path.join(workDir, "index.md");
+const whoPath = path.join(root, "who.md");
+const workIndexPath = path.join(root, "Work", "index.md");
 const writingIndexPath = path.join(root, "writing.md");
 
+const enIndexPath = path.join(root, "en", "index.md");
+const enWhoPath = path.join(root, "en", "who.md");
+const enWorkIndexPath = path.join(root, "en", "Work", "index.md");
+const enWritingIndexPath = path.join(root, "en", "writing.md");
+
+const GENERATED = new Set([
+  "index",
+  "who",
+  "writing",
+  "work/index",
+  "en/index",
+  "en/who",
+  "en/writing",
+  "en/work/index",
+]);
+
 function isGeneratedPage(relLower) {
-  return relLower === "index" || relLower === "writing" || relLower === "work/index";
+  return GENERATED.has(relLower);
+}
+
+function isEnRel(rel) {
+  return /^en\//i.test(rel);
+}
+
+function stripEn(rel) {
+  return rel.replace(/^en\//i, "");
 }
 
 function isWorkRel(rel) {
   return /^work\//i.test(rel);
 }
 
-const workPosts = [];
-const writingPosts = [];
+const koWorkPosts = [];
+const koWritingPosts = [];
+const enWorkPosts = [];
+const enWritingPosts = [];
+const koRelMap = new Map(); // lower -> actual rel
+const enRelMap = new Map(); // lower (without en/) -> actual rel (with en/)
 
 for (const file of walk(root)) {
   const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
@@ -156,36 +184,60 @@ for (const file of walk(root)) {
   const desc = plain(fmValue(fm, "description"));
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
   const entry = { rel, title, preview, date: postDate(fm, file) };
-  if (isWorkRel(rel)) workPosts.push(entry);
-  else writingPosts.push(entry);
+  if (isEnRel(rel)) {
+    const sub = stripEn(rel);
+    enRelMap.set(sub.toLowerCase(), rel);
+    if (isWorkRel(sub)) enWorkPosts.push(entry);
+    else enWritingPosts.push(entry);
+  } else {
+    koRelMap.set(relLower, rel);
+    if (isWorkRel(rel)) koWorkPosts.push(entry);
+    else koWritingPosts.push(entry);
+  }
 }
 
-// 각 글(사이트용 복사본)에: 맨 끝 "← Work" 또는 "← Writing" 링크 추가
+function langToggleBlock(targetSlug, label) {
+  return `<div class="lang-toggle">\n\n[[${targetSlug}|${label}]]\n\n</div>`;
+}
+
+// 각 글(사이트용 복사본)에: 언어 전환 버튼 + 맨 끝 돌아가기 링크 추가
 for (const file of walk(root)) {
   const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
   if (isGeneratedPage(rel.toLowerCase())) continue;
   let t = fs.readFileSync(file, "utf8");
-  if (t.includes('class="back-link"')) continue; // 이미 처리됨
+  if (t.includes('class="back-link"')) continue;
   const { body } = splitFrontmatter(t);
   const head = t.slice(0, t.length - body.length);
-  const back = isWorkRel(rel)
-    ? '<p class="back-link"><a href="/Work/">← Work</a></p>'
-    : '<p class="back-link"><a href="/writing">← Writing</a></p>';
-  t = head + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + back + "\n";
+  const en = isEnRel(rel);
+  const sub = en ? stripEn(rel) : rel;
+  const work = isWorkRel(sub);
+  const toggle = en
+    ? langToggleBlock(koRelMap.get(sub.toLowerCase()) || (work ? "Work/index" : "writing"), "KR")
+    : langToggleBlock(enRelMap.get(sub.toLowerCase()) || (work ? "en/Work/index" : "en/writing"), "EN");
+  const back = en
+    ? work
+      ? '<p class="back-link"><a href="/en/Work/">← Work</a></p>'
+      : '<p class="back-link"><a href="/en/writing">← Writing</a></p>'
+    : work
+      ? '<p class="back-link"><a href="/Work/">← Work</a></p>'
+      : '<p class="back-link"><a href="/writing">← Writing</a></p>';
+  t = head + toggle + "\n\n" + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + back + "\n";
   fs.writeFileSync(file, t, "utf8");
 }
 
 const byDateDesc = (a, b) => b.date - a.date || a.title.localeCompare(b.title, "ko");
-workPosts.sort(byDateDesc);
-writingPosts.sort(byDateDesc);
+koWorkPosts.sort(byDateDesc);
+koWritingPosts.sort(byDateDesc);
+enWorkPosts.sort(byDateDesc);
+enWritingPosts.sort(byDateDesc);
 
-function renderPostList(list, emptyText) {
-  const lines = [START, "", '<div class="post-list">', ""];
+function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel) {
+  const lines = [START, "", langToggleBlock(toggleTarget, toggleLabel), "", '<div class="post-list">', ""];
   if (list.length === 0) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
   for (const p of list) {
     lines.push(`- [[${p.rel}|${p.title}]]`, "");
   }
-  lines.push("</div>", "", '<p class="back-link"><a href="/">← 홈</a></p>', "", END, "");
+  lines.push("</div>", "", `<p class="back-link"><a href="${backHref}">${backLabel}</a></p>`, "", END, "");
   return lines.join("\n");
 }
 
@@ -209,12 +261,16 @@ const cfgPath = path.join(path.dirname(path.resolve(root)), "quartz.config.yaml"
 const cfgTitle = fs.existsSync(cfgPath)
   ? ((fs.readFileSync(cfgPath, "utf8").match(/^\s*pageTitle:\s*(.*)$/m) || [])[1] || "").trim().replace(/^["']|["']$/g, "")
   : "W";
+const siteName = cfgTitle || "W";
 
-// 1. 홈(index.md): Work / Writing 선택 화면
-const homeNavBlock = [
+// ── 한국어 페이지 ─────────────────────────────────
+const koHomeNav = [
   START,
   "",
+  langToggleBlock("en/index", "EN"),
+  "",
   '<nav class="home-nav" aria-label="섹션 선택">',
+  '  <a href="/who"><span class="w-accent">W</span>ho</a>',
   '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/writing"><span class="w-accent">W</span>riting</a>',
   "</nav>",
@@ -223,13 +279,53 @@ const homeNavBlock = [
   "",
 ].join("\n");
 
-upsertSection(indexPath, cfgTitle || "W", cfgTitle || "W", homeNavBlock);
+const koWhoBlock = [
+  START,
+  "",
+  langToggleBlock("en/who", "EN"),
+  "",
+  '<p class="back-link"><a href="/">← 홈</a></p>',
+  "",
+  END,
+  "",
+].join("\n");
 
-// 2. Work 목록 페이지 (content/Work/index.md -> /Work)
-upsertSection(workIndexPath, "Work", cfgTitle || "W", renderPostList(workPosts, "아직 올라온 작업이 없습니다."));
+upsertSection(indexPath, siteName, siteName, koHomeNav);
+upsertSection(whoPath, "Who", siteName, koWhoBlock);
+upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "← 홈", "en/Work/index", "EN"));
+upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "← 홈", "en/writing", "EN"));
 
-// 3. Writing 목록 페이지 (content/writing.md -> /writing)
-upsertSection(writingIndexPath, "Writing", cfgTitle || "W", renderPostList(writingPosts, "아직 올라온 글이 없습니다."));
+// ── 영어 페이지 (/en) ─────────────────────────────
+const enHomeNav = [
+  START,
+  "",
+  langToggleBlock("index", "KR"),
+  "",
+  '<nav class="home-nav" aria-label="Section navigation">',
+  '  <a href="/en/who"><span class="w-accent">W</span>ho</a>',
+  '  <a href="/en/Work/"><span class="w-accent">W</span>ork</a>',
+  '  <a href="/en/writing"><span class="w-accent">W</span>riting</a>',
+  "</nav>",
+  "",
+  END,
+  "",
+].join("\n");
+
+const enWhoBlock = [
+  START,
+  "",
+  langToggleBlock("who", "KR"),
+  "",
+  '<p class="back-link"><a href="/en/">← Home</a></p>',
+  "",
+  END,
+  "",
+].join("\n");
+
+upsertSection(enIndexPath, siteName, siteName, enHomeNav);
+upsertSection(enWhoPath, "Who", siteName, enWhoBlock);
+upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "← Home", "Work/index", "KR"));
+upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "← Home", "writing", "KR"));
 
 // Site name (top-left) follows index.md's title: sync it into quartz.config.yaml
 const siteTitle = fmValue(splitFrontmatter(fs.readFileSync(indexPath, "utf8")).fm, "title");
@@ -241,4 +337,4 @@ if (siteTitle && fs.existsSync(cfgPath)) {
     console.log(`pageTitle -> ${siteTitle}`);
   }
 }
-console.log(`index.md -> Work (${workPosts.length}), Writing (${writingPosts.length})`);
+console.log(`KR: Work (${koWorkPosts.length}), Writing (${koWritingPosts.length}) | EN: Work (${enWorkPosts.length}), Writing (${enWritingPosts.length})`);
