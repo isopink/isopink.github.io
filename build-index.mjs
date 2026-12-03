@@ -209,7 +209,7 @@ function upsertSection(filePath, title, description, block) {
 const cfgPath = path.join(path.dirname(path.resolve(root)), "quartz.config.yaml");
 const cfgTitle = fs.existsSync(cfgPath)
   ? ((fs.readFileSync(cfgPath, "utf8").match(/^\s*pageTitle:\s*(.*)$/m) || [])[1] || "").trim().replace(/^["']|["']$/g, "")
-  : "W를 찾아서";
+  : "W";
 
 // 1. 홈(index.md): Work / Writing 병렬 선택 화면
 const homeNavBlock = [
@@ -230,13 +230,13 @@ const homeNavBlock = [
   "",
 ].join("\n");
 
-upsertSection(indexPath, cfgTitle || "W를 찾아서", cfgTitle || "W를 찾아서", homeNavBlock);
+upsertSection(indexPath, cfgTitle || "W", cfgTitle || "W", homeNavBlock);
 
 // 2. Work 목록 페이지 (content/Work/index.md -> /Work)
-upsertSection(workIndexPath, "Work", `Work — ${cfgTitle}`, renderPostList(workPosts, "아직 올라온 작업이 없습니다."));
+upsertSection(workIndexPath, "Work", cfgTitle || "W", renderPostList(workPosts, "아직 올라온 작업이 없습니다."));
 
 // 3. Writing 목록 페이지 (content/writing.md -> /writing)
-upsertSection(writingIndexPath, "Writing", `Writing — ${cfgTitle}`, renderPostList(writingPosts, "아직 올라온 글이 없습니다."));
+upsertSection(writingIndexPath, "Writing", cfgTitle || "W", renderPostList(writingPosts, "아직 올라온 글이 없습니다."));
 
 // Site name (top-left) follows index.md's title: sync it into quartz.config.yaml
 const siteTitle = fmValue(splitFrontmatter(fs.readFileSync(indexPath, "utf8")).fm, "title");

@@ -61,23 +61,18 @@ article,
 
   .page-title {
     margin: 0;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: 1.15rem;
+    font-weight: 600;
     letter-spacing: 0.01em;
 
     a {
       display: inline-block;
-      color: var(--gray);
+      color: var(--w-accent);
       background: none;
-      transition: color 0.15s ease;
-
-      &::first-letter {
-        color: var(--w-accent);
-        font-weight: 600;
-      }
+      transition: opacity 0.15s ease;
 
       &:hover {
-        color: var(--dark);
+        opacity: 0.75;
       }
     }
   }
@@ -331,7 +326,7 @@ body[data-slug="writing"] .page-header .article-title::first-letter {
     padding-bottom: 0.85rem;
 
     .page-title {
-      font-size: 0.9375rem;
+      font-size: 1.15rem;
     }
   }
 

@@ -1,6 +1,6 @@
 ---
-title: "W를 찾아서"
-description: "W를 찾아서"
+title: "W"
+description: "W"
 ---
 
 <!-- posts:start -->

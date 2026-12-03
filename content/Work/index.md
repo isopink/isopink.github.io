@@ -1,6 +1,6 @@
 ---
 title: "Work"
-description: "Work — W를 찾아서"
+description: "W"
 ---
 
 <!-- posts:start -->

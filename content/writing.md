@@ -1,6 +1,6 @@
 ---
 title: "Writing"
-description: "Writing — W를 찾아서"
+description: "W"
 ---
 
 <!-- posts:start -->
