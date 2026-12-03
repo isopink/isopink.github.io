@@ -170,9 +170,10 @@ article {
   }
 }
 
-// 페이지 끝 구분선·빈 푸터 숨김
+// 페이지 끝 구분선·빈 푸터·Quartz 기본 폴더 자동 목록 숨김
 main.full-width > hr,
-main.full-width .page-footer {
+main.full-width .page-footer,
+.page-listing {
   display: none;
 }
 
