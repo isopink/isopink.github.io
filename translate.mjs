@@ -28,7 +28,7 @@ if (fs.existsSync(envPath)) {
 }
 
 const API_KEY = process.env.OPENAI_API_KEY || "";
-const MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
+const MODEL = process.env.OPENAI_MODEL || "gpt-4.1";
 const CACHE_PATH = path.join(__dirname, ".translate-cache.json");
 const SKIP_DIRS = new Set([".obsidian", "en", "Image", "images", "private", "templates", "node_modules"]);
 const SKIP_FILES = new Set(["index", "who/index", "work/index", "writing/index"]);
@@ -80,7 +80,8 @@ async function translateNote(title, body) {
     "Guidelines:",
     "- Write like a thoughtful friend sharing a casual blog post, NOT stiff or formal translationese.",
     "- Keep the original tone, rhythm, humor, and line breaks.",
-    "- Preserve ALL Markdown syntax verbatim: headings, **bold**, *italic*, `---` dividers, links, YouTube embeds `![](...)`, Obsidian image embeds `![[...]]`, and code blocks.",
+    "- Translate Korean cultural terms and idioms (e.g. 천을귀인 = Benefactor / Mentor) into natural, consistent English rather than inconsistent romanization.",
+    "- Preserve ALL Markdown syntax verbatim: headings, **bold**, *italic*, `---` dividers, links, YouTube embeds `![](...)`, Obsidian image embeds `![[...]]`, and code blocks. Do NOT add extra formatting (like **bold**) that was not in the original.",
     "- Do NOT add extra commentary, intros, or explanations.",
     '- Return JSON with exact keys: {"title": "<translated title>", "body": "<translated markdown body>"}',
   ].join("\n");
@@ -165,7 +166,7 @@ for (const file of walk(siteDir)) {
   if (!body.trim() && key.startsWith("who/")) continue; // 빈 Who만 건너뜀
 
   activeKeys.add(key);
-  const hash = sha(raw);
+  const hash = sha(MODEL + "\n" + raw);
   const enPath = path.join(siteDir, "en", rel + ".md");
 
   // 이미 en/ 파일이 있고 캐시에 아직 없는 경우: 기존 수동/사전 번역본을 존중하고 현재 해시로 기록
