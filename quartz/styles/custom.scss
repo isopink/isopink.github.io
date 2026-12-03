@@ -43,18 +43,24 @@ article,
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin: 0 0 3.5rem;
-  padding: 0;
+  margin: 0 0 2.75rem;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--lightgray);
 
   .page-title {
     margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
 
     a {
-      color: var(--dark);
+      color: var(--gray);
       background: none;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: var(--dark);
+      }
     }
   }
 
@@ -71,11 +77,35 @@ article,
 
 // 글 제목·날짜
 .page-header .article-title {
-  margin: 0 0 0.4rem;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.35;
+  margin: 0 0 2.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
   letter-spacing: -0.01em;
+  color: var(--dark);
+  word-break: keep-all;
+}
+
+// 제목 아래 "읽는 시간"
+article .reading-time {
+  margin: -1.25rem 0 2.25rem;
+  font-size: 0.8125rem;
+  color: var(--gray);
+}
+
+// 글 끝 "← 목록"
+article .back-link {
+  margin: 4rem 0 0;
+  font-size: 0.875rem;
+
+  a {
+    color: var(--gray);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--dark);
+    }
+  }
 }
 
 .page-header .content-meta {
@@ -170,11 +200,12 @@ main.full-width .page-footer {
       margin: 0 0 0.35rem;
 
       a {
-        font-size: 1.05rem;
+        font-size: 1.125rem;
         font-weight: 600;
         color: var(--dark);
         text-decoration: none;
         line-height: 1.5;
+        letter-spacing: -0.01em;
 
         &:hover {
           text-decoration: underline;
@@ -214,11 +245,17 @@ main.full-width .page-footer {
   }
 
   .page-header header {
-    margin-bottom: 2.25rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.85rem;
 
     .page-title {
-      font-size: 1.0625rem;
+      font-size: 0.9375rem;
     }
+  }
+
+  .page-header .article-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.75rem;
   }
 
   article {

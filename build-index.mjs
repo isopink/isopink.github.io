@@ -57,8 +57,22 @@ function plain(s) {
     .trim();
 }
 
+function previewSource(body) {
+  return body
+    .replace(/<p class="(?:back-link|reading-time)">.*?<\/p>/g, "")
+    .replace(/!\[\[[^\]]*\]\]/g, "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "$2")
+    .replace(/\[\[([^\]]*)\]\]/g, "$1")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#>*_`~=|-]/g, "");
+}
+
 function previewFrom(body) {
   let t = body
+    .replace(/<p class="(?:back-link|reading-time)">.*?<\/p>/g, "")
     .replace(/```[\s\S]*?```/g, "")
     .replace(/~~~[\s\S]*?~~~/g, "")
     .replace(/%%[\s\S]*?%%/g, "")
@@ -128,6 +142,24 @@ for (const file of walk(root)) {
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
   posts.push({ rel, title, preview, date: postDate(fm, file) });
 }
+// 각 글(사이트용 복사본)에: 맨 위 "읽는 시간", 맨 끝 "← 목록" 링크 추가
+const BACK = '<p class="back-link"><a href="/">← 목록</a></p>';
+const CHARS_PER_MIN = 500; // 한국어 묵독 기준 대략 분당 500자
+function readingMinutes(body) {
+  const text = previewSource(body).replace(/\s+/g, "");
+  return Math.max(1, Math.round(text.length / CHARS_PER_MIN));
+}
+for (const file of walk(root)) {
+  if (path.basename(file).toLowerCase() === "index.md") continue;
+  let t = fs.readFileSync(file, "utf8");
+  if (t.includes('class="back-link"')) continue; // 이미 처리됨
+  const { fm, body } = splitFrontmatter(t);
+  const head = t.slice(0, t.length - body.length);
+  const rt = `<p class="reading-time">${readingMinutes(body)}분 읽기</p>`;
+  t = head + rt + "\n\n" + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + BACK + "\n";
+  fs.writeFileSync(file, t, "utf8");
+}
+
 posts.sort((a, b) => b.date - a.date || a.title.localeCompare(b.title, "ko"));
 
 const lines = [START, "", '<div class="post-list">', ""];

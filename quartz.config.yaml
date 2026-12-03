@@ -40,9 +40,11 @@ plugins:
       position: header
       priority: 20
       group: null
-  # 페이지 제목(글 제목)은 어디서도 표시하지 않음 (다시 켜려면 enabled: true)
+  # 글 제목: 글 페이지에만 표시 (홈에서는 숨김)
   - source: "@quartz-community/article-title"
-    enabled: false
+    enabled: true
+    layout:
+      condition: not-index
   # 글 페이지의 날짜도 숨김 (홈 목록의 날짜는 유지)
   - source: "@quartz-community/content-meta"
     enabled: false
