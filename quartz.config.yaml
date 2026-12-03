@@ -1,6 +1,6 @@
 extends: default
 configuration:
-  pageTitle: "Lorem Ipsum"
+  pageTitle: "W를 찾아서"
   baseUrl: isopink.github.io
   locale: ko-KR
   analytics: null
