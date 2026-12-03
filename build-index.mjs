@@ -267,8 +267,6 @@ const siteName = cfgTitle || "W";
 const koHomeNav = [
   START,
   "",
-  langToggleBlock("en/index", "EN"),
-  "",
   '<nav class="home-nav" aria-label="섹션 선택">',
   '  <a href="/who"><span class="w-accent">W</span>ho</a>',
   '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
@@ -298,8 +296,6 @@ upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPos
 // ── 영어 페이지 (/en) ─────────────────────────────
 const enHomeNav = [
   START,
-  "",
-  langToggleBlock("index", "KR"),
   "",
   '<nav class="home-nav" aria-label="Section navigation">',
   '  <a href="/en/who"><span class="w-accent">W</span>ho</a>',
