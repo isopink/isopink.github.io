@@ -1,4 +1,4 @@
-# Publish: copy the vault's site folder into content/, commit, push.
+﻿# Publish: copy the vault's site folder into content/, commit, push.
 # GitHub Actions then builds and deploys the site.
 $ErrorActionPreference = 'Continue'
 
@@ -17,6 +17,12 @@ Set-Location -LiteralPath $repo
 if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
     git init -b main
     git remote add origin https://github.com/isopink/isopink.github.io.git
+}
+
+# Auto-translate new/updated Korean notes into "60 사이트/en/" (skips gracefully if GEMINI_API_KEY is unset)
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    node (Join-Path $repo 'translate.mjs') $src.FullName
+    if ($LASTEXITCODE -ne 0) { Write-Host 'WARNING: translate.mjs failed; continuing publish.' }
 }
 
 # Mirror the folder (files removed from the vault folder are removed from the site too)

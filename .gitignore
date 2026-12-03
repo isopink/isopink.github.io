@@ -1,3 +1,5 @@
 .DS_Store
 Thumbs.db
 .quartz-cache/
+.env
+.translate-cache.json
