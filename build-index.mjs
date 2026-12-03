@@ -175,7 +175,7 @@ for (const file of walk(root)) {
   const head = t.slice(0, t.length - body.length);
   const rt = `<p class="reading-time">${readingMinutes(body)}분 읽기</p>`;
   const back = isWorkRel(rel)
-    ? '<p class="back-link"><a href="/Work">← Work</a></p>'
+    ? '<p class="back-link"><a href="/Work/">← Work</a></p>'
     : '<p class="back-link"><a href="/writing">← Writing</a></p>';
   t = head + rt + "\n\n" + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + back + "\n";
   fs.writeFileSync(file, t, "utf8");
@@ -222,7 +222,7 @@ const homeNavBlock = [
   START,
   "",
   '<nav class="home-nav" aria-label="섹션 선택">',
-  '  <a href="/Work"><span class="w-accent">W</span>ork</a>',
+  '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/writing"><span class="w-accent">W</span>riting</a>',
   "</nav>",
   "",
