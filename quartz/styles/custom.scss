@@ -247,14 +247,18 @@ body[data-slug="en/index"] .page-header .article-title {
 }
 
 // Who / Work / Writing 섹션 제목의 W 강조
-body[data-slug="who"] .page-header .article-title::first-letter,
+body[data-slug="Who/index"] .page-header .article-title::first-letter,
+body[data-slug="who/index"] .page-header .article-title::first-letter,
 body[data-slug="Work/index"] .page-header .article-title::first-letter,
 body[data-slug="work/index"] .page-header .article-title::first-letter,
-body[data-slug="writing"] .page-header .article-title::first-letter,
-body[data-slug="en/who"] .page-header .article-title::first-letter,
+body[data-slug="Writing/index"] .page-header .article-title::first-letter,
+body[data-slug="writing/index"] .page-header .article-title::first-letter,
+body[data-slug="en/Who/index"] .page-header .article-title::first-letter,
+body[data-slug="en/who/index"] .page-header .article-title::first-letter,
 body[data-slug="en/Work/index"] .page-header .article-title::first-letter,
 body[data-slug="en/work/index"] .page-header .article-title::first-letter,
-body[data-slug="en/writing"] .page-header .article-title::first-letter {
+body[data-slug="en/Writing/index"] .page-header .article-title::first-letter,
+body[data-slug="en/writing/index"] .page-header .article-title::first-letter {
   color: var(--w-accent);
 }
 

@@ -131,24 +131,24 @@ function postDate(fm, file) {
 }
 
 const indexPath = path.join(root, "index.md");
-const whoPath = path.join(root, "who.md");
+const whoIndexPath = path.join(root, "Who", "index.md");
 const workIndexPath = path.join(root, "Work", "index.md");
-const writingIndexPath = path.join(root, "writing.md");
+const writingIndexPath = path.join(root, "Writing", "index.md");
 
 const enIndexPath = path.join(root, "en", "index.md");
-const enWhoPath = path.join(root, "en", "who.md");
+const enWhoIndexPath = path.join(root, "en", "Who", "index.md");
 const enWorkIndexPath = path.join(root, "en", "Work", "index.md");
-const enWritingIndexPath = path.join(root, "en", "writing.md");
+const enWritingIndexPath = path.join(root, "en", "Writing", "index.md");
 
 const GENERATED = new Set([
   "index",
-  "who",
-  "writing",
+  "who/index",
   "work/index",
+  "writing/index",
   "en/index",
-  "en/who",
-  "en/writing",
+  "en/who/index",
   "en/work/index",
+  "en/writing/index",
 ]);
 
 function isGeneratedPage(relLower) {
@@ -163,9 +163,37 @@ function stripEn(rel) {
   return rel.replace(/^en\//i, "");
 }
 
+function isWhoRel(rel) {
+  return /^who\//i.test(rel);
+}
+
 function isWorkRel(rel) {
   return /^work\//i.test(rel);
 }
+
+function isWritingRel(rel) {
+  return /^writing\//i.test(rel);
+}
+
+// Who/Who.md (또는 Who 폴더 안의 노트) 내용을 Who/index.md로 병합하고 원본 복사본 제거
+function extractWhoBody(whoDir) {
+  if (!fs.existsSync(whoDir)) return "";
+  const files = fs
+    .readdirSync(whoDir, { withFileTypes: true })
+    .filter((e) => e.isFile() && e.name.toLowerCase().endsWith(".md") && e.name.toLowerCase() !== "index.md")
+    .map((e) => path.join(whoDir, e.name));
+  if (files.length === 0) return "";
+  const bodies = [];
+  for (const f of files) {
+    const { body } = splitFrontmatter(fs.readFileSync(f, "utf8"));
+    if (body.trim()) bodies.push(body.trim());
+    fs.unlinkSync(f); // content/ 복사본만 제거 (볼트 원본은 그대로 유지)
+  }
+  return bodies.join("\n\n");
+}
+
+const koWhoContent = extractWhoBody(path.join(root, "Who"));
+const enWhoContent = extractWhoBody(path.join(root, "en", "Who"));
 
 const koWorkPosts = [];
 const koWritingPosts = [];
@@ -178,14 +206,18 @@ for (const file of walk(root)) {
   const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
   const relLower = rel.toLowerCase();
   if (isGeneratedPage(relLower)) continue;
+  const en = isEnRel(rel);
+  const sub = en ? stripEn(rel) : rel;
+  if (isWhoRel(sub)) continue;
+  if (!isWorkRel(sub) && !isWritingRel(sub)) continue;
+
   const { fm, body } = splitFrontmatter(fs.readFileSync(file, "utf8"));
   if (/^draft[ \t]*:[ \t]*true\b/mi.test(fm)) continue;
   const title = (fmValue(fm, "title") || path.basename(rel)).replace(/\|/g, "/");
   const desc = plain(fmValue(fm, "description"));
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
   const entry = { rel, title, preview, date: postDate(fm, file) };
-  if (isEnRel(rel)) {
-    const sub = stripEn(rel);
+  if (en) {
     enRelMap.set(sub.toLowerCase(), rel);
     if (isWorkRel(sub)) enWorkPosts.push(entry);
     else enWritingPosts.push(entry);
@@ -204,23 +236,24 @@ function langToggleBlock(targetSlug, label) {
 for (const file of walk(root)) {
   const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
   if (isGeneratedPage(rel.toLowerCase())) continue;
+  const en = isEnRel(rel);
+  const sub = en ? stripEn(rel) : rel;
+  if (!isWorkRel(sub) && !isWritingRel(sub)) continue;
   let t = fs.readFileSync(file, "utf8");
   if (t.includes('class="back-link"')) continue;
   const { body } = splitFrontmatter(t);
   const head = t.slice(0, t.length - body.length);
-  const en = isEnRel(rel);
-  const sub = en ? stripEn(rel) : rel;
   const work = isWorkRel(sub);
   const toggle = en
-    ? langToggleBlock(koRelMap.get(sub.toLowerCase()) || (work ? "Work/index" : "writing"), "KR")
-    : langToggleBlock(enRelMap.get(sub.toLowerCase()) || (work ? "en/Work/index" : "en/writing"), "EN");
+    ? langToggleBlock(koRelMap.get(sub.toLowerCase()) || (work ? "Work/index" : "Writing/index"), "KR")
+    : langToggleBlock(enRelMap.get(sub.toLowerCase()) || (work ? "en/Work/index" : "en/Writing/index"), "EN");
   const back = en
     ? work
       ? '<p class="back-link"><a href="/en/Work/">← Work</a></p>'
-      : '<p class="back-link"><a href="/en/writing">← Writing</a></p>'
+      : '<p class="back-link"><a href="/en/Writing/">← Writing</a></p>'
     : work
       ? '<p class="back-link"><a href="/Work/">← Work</a></p>'
-      : '<p class="back-link"><a href="/writing">← Writing</a></p>';
+      : '<p class="back-link"><a href="/Writing/">← Writing</a></p>';
   t = head + toggle + "\n\n" + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + back + "\n";
   fs.writeFileSync(file, t, "utf8");
 }
@@ -241,14 +274,15 @@ function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, togg
   return lines.join("\n");
 }
 
-function upsertSection(filePath, title, description, block) {
+function upsertSection(filePath, title, description, block, customBody = "") {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   let doc = fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
   const { fm, body } = splitFrontmatter(doc);
   let fmLines = fm ? fm.split(/\r?\n/) : [];
   if (!fmValue(fm, "title")) fmLines = fmLines.filter((l) => !/^title\s*:/i.test(l)).concat(`title: ${JSON.stringify(title)}`);
   if (!fmValue(fm, "description")) fmLines = fmLines.filter((l) => !/^description\s*:/i.test(l)).concat(`description: ${JSON.stringify(description)}`);
-  doc = "---\n" + fmLines.join("\n") + "\n---\n" + body;
+  const finalBody = customBody ? customBody : body;
+  doc = "---\n" + fmLines.join("\n") + "\n---\n" + finalBody;
   const a = doc.indexOf(START);
   const b = doc.indexOf(END);
   if (a !== -1 && b > a) doc = doc.slice(0, a).replace(/\s+$/, "") + "\n\n" + doc.slice(b + END.length).replace(/^\s+/, "");
@@ -268,9 +302,9 @@ const koHomeNav = [
   START,
   "",
   '<nav class="home-nav" aria-label="섹션 선택">',
-  '  <a href="/who"><span class="w-accent">W</span>ho</a>',
+  '  <a href="/Who/"><span class="w-accent">W</span>ho</a>',
   '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
-  '  <a href="/writing"><span class="w-accent">W</span>riting</a>',
+  '  <a href="/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
   "",
   END,
@@ -280,7 +314,7 @@ const koHomeNav = [
 const koWhoBlock = [
   START,
   "",
-  langToggleBlock("en/who", "EN"),
+  langToggleBlock("en/Who/index", "EN"),
   "",
   '<p class="back-link"><a href="/">← 홈</a></p>',
   "",
@@ -289,18 +323,18 @@ const koWhoBlock = [
 ].join("\n");
 
 upsertSection(indexPath, siteName, siteName, koHomeNav);
-upsertSection(whoPath, "Who", siteName, koWhoBlock);
+upsertSection(whoIndexPath, "Who", siteName, koWhoBlock, koWhoContent);
 upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "← 홈", "en/Work/index", "EN"));
-upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "← 홈", "en/writing", "EN"));
+upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "← 홈", "en/Writing/index", "EN"));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
 const enHomeNav = [
   START,
   "",
   '<nav class="home-nav" aria-label="Section navigation">',
-  '  <a href="/en/who"><span class="w-accent">W</span>ho</a>',
+  '  <a href="/en/Who/"><span class="w-accent">W</span>ho</a>',
   '  <a href="/en/Work/"><span class="w-accent">W</span>ork</a>',
-  '  <a href="/en/writing"><span class="w-accent">W</span>riting</a>',
+  '  <a href="/en/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
   "",
   END,
@@ -310,7 +344,7 @@ const enHomeNav = [
 const enWhoBlock = [
   START,
   "",
-  langToggleBlock("who", "KR"),
+  langToggleBlock("Who/index", "KR"),
   "",
   '<p class="back-link"><a href="/en/">← Home</a></p>',
   "",
@@ -319,9 +353,9 @@ const enWhoBlock = [
 ].join("\n");
 
 upsertSection(enIndexPath, siteName, siteName, enHomeNav);
-upsertSection(enWhoPath, "Who", siteName, enWhoBlock);
+upsertSection(enWhoIndexPath, "Who", siteName, enWhoBlock, enWhoContent);
 upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "← Home", "Work/index", "KR"));
-upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "← Home", "writing", "KR"));
+upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "← Home", "Writing/index", "KR"));
 
 // Site name (top-left) follows index.md's title: sync it into quartz.config.yaml
 const siteTitle = fmValue(splitFrontmatter(fs.readFileSync(indexPath, "utf8")).fm, "title");

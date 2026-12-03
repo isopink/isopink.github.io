@@ -31,7 +31,7 @@ const API_KEY = process.env.GEMINI_API_KEY || "";
 const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const CACHE_PATH = path.join(__dirname, ".translate-cache.json");
 const SKIP_DIRS = new Set([".obsidian", "en", "Image", "images", "private", "templates", "node_modules"]);
-const SKIP_FILES = new Set(["index", "writing", "work/index"]);
+const SKIP_FILES = new Set(["index", "who/index", "work/index", "writing/index"]);
 
 function walk(dir) {
   const out = [];
@@ -167,7 +167,8 @@ for (const item of todo) {
   try {
     console.log(`[translate] ${item.rel} ...`);
     const result = await translateNote(item.title, item.body);
-    const fmLines = [`title: ${JSON.stringify(result.title)}`];
+    const finalTitle = item.key.startsWith("who/") ? "Who" : result.title;
+    const fmLines = [`title: ${JSON.stringify(finalTitle)}`];
     if (item.date) fmLines.push(`date: ${JSON.stringify(item.date)}`);
     const out = `---\n${fmLines.join("\n")}\n---\n\n${result.body}\n`;
     fs.mkdirSync(path.dirname(item.enPath), { recursive: true });

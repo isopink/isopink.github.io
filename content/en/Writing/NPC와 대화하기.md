@@ -3,7 +3,7 @@ title: "Talking to an NPC"
 ---
 <div class="lang-toggle">
 
-[[NPC와 대화하기|KR]]
+[[Writing/NPC와 대화하기|KR]]
 
 </div>
 
@@ -41,4 +41,4 @@ Predictable answers, canned reactions, boring small talk.
 
 Yeah—K was definitely talking to an NPC that day.
 
-<p class="back-link"><a href="/en/writing">← Writing</a></p>
+<p class="back-link"><a href="/en/Writing/">← Writing</a></p>

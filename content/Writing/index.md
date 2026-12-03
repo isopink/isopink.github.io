@@ -1,0 +1,32 @@
+---
+title: "Writing"
+description: "W"
+---
+
+<!-- posts:start -->
+
+<div class="lang-toggle">
+
+[[en/Writing/index|EN]]
+
+</div>
+
+<div class="post-list">
+
+- [[Writing/친절에 대하여|친절에 대하여]]
+
+- [[Writing/쓰나미에서 살아남는법|쓰나미에서 살아남는법]]
+
+- [[Writing/세대를 넘겨주다|세대를 넘겨주다]]
+
+- [[Writing/모두의 창업|모두의 창업]]
+
+- [[Writing/NPC와 대화하기|NPC와 대화하기]]
+
+- [[Writing/1원칙 사고|1원칙 사고]]
+
+</div>
+
+<p class="back-link"><a href="/">← 홈</a></p>
+
+<!-- posts:end -->

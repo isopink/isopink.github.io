@@ -7,10 +7,10 @@ description: "W"
 
 <div class="lang-toggle">
 
-[[en/who|EN]]
+[[Who/index|KR]]
 
 </div>
 
-<p class="back-link"><a href="/">← 홈</a></p>
+<p class="back-link"><a href="/en/">← Home</a></p>
 
 <!-- posts:end -->

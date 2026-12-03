@@ -1,6 +1,6 @@
 <div class="lang-toggle">
 
-[[en/NPC와 대화하기|EN]]
+[[en/Writing/NPC와 대화하기|EN]]
 
 </div>
 
@@ -38,4 +38,4 @@ Proactive 하게 살자.
 
 K는 그 날 NPC와 대화했음이 분명하다.
 
-<p class="back-link"><a href="/writing">← Writing</a></p>
+<p class="back-link"><a href="/Writing/">← Writing</a></p>
