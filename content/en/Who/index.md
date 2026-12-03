@@ -20,8 +20,9 @@ Lately, I'm interested in applying Physical Data to real-world industry.
 - Picking up knowledge from unfamiliar fields
 - Meeting new people
 
-**Hobby**
+**Hobbies**
 - Teaching math
+- Making money and blowing it
 
 <!-- posts:start -->
 
