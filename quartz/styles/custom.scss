@@ -104,13 +104,6 @@ article,
   word-break: keep-all;
 }
 
-// 제목 아래 "읽는 시간"
-article .reading-time {
-  margin: -1.25rem 0 2.25rem;
-  font-size: 0.8125rem;
-  color: var(--gray);
-}
-
 // 글 끝 "← 목록"
 article .back-link {
   margin: 4rem 0 0;

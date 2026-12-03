@@ -160,24 +160,18 @@ for (const file of walk(root)) {
   else writingPosts.push(entry);
 }
 
-// 각 글(사이트용 복사본)에: 맨 위 "읽는 시간", 맨 끝 "← Work" 또는 "← Writing" 링크 추가
-const CHARS_PER_MIN = 500; // 한국어 묵독 기준 대략 분당 500자
-function readingMinutes(body) {
-  const text = previewSource(body).replace(/\s+/g, "");
-  return Math.max(1, Math.round(text.length / CHARS_PER_MIN));
-}
+// 각 글(사이트용 복사본)에: 맨 끝 "← Work" 또는 "← Writing" 링크 추가
 for (const file of walk(root)) {
   const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
   if (isGeneratedPage(rel.toLowerCase())) continue;
   let t = fs.readFileSync(file, "utf8");
   if (t.includes('class="back-link"')) continue; // 이미 처리됨
-  const { fm, body } = splitFrontmatter(t);
+  const { body } = splitFrontmatter(t);
   const head = t.slice(0, t.length - body.length);
-  const rt = `<p class="reading-time">${readingMinutes(body)}분 읽기</p>`;
   const back = isWorkRel(rel)
     ? '<p class="back-link"><a href="/Work/">← Work</a></p>'
     : '<p class="back-link"><a href="/writing">← Writing</a></p>';
-  t = head + rt + "\n\n" + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + back + "\n";
+  t = head + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + back + "\n";
   fs.writeFileSync(file, t, "utf8");
 }
 
