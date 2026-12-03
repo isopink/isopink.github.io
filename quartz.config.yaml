@@ -43,11 +43,9 @@ plugins:
   # 페이지 제목(글 제목)은 어디서도 표시하지 않음 (다시 켜려면 enabled: true)
   - source: "@quartz-community/article-title"
     enabled: false
+  # 글 페이지의 날짜도 숨김 (홈 목록의 날짜는 유지)
   - source: "@quartz-community/content-meta"
-    options:
-      showReadingTime: false
-    layout:
-      condition: not-index
+    enabled: false
   # 끄는 것들 (다시 켜려면 enabled: true)
   - source: "@quartz-community/search"
     enabled: false
