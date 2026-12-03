@@ -2,6 +2,7 @@
 // Usage: node build-index.mjs <content-dir>
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const root = process.argv[2];
 if (!root || !fs.existsSync(root)) {
@@ -90,6 +91,31 @@ function ymd(d) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+
+// 글 순서 기준 날짜: frontmatter의 date → 처음 게시(git에 처음 추가)된 시각 → 지금(새 글)
+// 수정해도 순서가 바뀌지 않음
+const repoDir = path.dirname(path.resolve(root));
+function firstPublished(file) {
+  try {
+    const rel = path.relative(repoDir, file).split(path.sep).join("/");
+    const out = execFileSync("git", ["log", "--follow", "--diff-filter=A", "--format=%aI", "--", rel], {
+      cwd: repoDir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (out) return new Date(out.split(/\r?\n/).pop());
+  } catch {}
+  return new Date();
+}
+function postDate(fm, file) {
+  const v = fmValue(fm, "date");
+  if (v) {
+    const d = new Date(v);
+    if (!isNaN(d)) return d;
+  }
+  return firstPublished(file);
+}
+
 const indexPath = path.join(root, "index.md");
 const posts = [];
 for (const file of walk(root)) {
@@ -100,9 +126,9 @@ for (const file of walk(root)) {
   const title = (fmValue(fm, "title") || path.basename(rel)).replace(/\|/g, "/");
   const desc = plain(fmValue(fm, "description"));
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
-  posts.push({ rel, title, preview, mtime: fs.statSync(file).mtime });
+  posts.push({ rel, title, preview, date: postDate(fm, file) });
 }
-posts.sort((a, b) => b.mtime - a.mtime || a.title.localeCompare(b.title, "ko"));
+posts.sort((a, b) => b.date - a.date || a.title.localeCompare(b.title, "ko"));
 
 const lines = [START, "", '<div class="post-list">', ""];
 if (posts.length === 0) lines.push("아직 올라온 글이 없습니다.", "");
