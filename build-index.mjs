@@ -216,7 +216,16 @@ const enWritingPosts = [];
 const koRelMap = new Map(); // lower -> actual rel
 const enRelMap = new Map(); // lower (without en/) -> actual rel (with en/)
 
-for (const file of walk(root)) {
+// 한국어 파일을 영어(en/)보다 먼저 순회해서 post-dates.json이 항상 한글 원본 시각 기준으로 기록되게 함
+const allFiles = walk(root).sort((a, b) => {
+  const relA = path.relative(root, a).split(path.sep).join("/");
+  const relB = path.relative(root, b).split(path.sep).join("/");
+  const enA = isEnRel(relA) ? 1 : 0;
+  const enB = isEnRel(relB) ? 1 : 0;
+  return enA - enB || relA.localeCompare(relB);
+});
+
+for (const file of allFiles) {
   const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
   const relLower = rel.toLowerCase();
   if (isGeneratedPage(relLower)) continue;
@@ -258,7 +267,7 @@ function langToggleBlock(targetSlug, label) {
 }
 
 // 각 글(사이트용 복사본)에: 언어 전환 버튼 + 맨 끝 돌아가기 링크 추가
-for (const file of walk(root)) {
+for (const file of allFiles) {
   const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
   if (isGeneratedPage(rel.toLowerCase())) continue;
   const en = isEnRel(rel);
