@@ -19,11 +19,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
     git remote add origin https://github.com/isopink/isopink.github.io.git
 }
 
-# Auto-translate new/updated Korean notes into "60 사이트/en/" (skips gracefully if OPENAI_API_KEY is unset)
-if (Get-Command node -ErrorAction SilentlyContinue) {
-    node (Join-Path $repo 'translate.mjs') $src.FullName
-    if ($LASTEXITCODE -ne 0) { Write-Host 'WARNING: translate.mjs failed; continuing publish.' }
-}
+# English notes in "60 사이트/en/" are maintained directly by the agent (OpenAI translate.mjs disabled).
 
 # Mirror the folder (files removed from the vault folder are removed from the site too)
 robocopy $src.FullName (Join-Path $repo 'content') /MIR /XD .obsidian /XF *.bat /NFL /NDL /NJH /NJS /NP | Out-Null

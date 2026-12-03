@@ -2,19 +2,19 @@
 title: "Who"
 description: "W"
 ---
-Started out in architectural design, took a shot at a small startup,
-and now I’m diving into AI and robotics.
-These days, I’m especially interested in how physical data can be used in industry.
+I started in architectural design, ran a small startup,
+and now I study AI and robotics.
+Lately, I'm interested in applying Physical Data to real-world industry.
 
-**What I’m up to these days**
-- Researching autonomous indoor drone navigation using 3D dynamic scene graphs
-- Training walking robots with reinforcement learning and deploying them from simulation to the real world
-- Building indoor object-searching robots using voice and vision
-- Experimenting with multi-agent AI for automated trading
-- Fine-tuning RAG (Retrieval-Augmented Generation)
+**What I'm working on**
+- Autonomous indoor drone navigation using 3D dynamic scene graphs
+- Reinforcement learning and Sim2Real deployment for legged robots
+- An indoor object-finding robot powered by voice and vision
+- Multi-agent AI automated trading experiments
+- RAG fine-tuning
 
-Here, I jot down things I’ve made
-and thoughts that pop up along the way.
+Here, I keep the things I build
+and the thoughts that come up along the way.
 
 <!-- posts:start -->
 
