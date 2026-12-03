@@ -1,4 +1,4 @@
-// Auto-translate new or updated Korean notes in the vault's site folder into en/ using Gemini API.
+// Auto-translate new or updated Korean notes in the vault's site folder into en/ using OpenAI API.
 // Usage: node translate.mjs <vault-site-dir>
 import fs from "node:fs";
 import path from "node:path";
@@ -27,8 +27,8 @@ if (fs.existsSync(envPath)) {
   }
 }
 
-const API_KEY = process.env.GEMINI_API_KEY || "";
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const API_KEY = process.env.OPENAI_API_KEY || "";
+const MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
 const CACHE_PATH = path.join(__dirname, ".translate-cache.json");
 const SKIP_DIRS = new Set([".obsidian", "en", "Image", "images", "private", "templates", "node_modules"]);
 const SKIP_FILES = new Set(["index", "who/index", "work/index", "writing/index"]);
@@ -75,44 +75,45 @@ function saveCache(cache) {
 }
 
 async function translateNote(title, body) {
-  const prompt = [
-    "Translate this Korean personal blog post into natural, warm, friendly, everyday conversational English.",
+  const systemPrompt = [
+    "Translate the given Korean personal blog post into natural, warm, friendly, everyday conversational English.",
     "Guidelines:",
     "- Write like a thoughtful friend sharing a casual blog post, NOT stiff or formal translationese.",
     "- Keep the original tone, rhythm, humor, and line breaks.",
     "- Preserve ALL Markdown syntax verbatim: headings, **bold**, *italic*, `---` dividers, links, YouTube embeds `![](...)`, Obsidian image embeds `![[...]]`, and code blocks.",
     "- Do NOT add extra commentary, intros, or explanations.",
     '- Return JSON with exact keys: {"title": "<translated title>", "body": "<translated markdown body>"}',
-    "",
-    `Korean title: ${title}`,
-    "",
-    "Korean body:",
-    body,
   ].join("\n");
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent?key=${encodeURIComponent(API_KEY)}`;
-  const res = await fetch(url, {
+  const userPrompt = `Korean title: ${title}\n\nKorean body:\n${body}`;
+
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${API_KEY}`,
+    },
     body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.4,
-        responseMimeType: "application/json",
-      },
+      model: MODEL,
+      temperature: 0.4,
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
     }),
   });
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
-    throw new Error(`Gemini API HTTP ${res.status}: ${errText.slice(0, 200)}`);
+    throw new Error(`OpenAI API HTTP ${res.status}: ${errText.slice(0, 200)}`);
   }
 
   const data = await res.json();
-  const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  const raw = data?.choices?.[0]?.message?.content || "";
   const parsed = JSON.parse(raw);
   if (typeof parsed.title !== "string" || typeof parsed.body !== "string") {
-    throw new Error("Unexpected JSON shape from Gemini API");
+    throw new Error("Unexpected JSON shape from OpenAI API");
   }
   return { title: parsed.title.trim(), body: parsed.body.trim() };
 }
@@ -158,7 +159,7 @@ if (todo.length === 0) {
 
 if (!API_KEY) {
   if (cacheDirty) saveCache(cache);
-  console.log(`[translate] GEMINI_API_KEY not set — skipping ${todo.length} file(s).`);
+  console.log(`[translate] OPENAI_API_KEY not set — skipping ${todo.length} file(s).`);
   process.exit(0);
 }
 

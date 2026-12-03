@@ -13,17 +13,17 @@ description: "W"
 
 <div class="post-list">
 
-- [[Writing/친절에 대하여|친절에 대하여]]
+- [[Writing/1원칙 사고|1원칙 사고]]
+
+- [[Writing/세대를 넘겨주다|세대를 넘겨주다]]
 
 - [[Writing/쓰나미에서 살아남는법|쓰나미에서 살아남는법]]
 
-- [[Writing/세대를 넘겨주다|세대를 넘겨주다]]
+- [[Writing/친절에 대하여|친절에 대하여]]
 
 - [[Writing/모두의 창업|모두의 창업]]
 
 - [[Writing/NPC와 대화하기|NPC와 대화하기]]
-
-- [[Writing/1원칙 사고|1원칙 사고]]
 
 </div>
 
