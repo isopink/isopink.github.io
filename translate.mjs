@@ -182,6 +182,29 @@ for (const file of walk(siteDir)) {
   todo.push({ key, rel, title, date, body, hash, enPath });
 }
 
+// 삭제되거나 이름이 바뀐 한글 글의 예전 en/ 번역본 정리
+const enRoot = path.join(siteDir, "en");
+if (fs.existsSync(enRoot)) {
+  const walkEn = (dir) => {
+    const out = [];
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) out.push(...walkEn(path.join(dir, e.name)));
+      else if (e.isFile() && e.name.toLowerCase().endsWith(".md")) out.push(path.join(dir, e.name));
+    }
+    return out;
+  };
+  for (const enFile of walkEn(enRoot)) {
+    const sub = path.relative(enRoot, enFile).split(path.sep).join("/").replace(/\.md$/i, "").toLowerCase();
+    if (SKIP_FILES.has(sub)) continue;
+    if (!activeKeys.has(sub)) {
+      fs.unlinkSync(enFile);
+      delete cache[sub];
+      cacheDirty = true;
+      console.log(`[translate] Removed stale en/${sub}.md`);
+    }
+  }
+}
+
 if (todo.length === 0) {
   if (cacheDirty) saveCache(cache);
   console.log("[translate] Everything up to date.");

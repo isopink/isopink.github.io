@@ -106,9 +106,16 @@ function ymd(d) {
 }
 
 
-// 글 순서 기준 날짜: frontmatter의 date → 처음 게시(git에 처음 추가)된 시각 → 지금(새 글)
-// 수정해도 순서가 바뀌지 않음
+// 글 순서 기준 날짜: frontmatter의 date → post-dates.json에 영구 기록된 최초 날짜 → git 최초 추가 시각 → 지금(새 글)
+// 한 번 기록되면 내용을 아무리 수정해도 순서가 절대 바뀌지 않음. 영어 글은 한글 원본 날짜를 그대로 따름.
 const repoDir = path.dirname(path.resolve(root));
+const datesPath = path.join(repoDir, "post-dates.json");
+let savedDates = {};
+try {
+  if (fs.existsSync(datesPath)) savedDates = JSON.parse(fs.readFileSync(datesPath, "utf8"));
+} catch {}
+let datesDirty = false;
+
 function firstPublished(file) {
   try {
     const rel = path.relative(repoDir, file).split(path.sep).join("/");
@@ -121,13 +128,20 @@ function firstPublished(file) {
   } catch {}
   return new Date();
 }
-function postDate(fm, file) {
+function postDate(fm, file, canonicalKey) {
   const v = fmValue(fm, "date");
   if (v) {
     const d = new Date(v);
     if (!isNaN(d)) return d;
   }
-  return firstPublished(file);
+  if (savedDates[canonicalKey]) {
+    const d = new Date(savedDates[canonicalKey]);
+    if (!isNaN(d)) return d;
+  }
+  const d = firstPublished(file);
+  savedDates[canonicalKey] = d.toISOString();
+  datesDirty = true;
+  return d;
 }
 
 const indexPath = path.join(root, "index.md");
@@ -216,7 +230,7 @@ for (const file of walk(root)) {
   const title = (fmValue(fm, "title") || path.basename(rel)).replace(/\|/g, "/");
   const desc = plain(fmValue(fm, "description"));
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
-  const entry = { rel, title, preview, date: postDate(fm, file) };
+  const entry = { rel, title, preview, date: postDate(fm, file, sub.toLowerCase()) };
   if (en) {
     enRelMap.set(sub.toLowerCase(), rel);
     if (isWorkRel(sub)) enWorkPosts.push(entry);
@@ -368,6 +382,10 @@ upsertSection(enIndexPath, siteName, siteName, enHomeNav);
 upsertSection(enWhoIndexPath, "Who", siteName, enWhoBlock, enWhoContent);
 upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "← Home", "Work/index", "KR"));
 upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "← Home", "Writing/index", "KR"));
+
+if (datesDirty) {
+  fs.writeFileSync(datesPath, JSON.stringify(savedDates, null, 2) + "\n", "utf8");
+}
 
 // Site name (top-left) follows index.md's title: sync it into quartz.config.yaml
 const siteTitle = fmValue(splitFrontmatter(fs.readFileSync(indexPath, "utf8")).fm, "title");
