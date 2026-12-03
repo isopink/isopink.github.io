@@ -7,8 +7,8 @@ configuration:
   enablePopovers: false
   theme:
     typography:
-      header: Noto Sans KR
-      body: Noto Sans KR
+      header: Noto Serif KR
+      body: Noto Serif KR
       code: IBM Plex Mono
     colors:
       lightMode:
