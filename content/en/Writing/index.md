@@ -9,6 +9,10 @@ description: "W"
 
 <div class="post-list">
 
+- [[en/Writing/친절하자|Be Kind]]
+
+- [[en/Writing/천을귀인|The Amazing People]]
+
 - [[en/Writing/쓰나미에서 살아남는법|How to Survive a Tsunami]]
 
 - [[en/Writing/친절에 대하여|On Kindness]]
