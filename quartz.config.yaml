@@ -9,8 +9,14 @@ configuration:
       header: Noto Sans KR
       body: Noto Sans KR
 plugins:
+  # 화면 요소 끄기 (다시 켜려면 enabled: true)
+  - source: "@quartz-community/backlinks"
+    enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false
   - source: "@quartz-community/footer"
+    enabled: false
+  # 날짜는 두고 읽는 시간만 숨김
+  - source: "@quartz-community/content-meta"
     options:
-      links:
-        GitHub: https://github.com/isopink
-        Discord Community: null
+      showReadingTime: false

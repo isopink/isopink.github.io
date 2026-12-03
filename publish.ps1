@@ -20,7 +20,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
 }
 
 # Mirror the folder (files removed from the vault folder are removed from the site too)
-robocopy $src.FullName (Join-Path $repo 'content') /MIR /XD .obsidian /NFL /NDL /NJH /NJS /NP | Out-Null
+robocopy $src.FullName (Join-Path $repo 'content') /MIR /XD .obsidian /XF *.bat /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "ERROR: robocopy failed ($LASTEXITCODE)"; exit 1 }
 
 git add -A
