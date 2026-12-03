@@ -211,13 +211,13 @@ const cfgTitle = fs.existsSync(cfgPath)
   ? ((fs.readFileSync(cfgPath, "utf8").match(/^\s*pageTitle:\s*(.*)$/m) || [])[1] || "").trim().replace(/^["']|["']$/g, "")
   : "W";
 
-// 1. 홈(index.md): 전체 화면 이분할 선택 화면 (Work | Writing)
+// 1. 홈(index.md): Work / Writing 선택 화면
 const homeNavBlock = [
   START,
   "",
   '<nav class="home-nav" aria-label="섹션 선택">',
-  '  <a class="home-half" href="/Work/"><span><span class="w-accent">W</span>ork</span></a>',
-  '  <a class="home-half" href="/writing"><span><span class="w-accent">W</span>riting</span></a>',
+  '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
+  '  <a href="/writing"><span class="w-accent">W</span>riting</a>',
   "</nav>",
   "",
   END,
