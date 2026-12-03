@@ -184,7 +184,6 @@ function renderPostList(list, emptyText) {
   if (list.length === 0) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
   for (const p of list) {
     lines.push(`- [[${p.rel}|${p.title}]]`, "");
-    if (p.preview) lines.push(`  ${p.preview}`, "");
   }
   lines.push("</div>", "", '<p class="back-link"><a href="/">← 홈</a></p>', "", END, "");
   return lines.join("\n");
