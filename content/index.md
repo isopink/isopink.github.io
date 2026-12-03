@@ -6,13 +6,15 @@ title: Lorem ipsum
 
 <div class="post-list">
 
-- [[대학생 창업은 성공할 수 있는가|대학생 창업은 성공할 수 있는가]] <time>2026-12-03</time>
+- [[NPC와 대화하기|NPC와 대화하기]] <time>2026-12-03</time>
+
+- [[대학생 창업|대학생 창업]] <time>2026-12-03</time>
 
   대학생 창업은 성공할 수 있을까
 
-- [[세대 차이에 대하여|세대 차이에 대하여]] <time>2026-12-03</time>
+- [[세대를 넘겨주다|세대를 넘겨주다]] <time>2026-12-03</time>
 
-- [[1원칙 사고|1원칙 사고]] <time>2026-12-03</time>
+- [[First Principle|First Principle]] <time>2026-12-03</time>
 
 </div>
 
