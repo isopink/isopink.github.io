@@ -2,8 +2,7 @@
 title: "Who"
 description: "W"
 ---
-I started in architectural design, ran a small startup,
-and now I study AI and robotics.
+I started in architectural design and now study AI and robotics.
 Lately, I'm interested in applying Physical Data to real-world industry.
 
 **What I'm working on**
@@ -13,8 +12,16 @@ Lately, I'm interested in applying Physical Data to real-world industry.
 - Multi-agent AI automated trading experiments
 - RAG fine-tuning
 
-Here, I keep the things I build
-and the thoughts that come up along the way.
+**Things I like**
+- Dark humor
+- Intellectual conversations
+- Dopamine
+- Critiquing things
+- Picking up knowledge from unfamiliar fields
+- Meeting new people
+
+**Hobby**
+- Teaching math
 
 <!-- posts:start -->
 
