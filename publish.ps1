@@ -23,6 +23,11 @@ if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
 robocopy $src.FullName (Join-Path $repo 'content') /MIR /XD .obsidian /XF *.bat /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "ERROR: robocopy failed ($LASTEXITCODE)"; exit 1 }
 
+# Append an auto-generated post list (title + preview) to content/index.md
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Host 'ERROR: node not found in PATH.'; exit 1 }
+node (Join-Path $repo 'build-index.mjs') (Join-Path $repo 'content')
+if ($LASTEXITCODE -ne 0) { Write-Host 'ERROR: build-index.mjs failed.'; exit 1 }
+
 git add -A
 git diff --cached --quiet
 if ($LASTEXITCODE -eq 0) { Write-Host 'Nothing changed. Nothing to publish.'; exit 0 }

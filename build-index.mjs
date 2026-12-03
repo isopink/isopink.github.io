@@ -1,0 +1,122 @@
+// Appends an auto-generated post list (title + preview) to content/index.md.
+// Usage: node build-index.mjs <content-dir>
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.argv[2];
+if (!root || !fs.existsSync(root)) {
+  console.error("usage: node build-index.mjs <content-dir>");
+  process.exit(1);
+}
+
+const START = "<!-- posts:start -->";
+const END = "<!-- posts:end -->";
+const PREVIEW_MAX = 120;
+const SKIP_DIRS = new Set([".obsidian", "private", "templates", "node_modules"]);
+
+function walk(dir) {
+  const out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) {
+      if (!SKIP_DIRS.has(e.name) && !e.name.startsWith(".")) out.push(...walk(path.join(dir, e.name)));
+    } else if (e.isFile() && e.name.toLowerCase().endsWith(".md")) {
+      out.push(path.join(dir, e.name));
+    }
+  }
+  return out;
+}
+
+function splitFrontmatter(text) {
+  const m = text.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
+  if (!m) return { fm: "", body: text };
+  return { fm: m[1], body: text.slice(m[0].length) };
+}
+
+function fmValue(fm, key) {
+  const m = fm.match(new RegExp("^" + key + "[ \\t]*:[ \\t]*(.*)$", "mi"));
+  if (!m) return "";
+  let v = m[1].trim();
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+  return v.trim();
+}
+
+function plain(s) {
+  return s
+    .replace(/!\[\[[^\]]*\]\]/g, "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "$2")
+    .replace(/\[\[([^\]]*)\]\]/g, "$1")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/`+/g, "")
+    .replace(/(\*\*|__|~~|==)/g, "")
+    .replace(/[*_]/g, (c, i, str) => (c === "_" && /\w/.test(str[i - 1] || "") && /\w/.test(str[i + 1] || "") ? "_" : ""))
+    .replace(/[\\<>]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function previewFrom(body) {
+  let t = body
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/~~~[\s\S]*?~~~/g, "")
+    .replace(/%%[\s\S]*?%%/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "");
+  const parts = [];
+  let len = 0;
+  for (let line of t.split(/\r?\n/)) {
+    line = line.trim();
+    if (!line) continue;
+    if (/^#{1,6}\s/.test(line)) continue; // headings
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) continue; // rules
+    if (line.startsWith("|")) continue; // tables
+    line = line
+      .replace(/^>\s*\[![^\]]*\][+-]?\s*/, "") // callout marker
+      .replace(/^(>\s*)+/, "")
+      .replace(/^([-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/, "");
+    const p = plain(line);
+    if (!p) continue;
+    parts.push(p);
+    len += p.length + 1;
+    if (len >= PREVIEW_MAX + 20) break;
+  }
+  let s = parts.join(" ");
+  if (s.length > PREVIEW_MAX) s = s.slice(0, PREVIEW_MAX).trimEnd() + "…";
+  return s;
+}
+
+function ymd(d) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+const indexPath = path.join(root, "index.md");
+const posts = [];
+for (const file of walk(root)) {
+  if (path.basename(file).toLowerCase() === "index.md") continue;
+  const { fm, body } = splitFrontmatter(fs.readFileSync(file, "utf8"));
+  if (/^draft[ \t]*:[ \t]*true\b/mi.test(fm)) continue;
+  const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
+  const title = (fmValue(fm, "title") || path.basename(rel)).replace(/\|/g, "/");
+  const desc = plain(fmValue(fm, "description"));
+  const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
+  posts.push({ rel, title, preview, mtime: fs.statSync(file).mtime });
+}
+posts.sort((a, b) => b.mtime - a.mtime || a.title.localeCompare(b.title, "ko"));
+
+const lines = [START, "", "## 글", ""];
+if (posts.length === 0) lines.push("아직 올라온 글이 없습니다.", "");
+for (const p of posts) {
+  lines.push(`- **[[${p.rel}|${p.title}]]** · ${ymd(p.mtime)}`, "");
+  if (p.preview) lines.push(`  ${p.preview}`, "");
+}
+lines.push(END, "");
+const block = lines.join("\n");
+
+let index = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf8") : "";
+const a = index.indexOf(START);
+const b = index.indexOf(END);
+if (a !== -1 && b > a) index = index.slice(0, a).replace(/\s+$/, "") + "\n\n" + index.slice(b + END.length).replace(/^\s+/, "");
+index = index.replace(/\s+$/, "") + "\n\n" + block;
+fs.writeFileSync(indexPath, index, "utf8");
+console.log(`index.md: ${posts.length} post(s) listed.`);

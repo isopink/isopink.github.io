@@ -16,6 +16,8 @@ plugins:
     enabled: false
   - source: "@quartz-community/footer"
     enabled: false
+  - source: "@quartz-community/search"
+    enabled: false
   # 날짜는 두고 읽는 시간만 숨김
   - source: "@quartz-community/content-meta"
     options:
