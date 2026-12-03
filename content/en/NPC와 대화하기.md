@@ -7,38 +7,38 @@ title: "Talking to an NPC"
 
 </div>
 
-A month ago, I had a coffee chat with K, the CEO of a startup.
+About a month ago, I grabbed coffee with K, a startup CEO.
 
-I went without even knowing what a coffee chat was, or the name of the company.
+I went without even knowing what a "coffee chat" really was—or even the name of his company.
 
-Global hegemony and Korea's future, manufacturing and AI, defense—
+Global power shifts, Korea's future, manufacturing, AI, defense...
 
-K went on talking about things that sounded absurd.
+K kept going on about stuff that sounded totally wild.
 
-At least, that's what I thought at the time.
+At least, that's what I thought back then.
 
-On my way back, looking around a robotics expo,
+On my way home, walking around a robotics expo,
 
-K's words kept coming back to me.
+what K said kept sticking in my head.
 
-**What if K is right?**
+**What if K is actually right?**
 
 ---
 
 ![](https://www.youtube.com/watch?v=CsuXCyiSdF4)
 
-I usually try to stay close to English,
+I usually try to stick with English content,
 
-but these days I watch translated videos when they're up.
+but lately I just watch it when a translated version comes out.
 
-Don't live like an NPC.. don't live passively..
+Don't live like an NPC.. don't just coast through life..
 
-Live proactively.
+Be proactive.
 
-K kept coming to mind.
+K kept popping back into my head.
 
-Predictable answers, obvious reactions, dull conversations—
+Predictable answers, canned reactions, boring small talk.
 
-K must have talked to an NPC that day.
+Yeah—K was definitely talking to an NPC that day.
 
 <p class="back-link"><a href="/en/writing">← Writing</a></p>
