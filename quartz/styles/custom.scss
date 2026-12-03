@@ -4,6 +4,18 @@
 
 $col: 640px;
 
+:root {
+  --w-accent: #c92a2a;
+}
+
+:root[saved-theme="dark"] {
+  --w-accent: #e5534b;
+}
+
+.w-accent {
+  color: var(--w-accent);
+}
+
 html {
   scroll-behavior: auto;
 }
@@ -54,9 +66,15 @@ article,
     letter-spacing: 0.01em;
 
     a {
+      display: inline-block;
       color: var(--gray);
       background: none;
       transition: color 0.15s ease;
+
+      &::first-letter {
+        color: var(--w-accent);
+        font-weight: 600;
+      }
 
       &:hover {
         color: var(--dark);
@@ -167,6 +185,46 @@ article {
 main.full-width > hr,
 main.full-width .page-footer {
   display: none;
+}
+
+// ── 홈 선택 메뉴 (Work / Writing) ───────────────
+
+.home-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+
+  a,
+  a.internal,
+  a.external {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--dark);
+    text-decoration: none;
+    background: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+      opacity: 0.72;
+      transform: translateX(3px);
+    }
+  }
+}
+
+// Work / Writing 섹션 제목의 W 강조
+body[data-slug="Work/index"] .page-header .article-title::first-letter,
+body[data-slug="work/index"] .page-header .article-title::first-letter,
+body[data-slug="writing"] .page-header .article-title::first-letter {
+  color: var(--w-accent);
+}
+
+.post-list .empty-list {
+  color: var(--gray);
+  font-size: 0.9375rem;
 }
 
 // ── 홈 글 목록 ───────────────────────────────────

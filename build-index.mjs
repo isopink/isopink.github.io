@@ -131,71 +131,115 @@ function postDate(fm, file) {
 }
 
 const indexPath = path.join(root, "index.md");
-const posts = [];
+const workDir = path.join(root, "Work");
+const workIndexPath = path.join(workDir, "index.md");
+const writingIndexPath = path.join(root, "writing.md");
+
+function isGeneratedPage(relLower) {
+  return relLower === "index" || relLower === "writing" || relLower === "work/index";
+}
+
+function isWorkRel(rel) {
+  return /^work\//i.test(rel);
+}
+
+const workPosts = [];
+const writingPosts = [];
+
 for (const file of walk(root)) {
-  if (path.basename(file).toLowerCase() === "index.md") continue;
+  const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
+  const relLower = rel.toLowerCase();
+  if (isGeneratedPage(relLower)) continue;
   const { fm, body } = splitFrontmatter(fs.readFileSync(file, "utf8"));
   if (/^draft[ \t]*:[ \t]*true\b/mi.test(fm)) continue;
-  const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
   const title = (fmValue(fm, "title") || path.basename(rel)).replace(/\|/g, "/");
   const desc = plain(fmValue(fm, "description"));
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
-  posts.push({ rel, title, preview, date: postDate(fm, file) });
+  const entry = { rel, title, preview, date: postDate(fm, file) };
+  if (isWorkRel(rel)) workPosts.push(entry);
+  else writingPosts.push(entry);
 }
-// 각 글(사이트용 복사본)에: 맨 위 "읽는 시간", 맨 끝 "← 목록" 링크 추가
-const BACK = '<p class="back-link"><a href="/">← 목록</a></p>';
+
+// 각 글(사이트용 복사본)에: 맨 위 "읽는 시간", 맨 끝 "← Work" 또는 "← Writing" 링크 추가
 const CHARS_PER_MIN = 500; // 한국어 묵독 기준 대략 분당 500자
 function readingMinutes(body) {
   const text = previewSource(body).replace(/\s+/g, "");
   return Math.max(1, Math.round(text.length / CHARS_PER_MIN));
 }
 for (const file of walk(root)) {
-  if (path.basename(file).toLowerCase() === "index.md") continue;
+  const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
+  if (isGeneratedPage(rel.toLowerCase())) continue;
   let t = fs.readFileSync(file, "utf8");
   if (t.includes('class="back-link"')) continue; // 이미 처리됨
   const { fm, body } = splitFrontmatter(t);
   const head = t.slice(0, t.length - body.length);
   const rt = `<p class="reading-time">${readingMinutes(body)}분 읽기</p>`;
-  t = head + rt + "\n\n" + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + BACK + "\n";
+  const back = isWorkRel(rel)
+    ? '<p class="back-link"><a href="/Work">← Work</a></p>'
+    : '<p class="back-link"><a href="/writing">← Writing</a></p>';
+  t = head + rt + "\n\n" + body.replace(/^\s+/, "").replace(/\s*$/, "") + "\n\n" + back + "\n";
   fs.writeFileSync(file, t, "utf8");
 }
 
-posts.sort((a, b) => b.date - a.date || a.title.localeCompare(b.title, "ko"));
+const byDateDesc = (a, b) => b.date - a.date || a.title.localeCompare(b.title, "ko");
+workPosts.sort(byDateDesc);
+writingPosts.sort(byDateDesc);
 
-const lines = [START, "", '<div class="post-list">', ""];
-if (posts.length === 0) lines.push("아직 올라온 글이 없습니다.", "");
-for (const p of posts) {
-  lines.push(`- [[${p.rel}|${p.title}]]`, "");
-  if (p.preview) lines.push(`  ${p.preview}`, "");
+function renderPostList(list, emptyText) {
+  const lines = [START, "", '<div class="post-list">', ""];
+  if (list.length === 0) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
+  for (const p of list) {
+    lines.push(`- [[${p.rel}|${p.title}]]`, "");
+    if (p.preview) lines.push(`  ${p.preview}`, "");
+  }
+  lines.push("</div>", "", '<p class="back-link"><a href="/">← 홈</a></p>', "", END, "");
+  return lines.join("\n");
 }
-lines.push("</div>", "");
-lines.push(END, "");
-const block = lines.join("\n");
 
-let index = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf8") : "";
-
-// index.md에 제목/설명이 없으면 채움 (링크 미리보기 제목이 "index"로 나오는 것 방지)
-{
-  const cfgP = path.join(path.dirname(path.resolve(root)), "quartz.config.yaml");
-  const cfgTitle = fs.existsSync(cfgP)
-    ? ((fs.readFileSync(cfgP, "utf8").match(/^\s*pageTitle:\s*(.*)$/m) || [])[1] || "").trim().replace(/^["']|["']$/g, "")
-    : "";
-  const { fm, body } = splitFrontmatter(index);
-  let lines = fm ? fm.split(/\r?\n/) : [];
-  const t = fmValue(fm, "title") || cfgTitle || "Home";
-  if (!fmValue(fm, "title")) lines = lines.filter((l) => !/^title\s*:/i.test(l)).concat(`title: ${JSON.stringify(t)}`);
-  if (!fmValue(fm, "description")) lines = lines.filter((l) => !/^description\s*:/i.test(l)).concat(`description: ${JSON.stringify(t)}`);
-  index = "---\n" + lines.join("\n") + "\n---\n" + body;
+function upsertSection(filePath, title, description, block) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  let doc = fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+  const { fm, body } = splitFrontmatter(doc);
+  let fmLines = fm ? fm.split(/\r?\n/) : [];
+  if (!fmValue(fm, "title")) fmLines = fmLines.filter((l) => !/^title\s*:/i.test(l)).concat(`title: ${JSON.stringify(title)}`);
+  if (!fmValue(fm, "description")) fmLines = fmLines.filter((l) => !/^description\s*:/i.test(l)).concat(`description: ${JSON.stringify(description)}`);
+  doc = "---\n" + fmLines.join("\n") + "\n---\n" + body;
+  const a = doc.indexOf(START);
+  const b = doc.indexOf(END);
+  if (a !== -1 && b > a) doc = doc.slice(0, a).replace(/\s+$/, "") + "\n\n" + doc.slice(b + END.length).replace(/^\s+/, "");
+  doc = doc.replace(/\s+$/, "") + "\n\n" + block;
+  fs.writeFileSync(filePath, doc, "utf8");
 }
-const a = index.indexOf(START);
-const b = index.indexOf(END);
-if (a !== -1 && b > a) index = index.slice(0, a).replace(/\s+$/, "") + "\n\n" + index.slice(b + END.length).replace(/^\s+/, "");
-index = index.replace(/\s+$/, "") + "\n\n" + block;
-fs.writeFileSync(indexPath, index, "utf8");
+
+// 사이트 제목 읽기
+const cfgPath = path.join(path.dirname(path.resolve(root)), "quartz.config.yaml");
+const cfgTitle = fs.existsSync(cfgPath)
+  ? ((fs.readFileSync(cfgPath, "utf8").match(/^\s*pageTitle:\s*(.*)$/m) || [])[1] || "").trim().replace(/^["']|["']$/g, "")
+  : "W를 찾아서";
+
+// 1. 홈(index.md): Work / Writing 선택 화면
+const homeNavBlock = [
+  START,
+  "",
+  '<nav class="home-nav" aria-label="섹션 선택">',
+  '  <a href="/Work"><span class="w-accent">W</span>ork</a>',
+  '  <a href="/writing"><span class="w-accent">W</span>riting</a>',
+  "</nav>",
+  "",
+  END,
+  "",
+].join("\n");
+
+upsertSection(indexPath, cfgTitle || "W를 찾아서", cfgTitle || "W를 찾아서", homeNavBlock);
+
+// 2. Work 목록 페이지 (content/Work/index.md -> /Work)
+upsertSection(workIndexPath, "Work", `Work — ${cfgTitle}`, renderPostList(workPosts, "아직 올라온 작업이 없습니다."));
+
+// 3. Writing 목록 페이지 (content/writing.md -> /writing)
+upsertSection(writingIndexPath, "Writing", `Writing — ${cfgTitle}`, renderPostList(writingPosts, "아직 올라온 글이 없습니다."));
 
 // Site name (top-left) follows index.md's title: sync it into quartz.config.yaml
-const siteTitle = fmValue(splitFrontmatter(index).fm, "title");
-const cfgPath = path.join(path.dirname(path.resolve(root)), "quartz.config.yaml");
+const siteTitle = fmValue(splitFrontmatter(fs.readFileSync(indexPath, "utf8")).fm, "title");
 if (siteTitle && fs.existsSync(cfgPath)) {
   const cfg = fs.readFileSync(cfgPath, "utf8");
   const next = cfg.replace(/^(\s*pageTitle:).*$/m, (_, k) => `${k} ${JSON.stringify(siteTitle)}`);
@@ -204,4 +248,4 @@ if (siteTitle && fs.existsSync(cfgPath)) {
     console.log(`pageTitle -> ${siteTitle}`);
   }
 }
-console.log(`index.md: ${posts.length} post(s) listed.`);
+console.log(`index.md -> Work (${workPosts.length}), Writing (${writingPosts.length})`);

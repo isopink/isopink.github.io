@@ -34,4 +34,4 @@ Proactive 하게 살자.
 
 K는 그 날 NPC와 대화했음이 분명하다.
 
-<p class="back-link"><a href="/">← 목록</a></p>
+<p class="back-link"><a href="/writing">← Writing</a></p>
