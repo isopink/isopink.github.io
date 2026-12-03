@@ -1,0 +1,16 @@
+extends: default
+configuration:
+  pageTitle: 석민의 생각
+  baseUrl: isopink.github.io
+  locale: ko-KR
+  analytics: null
+  theme:
+    typography:
+      header: Noto Sans KR
+      body: Noto Sans KR
+plugins:
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/isopink
+        Discord Community: null
