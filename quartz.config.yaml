@@ -1,29 +1,75 @@
 extends: default
 configuration:
-  pageTitle: 석민의 생각
+  pageTitle: "Quick S(h)ort"
   baseUrl: isopink.github.io
   locale: ko-KR
   analytics: null
+  enablePopovers: false
   theme:
     typography:
       header: Noto Sans KR
       body: Noto Sans KR
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#ececec"
+        gray: "#8a8a8a"
+        darkgray: "#3a3a3a"
+        dark: "#111111"
+        secondary: "#111111"
+        tertiary: "#555555"
+        highlight: rgba(0, 0, 0, 0.04)
+      darkMode:
+        light: "#111111"
+        lightgray: "#262626"
+        gray: "#7a7a7a"
+        darkgray: "#c8c8c8"
+        dark: "#f2f2f2"
+        secondary: "#f2f2f2"
+        tertiary: "#aaaaaa"
+        highlight: rgba(255, 255, 255, 0.05)
 plugins:
-  # 화면 요소 끄기 (다시 켜려면 enabled: true)
-  - source: "@quartz-community/backlinks"
-    enabled: false
-  - source: "@quartz-community/reader-mode"
-    enabled: false
-  - source: "@quartz-community/footer"
-    enabled: false
-  - source: "@quartz-community/search"
-    enabled: false
-  # 날짜는 두고 읽는 시간만 숨김
+  # 사이트 이름과 다크모드 버튼만 상단 한 줄에
+  - source: "@quartz-community/page-title"
+    layout:
+      position: header
+      priority: 10
+  - source: "@quartz-community/darkmode"
+    layout:
+      position: header
+      priority: 20
+      group: null
+  # 홈에서는 페이지 제목·날짜를 숨김 (목록만)
+  - source: "@quartz-community/article-title"
+    layout:
+      condition: not-index
   - source: "@quartz-community/content-meta"
     options:
       showReadingTime: false
+    layout:
+      condition: not-index
+  # 끄는 것들 (다시 켜려면 enabled: true)
+  - source: "@quartz-community/search"
+    enabled: false
+  - source: "@quartz-community/explorer"
+    enabled: false
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/table-of-contents"
+    enabled: false
+  - source: "@quartz-community/backlinks"
+    enabled: false
+  - source: "@quartz-community/breadcrumbs"
+    enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/footer"
+    enabled: false
 layout:
-  # 좌/우 사이드바 없이 본문만 (page frame: full-width)
+  # 좌/우 사이드바 없는 한 단 레이아웃
   byPageType:
     content:
       template: full-width

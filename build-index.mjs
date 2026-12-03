@@ -104,12 +104,13 @@ for (const file of walk(root)) {
 }
 posts.sort((a, b) => b.mtime - a.mtime || a.title.localeCompare(b.title, "ko"));
 
-const lines = [START, "", "## 글", ""];
+const lines = [START, "", '<div class="post-list">', ""];
 if (posts.length === 0) lines.push("아직 올라온 글이 없습니다.", "");
 for (const p of posts) {
-  lines.push(`- **[[${p.rel}|${p.title}]]** · ${ymd(p.mtime)}`, "");
+  lines.push(`- [[${p.rel}|${p.title}]] <time>${ymd(p.mtime)}</time>`, "");
   if (p.preview) lines.push(`  ${p.preview}`, "");
 }
+lines.push("</div>", "");
 lines.push(END, "");
 const block = lines.join("\n");
 
