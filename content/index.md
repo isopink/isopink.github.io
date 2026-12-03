@@ -1,5 +1,5 @@
 ---
-title: QuickShort
+title: Quick S(h)ort
 ---
 
 <!-- posts:start -->

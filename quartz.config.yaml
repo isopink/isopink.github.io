@@ -22,3 +22,12 @@ plugins:
   - source: "@quartz-community/content-meta"
     options:
       showReadingTime: false
+layout:
+  # 좌/우 사이드바 없이 본문만 (page frame: full-width)
+  byPageType:
+    content:
+      template: full-width
+    folder:
+      template: full-width
+    tag:
+      template: full-width
