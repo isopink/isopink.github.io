@@ -120,4 +120,16 @@ const b = index.indexOf(END);
 if (a !== -1 && b > a) index = index.slice(0, a).replace(/\s+$/, "") + "\n\n" + index.slice(b + END.length).replace(/^\s+/, "");
 index = index.replace(/\s+$/, "") + "\n\n" + block;
 fs.writeFileSync(indexPath, index, "utf8");
+
+// Site name (top-left) follows index.md's title: sync it into quartz.config.yaml
+const siteTitle = fmValue(splitFrontmatter(index).fm, "title");
+const cfgPath = path.join(path.dirname(path.resolve(root)), "quartz.config.yaml");
+if (siteTitle && fs.existsSync(cfgPath)) {
+  const cfg = fs.readFileSync(cfgPath, "utf8");
+  const next = cfg.replace(/^(\s*pageTitle:).*$/m, (_, k) => `${k} ${JSON.stringify(siteTitle)}`);
+  if (next !== cfg) {
+    fs.writeFileSync(cfgPath, next, "utf8");
+    console.log(`pageTitle -> ${siteTitle}`);
+  }
+}
 console.log(`index.md: ${posts.length} post(s) listed.`);

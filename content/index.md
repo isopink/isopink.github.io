@@ -1,5 +1,5 @@
 ---
-title: Lorem ipsum
+title: Lorem Ipsum
 ---
 
 <!-- posts:start -->

@@ -1,6 +1,6 @@
 extends: default
 configuration:
-  pageTitle: "Quick S(h)ort"
+  pageTitle: "Lorem Ipsum"
   baseUrl: isopink.github.io
   locale: ko-KR
   analytics: null
