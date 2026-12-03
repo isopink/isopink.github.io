@@ -6,14 +6,8 @@ description: "W"
 <!-- posts:start -->
 
 <nav class="home-nav" aria-label="섹션 선택">
-  <a class="home-card" href="/Work/">
-    <span class="home-card-title"><span class="w-accent">W</span>ork</span>
-    <span class="home-card-meta"><span>만든 것들</span><span class="home-card-arrow">→</span></span>
-  </a>
-  <a class="home-card" href="/writing">
-    <span class="home-card-title"><span class="w-accent">W</span>riting</span>
-    <span class="home-card-meta"><span>쓴 글들</span><span class="home-card-arrow">→</span></span>
-  </a>
+  <a class="home-half" href="/Work/"><span><span class="w-accent">W</span>ork</span></a>
+  <a class="home-half" href="/writing"><span><span class="w-accent">W</span>riting</span></a>
 </nav>
 
 <!-- posts:end -->
