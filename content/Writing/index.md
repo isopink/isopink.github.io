@@ -9,7 +9,7 @@ description: "W"
 
 <div class="post-list">
 
-- [[Writing/천을귀인 시리즈 1|천을귀인 시리즈 1]]
+- [[Writing/천을귀인 1|천을귀인 1]]
 
 - [[Writing/쓰나미에서 살아남는법|쓰나미에서 살아남는법]]
 
