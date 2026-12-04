@@ -2,12 +2,13 @@
 title: "Who"
 description: "W"
 ---
-I study AI and robotics for the industrial application of Physical Data.
+I study AI and robotics.
+I am interested in the industrial application of Physical Data.
 
 **Current Focus**
-- Autonomous drone flight based on 3D dynamic scene graphs
-- Reinforcement learning and Sim2Real for legged robots
-- An indoor object-search robot using voice and vision
+- Autonomous indoor drone flight based on 3D dynamic scene graphs
+- Policy learning and Sim2Real for legged robots
+- Multimodal autonomous driving robot
 - Multi-agent automated trading
 
 **Interests**
