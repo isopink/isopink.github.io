@@ -24,13 +24,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-// 줄바꿈: 화면 끝까지 채우고, 한글은 단어(어절) 단위로 넘김
-article,
+// 줄바꿈: 제목·목록은 어절 단위(keep-all), 본문은 양쪽 정렬에 맞춰 종이책 방식(normal)
 .post-list {
   p, li, h1, h2, h3, h4, blockquote {
     text-wrap: wrap;
     word-break: keep-all;
     overflow-wrap: break-word;
+  }
+}
+
+article {
+  h1, h2, h3, h4 {
+    text-wrap: wrap;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  p, li, blockquote {
+    text-wrap: wrap;
+    word-break: normal;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
   }
 }
 
@@ -125,6 +141,7 @@ article .back-link {
 article {
   font-size: 0.9375rem;
   line-height: 1.8;
+  letter-spacing: -0.01em;
   color: var(--darkgray);
 
   p {
