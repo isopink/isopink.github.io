@@ -10,7 +10,6 @@ Lately, I'm interested in applying Physical Data to real-world industry.
 - Reinforcement learning and Sim2Real deployment for legged robots
 - An indoor object-finding robot powered by voice and vision
 - Multi-agent AI automated trading experiments
-- RAG fine-tuning
 
 **Things I like**
 - Dark humor
