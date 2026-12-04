@@ -405,6 +405,14 @@ body[data-slug="en/writing/index"] .page-header .article-title::first-letter {
       margin-bottom: 1.25em;
     }
 
+    // 모바일 양쪽 정렬 시 단어 사이 공백이 과하게 벌어지는 현상 방지 (종이책 방식)
+    p,
+    li,
+    blockquote {
+      word-break: normal;
+      hyphens: auto;
+    }
+
     h1 { font-size: 1.3rem; }
     h2 { font-size: 1.15rem; }
     h3 { font-size: 1.025rem; }
