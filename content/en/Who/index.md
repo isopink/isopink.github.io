@@ -14,15 +14,13 @@ Lately, I'm interested in applying Physical Data to real-world industry.
 
 **Things I like**
 - Dark humor
-- Intellectual conversations
+- Critical conversations
 - Dopamine
-- Critiquing things
 - Picking up knowledge from unfamiliar fields
 - Meeting new people
 
-**Hobbies**
-- Teaching math
-- Making money and blowing it
+**Hobby**
+- Blowing money
 
 <!-- posts:start -->
 
