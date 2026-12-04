@@ -2,6 +2,8 @@
 title: "Who"
 description: "W"
 ---
+<div class="en-body" lang="en">
+
 I study AI and robotics.
 I am interested in the industrial application of Physical Data.
 
@@ -15,6 +17,8 @@ I am interested in the industrial application of Physical Data.
 - Traveling to unfamiliar places
 - Absorbing knowledge from new fields
 - Talking with diverse people
+
+</div>
 
 <!-- posts:start -->
 

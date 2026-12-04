@@ -289,7 +289,8 @@ for (const file of allFiles) {
       ? '<p class="back-link"><a href="/Work/">← Work</a></p>'
       : '<p class="back-link"><a href="/Writing/">← Writing</a></p>';
   const cleanBody = body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD";
-  t = head + toggle + "\n\n" + cleanBody + "\n\n" + back + "\n";
+  const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${cleanBody}\n\n</div>` : cleanBody;
+  t = head + toggle + "\n\n" + wrappedBody + "\n\n" + back + "\n";
   fs.writeFileSync(file, t, "utf8");
 }
 
@@ -388,7 +389,8 @@ const enWhoBlock = [
 ].join("\n");
 
 upsertSection(enIndexPath, siteName, siteName, enHomeNav);
-upsertSection(enWhoIndexPath, "Who", siteName, enWhoBlock, enWhoContent);
+const enWhoWrapped = enWhoContent ? `<div class="en-body" lang="en">\n\n${enWhoContent.trim()}\n\n</div>` : "";
+upsertSection(enWhoIndexPath, "Who", siteName, enWhoBlock, enWhoWrapped);
 upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "← Home", "Work/index", "KR"));
 upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "← Home", "Writing/index", "KR"));
 

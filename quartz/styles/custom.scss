@@ -138,6 +138,21 @@ article {
     text-align: justify;
   }
 
+  // 영어 본문 자간·어간·하이픈 보정 (Noto Serif KR 라틴 여백 축소 + lang="en" 하이픈 활성화)
+  .en-body {
+    p,
+    li,
+    blockquote {
+      text-align: justify;
+      text-justify: inter-word;
+      letter-spacing: -0.015em;
+      word-spacing: -0.03em;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      hyphenate-limit-chars: 6 3 2;
+    }
+  }
+
   .back-link,
   .lang-toggle p,
   .post-list p,
@@ -409,8 +424,21 @@ body[data-slug="en/writing/index"] .page-header .article-title::first-letter {
     p,
     li,
     blockquote {
+      text-align: justify;
       word-break: normal;
+      -webkit-hyphens: auto;
       hyphens: auto;
+      hyphenate-limit-chars: 6 3 2;
+    }
+
+    .en-body {
+      p,
+      li,
+      blockquote {
+        letter-spacing: -0.02em;
+        word-spacing: -0.04em;
+        text-justify: inter-word;
+      }
     }
 
     h1 { font-size: 1.3rem; }
