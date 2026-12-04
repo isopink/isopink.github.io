@@ -9,7 +9,7 @@ description: "W"
 
 <div class="post-list">
 
-- [[en/Writing/네트워킹과 기회|Networking and Opportunity]]
+- [[en/Writing/Chain of Network|Chain of Network]]
 
 - [[en/Writing/천을귀인 1|My Benefactors #1]]
 
