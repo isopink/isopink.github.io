@@ -2,8 +2,7 @@
 title: "Who"
 description: "W"
 ---
-I began in architectural design and now study AI and robotics.
-My current interest lies in the industrial application of Physical Data.
+I study AI and robotics. My current interest lies in the industrial application of Physical Data.
 
 **Current Focus**
 - Autonomous indoor drone navigation based on 3D dynamic scene graphs
