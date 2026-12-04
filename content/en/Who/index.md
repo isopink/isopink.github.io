@@ -2,24 +2,24 @@
 title: "Who"
 description: "W"
 ---
-I started in architectural design and now study AI and robotics.
-Lately, I'm interested in applying Physical Data to real-world industry.
+I began in architectural design and now study AI and robotics.
+My current interest lies in the industrial application of Physical Data.
 
-**What I'm working on**
-- Autonomous indoor drone navigation using 3D dynamic scene graphs
+**Current Focus**
+- Autonomous indoor drone navigation based on 3D dynamic scene graphs
 - Reinforcement learning and Sim2Real deployment for legged robots
-- An indoor object-finding robot powered by voice and vision
+- An indoor object-search robot using voice and vision
 - Multi-agent AI automated trading experiments
 
-**Things I like**
+**Interests**
 - Dark humor
-- Critical conversations
+- Critical conversation
 - Dopamine
-- Picking up knowledge from unfamiliar fields
+- Learning about unfamiliar fields
 - Meeting new people
 
 **Hobby**
-- Blowing money
+- Spending money freely
 
 <!-- posts:start -->
 
