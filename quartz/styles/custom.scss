@@ -174,12 +174,23 @@ article {
   }
 
   iframe,
-  figure {
+  figure,
+  audio,
+  embed,
+  object {
     display: block;
     width: 100%;
     max-width: 100%;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  // 유튜브 등 영상 임베드는 모바일에서도 16:9 비율 유지
+  iframe.youtube,
+  iframe[src*="youtube"],
+  iframe[src*="vimeo"] {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   p:has(> img),
