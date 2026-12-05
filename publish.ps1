@@ -1,4 +1,4 @@
-﻿# Publish: copy the vault's site folder into content/, commit, push.
+﻿# Publish: copy published notes (Who + Work/Done + Writing/Done) into content/, commit, push.
 # GitHub Actions then builds and deploys the site.
 $ErrorActionPreference = 'Continue'
 
@@ -20,13 +20,45 @@ if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
 }
 
 # English notes in "60 사이트/en/" are maintained directly by the agent (OpenAI translate.mjs disabled).
+$contentDir = Join-Path $repo 'content'
 
-# Mirror the folder (files removed from the vault folder are removed from the site too)
-robocopy $src.FullName (Join-Path $repo 'content') /MIR /XD .obsidian /XF *.bat AGENTS.md /NFL /NDL /NJH /NJS /NP | Out-Null
+# 1. Mirror Who, en/Who, Image (and exclude Writing/Work so drafts never enter the public repo)
+$excludeDirs = @(
+    '.obsidian',
+    (Join-Path $src.FullName 'Writing'),
+    (Join-Path $src.FullName 'Work'),
+    (Join-Path $src.FullName 'en\Writing'),
+    (Join-Path $src.FullName 'en\Work')
+)
+robocopy $src.FullName $contentDir /MIR /XD $excludeDirs /XF *.bat AGENTS.md /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "ERROR: robocopy failed ($LASTEXITCODE)"; exit 1 }
 
-# Auto-collect embedded images referenced by site notes from anywhere in the vault (e.g., 90 Archive/Image or vault root)
-$contentDir = Join-Path $repo 'content'
+# 2. Publish ONLY notes inside Work/Done and Writing/Done (flattened to content/Work and content/Writing)
+foreach ($sec in @('Work', 'Writing')) {
+    $koDest = Join-Path $contentDir $sec
+    $enDest = Join-Path (Join-Path $contentDir 'en') $sec
+    if (Test-Path -LiteralPath $koDest) { Remove-Item -LiteralPath $koDest -Recurse -Force }
+    if (Test-Path -LiteralPath $enDest) { Remove-Item -LiteralPath $enDest -Recurse -Force }
+    New-Item -ItemType Directory -Path $koDest, $enDest -Force | Out-Null
+
+    $doneDir = Join-Path (Join-Path $src.FullName $sec) 'Done'
+    if (Test-Path -LiteralPath $doneDir) {
+        $enSecDir = Join-Path (Join-Path $src.FullName 'en') $sec
+        $enDoneDir = Join-Path $enSecDir 'Done'
+        foreach ($f in (Get-ChildItem -LiteralPath $doneDir -Filter *.md -File)) {
+            Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $koDest $f.Name) -Force
+            $enCand1 = Join-Path $enDoneDir $f.Name
+            $enCand2 = Join-Path $enSecDir $f.Name
+            if (Test-Path -LiteralPath $enCand1) {
+                Copy-Item -LiteralPath $enCand1 -Destination (Join-Path $enDest $f.Name) -Force
+            } elseif (Test-Path -LiteralPath $enCand2) {
+                Copy-Item -LiteralPath $enCand2 -Destination (Join-Path $enDest $f.Name) -Force
+            }
+        }
+    }
+}
+
+# 3. Auto-collect embedded images referenced by published notes from anywhere in the vault
 $contentImgDir = Join-Path $contentDir 'Image'
 if (-not (Test-Path -LiteralPath $contentImgDir)) { New-Item -ItemType Directory -Path $contentImgDir -Force | Out-Null }
 $mediaExts = '\.(png|jpe?g|gif|webp|svg|avif|mp4|webm|mov)$'
@@ -50,9 +82,9 @@ foreach ($fname in $referenced) {
     }
 }
 
-# Append an auto-generated post list (title + preview) to content/index.md
+# 4. Generate section indexes, language toggles, and post-dates.json
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Host 'ERROR: node not found in PATH.'; exit 1 }
-node (Join-Path $repo 'build-index.mjs') (Join-Path $repo 'content')
+node (Join-Path $repo 'build-index.mjs') $contentDir
 if ($LASTEXITCODE -ne 0) { Write-Host 'ERROR: build-index.mjs failed.'; exit 1 }
 
 git add -A
