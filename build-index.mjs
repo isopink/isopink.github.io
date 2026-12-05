@@ -317,18 +317,20 @@ for (const file of allFiles) {
     : `<p class="back-link"><a href="/${section}/">← ${section}</a></p>`;
   const series = seriesLinkMap.get(rel.toLowerCase());
   const prevLink = series?.prev
-    ? `<p class="series-nav series-prev"><a href="${toHref(series.prev.rel)}">${en ? "← Previous: " : "← 이전 편: "}${escHtml(series.prev.title)}</a></p>`
+    ? `<p class="series-nav series-prev"><a href="${toHref(series.prev.rel)}">${en ? "← Previous" : "← 이전 편"}</a></p>`
     : "";
-  const nextLink = series?.next
-    ? `<p class="series-nav series-next"><a href="${toHref(series.next.rel)}">${en ? "Next: " : "다음 편: "}${escHtml(series.next.title)} →</a></p>`
+  const nextAnchor = series?.next
+    ? `<a class="series-next" href="${toHref(series.next.rel)}">${en ? "Next →" : "다음 편 →"}</a>`
     : "";
+  const bottomNav = nextAnchor
+    ? `<div class="back-link back-link-row"><a href="${en ? `/en/${section}/` : `/${section}/`}">← ${section}</a>${nextAnchor}</div>`
+    : back;
   const cleanBody = body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD";
   const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${cleanBody}\n\n</div>` : cleanBody;
   const parts = [toggle];
   if (prevLink) parts.push(prevLink);
   parts.push(wrappedBody);
-  if (nextLink) parts.push(nextLink);
-  parts.push(back);
+  parts.push(bottomNav);
   t = head + parts.join("\n\n") + "\n";
   fs.writeFileSync(file, t, "utf8");
 }

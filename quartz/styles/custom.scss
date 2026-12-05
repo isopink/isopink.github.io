@@ -116,14 +116,17 @@ article {
   word-break: keep-all;
 }
 
-// 시리즈 이전/다음 편 링크 (이전 편은 글 위, 다음 편은 글 아래)
+// 시리즈 이전/다음 편 링크 (이전 편은 글 위, 다음 편은 글 아래 우측)
 article .series-nav {
   font-size: 0.875rem;
   text-align: left;
 
-  a {
+  a,
+  a.internal,
+  a.external {
     color: var(--gray);
     text-decoration: none;
+    background: none;
     transition: color 0.15s ease;
 
     &:hover {
@@ -133,25 +136,28 @@ article .series-nav {
 }
 
 article .series-prev {
-  margin: 0 0 2rem;
+  margin: -0.75rem 0 2rem;
 }
 
-article .series-next {
-  margin: 3rem 0 0;
-}
-
-article .series-next + .back-link {
-  margin-top: 1.25rem;
-}
-
-// 글 끝 "← 목록"
+// 글 끝 "← 목록" (+ 시리즈 다음 편 있으면 같은 줄 오른쪽)
 article .back-link {
   margin: 4rem 0 0;
   font-size: 0.875rem;
 
-  a {
+  &.back-link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  a,
+  a.internal,
+  a.external {
     color: var(--gray);
     text-decoration: none;
+    background: none;
+    transition: color 0.15s ease;
 
     &:hover {
       color: var(--dark);
