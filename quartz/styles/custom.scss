@@ -334,11 +334,20 @@ main.full-width .page-footer,
   }
 }
 
-// ── 랜딩 페이지 상단 W 옆 한 줄 소식 배너 (Now.md) ──
+// 랜딩 페이지에서는 좌측 상단 W 숨기고 그 자리에 News 한 줄 배너 배치
+body[data-slug="index"],
+body[data-slug="en/index"] {
+  .page-header header .page-title {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+// ── 랜딩 페이지 상단 News 한 줄 소식 배너 (Now.md) ──
 article .home-notice {
   position: absolute;
   top: 4.5rem;
-  left: calc(1.5rem + 2.4rem);
+  left: 1.5rem;
   right: calc(1.5rem + 4.5rem);
   height: 2rem;
   margin: 0;
@@ -568,7 +577,7 @@ article details.who-bio {
 
   article .home-notice {
     top: 1.75rem;
-    left: calc(1.375rem + 2.1rem);
+    left: 1.375rem;
     right: calc(1.375rem + 4.2rem);
 
     p {
