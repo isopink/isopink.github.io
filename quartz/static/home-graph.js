@@ -101,9 +101,17 @@
     function readColors() {
       const st = getComputedStyle(document.documentElement);
       const isDark = document.documentElement.getAttribute("saved-theme") === "dark";
-      const hubFill = isDark ? "rgba(229, 83, 75, 0.72)" : "rgba(201, 42, 42, 0.68)";
-      const hubGlow = isDark ? "rgba(229, 83, 75, 0.16)" : "rgba(201, 42, 42, 0.12)";
-      const hubActive = isDark ? "rgba(229, 83, 75, 0.95)" : "rgba(201, 42, 42, 0.92)";
+      const hubPalette = {
+        "hub:who": isDark
+          ? { fill: "rgba(229, 83, 75, 0.76)", glow: "rgba(229, 83, 75, 0.16)", active: "rgba(229, 83, 75, 0.96)", edge: "rgba(229, 83, 75, 0.55)" }
+          : { fill: "rgba(201, 42, 42, 0.72)", glow: "rgba(201, 42, 42, 0.12)", active: "rgba(201, 42, 42, 0.94)", edge: "rgba(201, 42, 42, 0.48)" },
+        "hub:work": isDark
+          ? { fill: "rgba(108, 158, 212, 0.76)", glow: "rgba(108, 158, 212, 0.16)", active: "rgba(108, 158, 212, 0.96)", edge: "rgba(108, 158, 212, 0.55)" }
+          : { fill: "rgba(58, 104, 158, 0.72)", glow: "rgba(58, 104, 158, 0.12)", active: "rgba(58, 104, 158, 0.94)", edge: "rgba(58, 104, 158, 0.48)" },
+        "hub:writing": isDark
+          ? { fill: "rgba(218, 168, 92, 0.76)", glow: "rgba(218, 168, 92, 0.16)", active: "rgba(218, 168, 92, 0.96)", edge: "rgba(218, 168, 92, 0.55)" }
+          : { fill: "rgba(176, 124, 48, 0.74)", glow: "rgba(176, 124, 48, 0.12)", active: "rgba(176, 124, 48, 0.94)", edge: "rgba(176, 124, 48, 0.48)" },
+      };
       const nodeFill = isDark ? "rgba(200, 200, 200, 0.55)" : "rgba(90, 90, 90, 0.52)";
       const nodeActive = isDark ? "rgba(242, 242, 242, 0.9)" : "rgba(17, 17, 17, 0.88)";
       const labelColor = st.getPropertyValue("--darkgray").trim() || (isDark ? "#c8c8c8" : "#3a3a3a");
@@ -113,9 +121,7 @@
       const edgeDim = isDark ? "rgba(255, 255, 255, 0.04)" : "rgba(0, 0, 0, 0.04)";
       const font = st.getPropertyValue("--bodyFont").trim() || '"Noto Serif KR", serif';
       return {
-        hubFill,
-        hubGlow,
-        hubActive,
+        hubPalette,
         nodeFill,
         nodeActive,
         labelColor,
@@ -213,11 +219,16 @@
         const a = nodes[s];
         const b = nodes[t];
         const isLit = hovered !== -1 && (s === hovered || t === hovered);
+        const hubRef = a.hub ? colors.hubPalette[a.id] : b.hub ? colors.hubPalette[b.id] : null;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
         ctx.lineWidth = isLit ? 1.3 : 0.9;
-        ctx.strokeStyle = isLit ? colors.edgeLit : hovered !== -1 ? colors.edgeDim : colors.edge;
+        ctx.strokeStyle = isLit
+          ? (hubRef ? hubRef.edge : colors.edgeLit)
+          : hovered !== -1
+            ? colors.edgeDim
+            : colors.edge;
         ctx.stroke();
       }
 
@@ -236,15 +247,15 @@
           ctx.globalAlpha = isDim ? 0.24 : 1;
 
           if (n.hub) {
-            // Soft red halo for hub nodes
+            const pal = colors.hubPalette[n.id] || colors.hubPalette["hub:who"];
             ctx.beginPath();
             ctx.arc(n.x, n.y, isHover ? n.r + 6 : n.r + 4.5, 0, Math.PI * 2);
-            ctx.fillStyle = colors.hubGlow;
+            ctx.fillStyle = pal.glow;
             ctx.fill();
 
             ctx.beginPath();
             ctx.arc(n.x, n.y, isHover ? n.r + 1.2 : n.r, 0, Math.PI * 2);
-            ctx.fillStyle = isHover || isNeighbor ? colors.hubActive : colors.hubFill;
+            ctx.fillStyle = isHover || isNeighbor ? pal.active : pal.fill;
             ctx.fill();
 
             // Labels ONLY on hub nodes
