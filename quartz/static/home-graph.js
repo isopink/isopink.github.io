@@ -35,7 +35,7 @@
     function resize() {
       const rect = canvas.getBoundingClientRect();
       width = Math.max(240, rect.width || 600);
-      height = Math.max(220, rect.height || 320);
+      height = Math.max(220, rect.height || 340);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -43,9 +43,7 @@
     }
     resize();
 
-    // Build simulation nodes & edges
     const idToIdx = new Map();
-    const degree = new Array(rawNodes.length).fill(0);
     rawNodes.forEach((n, i) => idToIdx.set(n.id, i));
 
     const edges = [];
@@ -54,8 +52,6 @@
       const t = idToIdx.get(e.target);
       if (s !== undefined && t !== undefined && s !== t) {
         edges.push({ s, t });
-        degree[s]++;
-        degree[t]++;
       }
     }
 
@@ -65,33 +61,70 @@
       adj[t].add(s);
     }
 
+    // Place the 3 hub nodes (Who, Work, Writing) in a balanced triangle; child nodes nearby
+    const hubAnchors = {
+      "hub:who": { x: 0.24, y: 0.34 },
+      "hub:work": { x: 0.28, y: 0.72 },
+      "hub:writing": { x: 0.64, y: 0.5 },
+    };
+
     const nodes = rawNodes.map((n, i) => {
-      const angle = (i / rawNodes.length) * Math.PI * 2 + 0.3;
-      const rad = Math.min(width, height) * 0.28 * (0.7 + ((i * 37) % 10) / 25);
+      const anchor = hubAnchors[n.id];
+      if (anchor) {
+        return {
+          id: n.id,
+          label: n.label || "",
+          href: n.href,
+          hub: true,
+          x: width * anchor.x,
+          y: height * anchor.y,
+          vx: 0,
+          vy: 0,
+          r: 6.5,
+        };
+      }
+      const angle = (i / Math.max(1, rawNodes.length - 3)) * Math.PI * 2;
+      const rad = Math.min(width, height) * 0.22;
       return {
         id: n.id,
-        label: n.label,
+        label: "",
         href: n.href,
-        x: width / 2 + Math.cos(angle) * rad,
-        y: height / 2 + Math.sin(angle) * rad,
+        hub: false,
+        x: width * 0.64 + Math.cos(angle) * rad,
+        y: height * 0.5 + Math.sin(angle) * rad,
         vx: 0,
         vy: 0,
-        r: degree[i] > 0 ? 5 : 4.2,
+        r: 3.6,
       };
     });
 
-    // Read CSS theme colors dynamically
     function readColors() {
       const st = getComputedStyle(document.documentElement);
       const isDark = document.documentElement.getAttribute("saved-theme") === "dark";
-      const accent = st.getPropertyValue("--w-accent").trim() || (isDark ? "#e5534b" : "#c92a2a");
-      const dark = st.getPropertyValue("--dark").trim() || (isDark ? "#f2f2f2" : "#111111");
-      const darkgray = st.getPropertyValue("--darkgray").trim() || (isDark ? "#c8c8c8" : "#3a3a3a");
-      const gray = st.getPropertyValue("--gray").trim() || (isDark ? "#7a7a7a" : "#8a8a8a");
-      const edge = isDark ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.14)";
-      const edgeDim = isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)";
+      const hubFill = isDark ? "rgba(229, 83, 75, 0.72)" : "rgba(201, 42, 42, 0.68)";
+      const hubGlow = isDark ? "rgba(229, 83, 75, 0.16)" : "rgba(201, 42, 42, 0.12)";
+      const hubActive = isDark ? "rgba(229, 83, 75, 0.95)" : "rgba(201, 42, 42, 0.92)";
+      const nodeFill = isDark ? "rgba(200, 200, 200, 0.55)" : "rgba(90, 90, 90, 0.52)";
+      const nodeActive = isDark ? "rgba(242, 242, 242, 0.9)" : "rgba(17, 17, 17, 0.88)";
+      const labelColor = st.getPropertyValue("--darkgray").trim() || (isDark ? "#c8c8c8" : "#3a3a3a");
+      const labelActive = st.getPropertyValue("--dark").trim() || (isDark ? "#f2f2f2" : "#111111");
+      const edge = isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(0, 0, 0, 0.12)";
+      const edgeLit = isDark ? "rgba(229, 83, 75, 0.55)" : "rgba(201, 42, 42, 0.48)";
+      const edgeDim = isDark ? "rgba(255, 255, 255, 0.04)" : "rgba(0, 0, 0, 0.04)";
       const font = st.getPropertyValue("--bodyFont").trim() || '"Noto Serif KR", serif';
-      return { accent, dark, darkgray, gray, edge, edgeDim, font };
+      return {
+        hubFill,
+        hubGlow,
+        hubActive,
+        nodeFill,
+        nodeActive,
+        labelColor,
+        labelActive,
+        edge,
+        edgeLit,
+        edgeDim,
+        font,
+      };
     }
     let colors = readColors();
 
@@ -113,20 +146,22 @@
     function stepPhysics(alpha) {
       const cx = width / 2;
       const cy = height / 2;
-      const repulse = Math.min(width, height) * 5.2;
-      const springLen = Math.min(width, height) * 0.22;
-      const springK = 0.045;
-      const gravity = 0.012;
+      const baseRepulse = Math.min(width, height) * 4.4;
+      const hubSpringLen = Math.min(width, height) * 0.24;
+      const peerSpringLen = Math.min(width, height) * 0.14;
+      const springK = 0.05;
+      const gravity = 0.014;
 
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
-          let dx = nodes[j].x - nodes[i].x;
-          let dy = nodes[j].y - nodes[i].y;
-          let dist2 = dx * dx + dy * dy + 0.01;
-          let dist = Math.sqrt(dist2);
-          let force = (repulse / dist2) * alpha;
-          let fx = (dx / dist) * force;
-          let fy = (dy / dist) * force;
+          const dx = nodes[j].x - nodes[i].x;
+          const dy = nodes[j].y - nodes[i].y;
+          const dist2 = dx * dx + dy * dy + 0.01;
+          const dist = Math.sqrt(dist2);
+          const mult = nodes[i].hub && nodes[j].hub ? 2.4 : nodes[i].hub || nodes[j].hub ? 1.3 : 0.85;
+          const force = ((baseRepulse * mult) / dist2) * alpha;
+          const fx = (dx / dist) * force;
+          const fy = (dy / dist) * force;
           nodes[i].vx -= fx;
           nodes[i].vy -= fy;
           nodes[j].vx += fx;
@@ -140,7 +175,8 @@
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
-        const diff = (dist - springLen) * springK * alpha;
+        const targetLen = a.hub || b.hub ? hubSpringLen : peerSpringLen;
+        const diff = (dist - targetLen) * springK * alpha;
         const fx = (dx / dist) * diff;
         const fy = (dy / dist) * diff;
         a.vx += fx;
@@ -149,8 +185,8 @@
         b.vy -= fy;
       }
 
-      const padX = 48;
-      const padY = 26;
+      const padX = 36;
+      const padY = 24;
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (i === dragging) {
@@ -163,17 +199,16 @@
         n.vx *= 0.84;
         n.vy *= 0.84;
         n.x = Math.max(padX, Math.min(width - padX, n.x + n.vx));
-        n.y = Math.max(padY, Math.min(height - padY - 12, n.y + n.vy));
+        n.y = Math.max(padY, Math.min(height - padY - 14, n.y + n.vy));
       }
     }
 
-    // Pre-settle layout before first paint
-    for (let k = 0; k < 90; k++) stepPhysics(1);
+    for (let k = 0; k < 100; k++) stepPhysics(1);
 
     function draw() {
       ctx.clearRect(0, 0, width, height);
 
-      // Draw edges
+      // Edges
       for (const { s, t } of edges) {
         const a = nodes[s];
         const b = nodes[t];
@@ -181,41 +216,60 @@
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.lineWidth = isLit ? 1.4 : 1;
-        ctx.strokeStyle = isLit ? colors.accent : hovered !== -1 ? colors.edgeDim : colors.edge;
+        ctx.lineWidth = isLit ? 1.3 : 0.9;
+        ctx.strokeStyle = isLit ? colors.edgeLit : hovered !== -1 ? colors.edgeDim : colors.edge;
         ctx.stroke();
       }
 
-      // Draw nodes & labels
-      ctx.font = `11px ${colors.font}`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
+      // Child nodes first, then hub nodes on top
+      for (let pass = 0; pass < 2; pass++) {
+        const wantHub = pass === 1;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (n.hub !== wantHub) continue;
 
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        const isHover = i === hovered;
-        const isNeighbor = hovered !== -1 && adj[hovered].has(i);
-        const isDim = hovered !== -1 && !isHover && !isNeighbor;
+          const isHover = i === hovered;
+          const isNeighbor = hovered !== -1 && adj[hovered].has(i);
+          const isDim = hovered !== -1 && !isHover && !isNeighbor;
 
-        ctx.save();
-        ctx.globalAlpha = isDim ? 0.22 : 1;
+          ctx.save();
+          ctx.globalAlpha = isDim ? 0.24 : 1;
 
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, isHover ? n.r + 1.8 : n.r, 0, Math.PI * 2);
-        ctx.fillStyle = isHover || isNeighbor ? colors.accent : colors.gray;
-        ctx.fill();
+          if (n.hub) {
+            // Soft red halo for hub nodes
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, isHover ? n.r + 6 : n.r + 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = colors.hubGlow;
+            ctx.fill();
 
-        ctx.fillStyle = isHover ? colors.dark : colors.darkgray;
-        ctx.globalAlpha = isDim ? 0.16 : isHover ? 1 : 0.72;
-        ctx.fillText(n.label, n.x, n.y + n.r + 5);
-        ctx.restore();
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, isHover ? n.r + 1.2 : n.r, 0, Math.PI * 2);
+            ctx.fillStyle = isHover || isNeighbor ? colors.hubActive : colors.hubFill;
+            ctx.fill();
+
+            // Labels ONLY on hub nodes
+            ctx.font = `500 12px ${colors.font}`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "top";
+            ctx.fillStyle = isHover ? colors.labelActive : colors.labelColor;
+            ctx.globalAlpha = isDim ? 0.25 : isHover ? 1 : 0.85;
+            ctx.fillText(n.label, n.x, n.y + n.r + 7);
+          } else {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, isHover ? n.r + 1.5 : n.r, 0, Math.PI * 2);
+            ctx.fillStyle = isHover || isNeighbor ? colors.nodeActive : colors.nodeFill;
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
       }
     }
 
-    let energy = 0.6;
+    let energy = 0.55;
     function tick() {
       if (dragging !== -1) energy = Math.max(energy, 0.35);
-      if (energy > 0.01) {
+      if (energy > 0.008) {
         stepPhysics(energy);
         energy *= 0.985;
       }
@@ -232,7 +286,7 @@
 
     function hitTest(x, y) {
       let best = -1;
-      let bestD2 = 18 * 18;
+      let bestD2 = 16 * 16;
       for (let i = 0; i < nodes.length; i++) {
         const dx = nodes[i].x - x;
         const dy = nodes[i].y - y;

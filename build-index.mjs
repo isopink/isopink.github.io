@@ -374,21 +374,33 @@ const cfgTitle = fs.existsSync(cfgPath)
   : "W";
 const siteName = cfgTitle || "W";
 
-// 랜딩 페이지 그래프 뷰 데이터 생성 (시리즈 연결 + 본문 내 위키링크 연결)
-function buildGraphBlock(posts) {
-  if (posts.length === 0) return "";
-  const nodes = posts.map((p) => ({
-    id: p.rel.toLowerCase(),
-    label: p.title,
-    href: toHref(p.rel),
-  }));
+// 랜딩 페이지 그래프 뷰 데이터 생성 (Who / Work / Writing 중심 노드 + 새끼 글 노드 + 시리즈/위키링크 엣지)
+function buildGraphBlock(workPosts, writingPosts, en) {
+  const prefix = en ? "/en" : "";
+  const nodes = [
+    { id: "hub:who", label: "Who", href: `${prefix}/Who/`, hub: true },
+    { id: "hub:work", label: "Work", href: `${prefix}/Work/`, hub: true },
+    { id: "hub:writing", label: "Writing", href: `${prefix}/Writing/`, hub: true },
+  ];
+  const posts = [...workPosts, ...writingPosts];
+  for (const p of posts) {
+    nodes.push({
+      id: p.rel.toLowerCase(),
+      label: "",
+      href: toHref(p.rel),
+      hub: false,
+    });
+  }
+
   const byRel = new Map();
   const byBase = new Map();
   for (const p of posts) {
-    byRel.set(p.rel.toLowerCase(), p.rel.toLowerCase());
-    byBase.set(path.basename(p.rel).toLowerCase(), p.rel.toLowerCase());
-    byBase.set(p.title.toLowerCase(), p.rel.toLowerCase());
+    const id = p.rel.toLowerCase();
+    byRel.set(id, id);
+    byBase.set(path.basename(p.rel).toLowerCase(), id);
+    byBase.set(p.title.toLowerCase(), id);
   }
+
   const edgeSet = new Set();
   const edges = [];
   function addEdge(a, b) {
@@ -398,12 +410,18 @@ function buildGraphBlock(posts) {
     edgeSet.add(key);
     edges.push({ source: a, target: b });
   }
-  // 1) 시리즈 간 엣지
+
+  // 1) 중심 노드와 소속 글 연결
+  for (const p of workPosts) addEdge("hub:work", p.rel.toLowerCase());
+  for (const p of writingPosts) addEdge("hub:writing", p.rel.toLowerCase());
+
+  // 2) 새끼 노드끼리 시리즈 엣지 연결
   for (const p of posts) {
     const s = seriesLinkMap.get(p.rel.toLowerCase());
     if (s?.next) addEdge(p.rel.toLowerCase(), s.next.rel.toLowerCase());
   }
-  // 2) 본문 내 [[...]] 링크 엣지
+
+  // 3) 새끼 노드끼리 본문 내 [[...]] 링크 엣지 연결
   for (const p of posts) {
     const srcId = p.rel.toLowerCase();
     const raw = p.body || "";
@@ -413,6 +431,7 @@ function buildGraphBlock(posts) {
       if (dstId) addEdge(srcId, dstId);
     }
   }
+
   const payload = JSON.stringify({ nodes, edges }).replace(/'/g, "&#39;");
   return [
     `<div class="home-graph-wrap"><canvas id="home-graph" data-graph='${payload}'></canvas></div>`,
@@ -421,7 +440,7 @@ function buildGraphBlock(posts) {
 }
 
 // ── 한국어 페이지 ─────────────────────────────────
-const koGraphBlock = buildGraphBlock([...koWorkPosts, ...koWritingPosts]);
+const koGraphBlock = buildGraphBlock(koWorkPosts, koWritingPosts, false);
 const koHomeNav = [
   START,
   "",
@@ -454,7 +473,7 @@ upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아�
 upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN"));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
-const enGraphBlock = buildGraphBlock([...enWorkPosts, ...enWritingPosts]);
+const enGraphBlock = buildGraphBlock(enWorkPosts, enWritingPosts, true);
 const enHomeNav = [
   START,
   "",
