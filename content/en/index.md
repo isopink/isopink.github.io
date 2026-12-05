@@ -11,4 +11,10 @@ description: "W"
   <a href="/en/Writing/"><span class="w-accent">W</span>riting</a>
 </nav>
 
+<div class="home-notice">
+
+Leaving for New York on December 29.
+
+</div>
+
 <!-- posts:end -->

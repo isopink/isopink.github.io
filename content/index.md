@@ -11,4 +11,10 @@ description: "W"
   <a href="/Writing/"><span class="w-accent">W</span>riting</a>
 </nav>
 
+<div class="home-notice">
+
+12월 29일에 뉴욕으로 출국합니다
+
+</div>
+
 <!-- posts:end -->
