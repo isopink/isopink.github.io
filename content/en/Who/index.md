@@ -7,6 +7,12 @@ description: "W"
 
 <div class="lang-toggle"><a href="/Who/">KR</a></div>
 
+<div class="home-notice">
+
+Leaving for New York on December 29.
+
+</div>
+
 <details class="section-intro who-bio">
 <summary>About</summary>
 

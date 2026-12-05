@@ -7,6 +7,12 @@ description: "W"
 
 <div class="lang-toggle"><a href="/en/Who/">EN</a></div>
 
+<div class="home-notice">
+
+12월 29일에 뉴욕으로 출국합니다
+
+</div>
+
 <details class="section-intro who-bio">
 <summary>소개</summary>
 

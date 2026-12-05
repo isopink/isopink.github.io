@@ -334,9 +334,8 @@ main.full-width .page-footer,
   }
 }
 
-// 랜딩 페이지에서는 좌측 상단 W 숨기고 그 자리에 News 한 줄 배너 배치
-body[data-slug="index"],
-body[data-slug="en/index"] {
+// NEWS 배너가 있는 페이지에서는 좌측 상단 W 숨기고 그 자리에 NEWS 한 줄 배너 배치
+body:has(.home-notice) {
   .page-header header .page-title {
     visibility: hidden;
     pointer-events: none;
@@ -371,11 +370,11 @@ article .home-notice {
     text-overflow: ellipsis;
 
     &::before {
-      content: "News";
+      content: "NEWS";
       flex-shrink: 0;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.05em;
       color: var(--w-accent);
     }
   }

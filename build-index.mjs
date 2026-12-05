@@ -300,7 +300,15 @@ function escHtml(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// 각 글(사이트용 복사본)에: 언어 전환 버튼 + 시리즈 이전/다음 편 링크 + 맨 끝 돌아가기 링크 추가
+function buildHomeNoticeBlock(content) {
+  if (!content) return "";
+  return `<div class="home-notice">\n\n${content}\n\n</div>`;
+}
+
+const koNoticeBlock = buildHomeNoticeBlock(koHomeNotice);
+const enNoticeBlock = buildHomeNoticeBlock(enHomeNotice);
+
+// 각 글(사이트용 복사본)에: 언어 전환 버튼 + 상단 NEWS 배너 + 시리즈 이전/다음 편 링크 + 맨 끝 돌아가기 링크 추가
 for (const file of allFiles) {
   const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
   if (isGeneratedPage(rel.toLowerCase())) continue;
@@ -330,7 +338,9 @@ for (const file of allFiles) {
     : back;
   const cleanBody = body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD";
   const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${cleanBody}\n\n</div>` : cleanBody;
+  const notice = en ? enNoticeBlock : koNoticeBlock;
   const parts = [toggle];
+  if (notice) parts.push(notice);
   if (prevLink) parts.push(prevLink);
   parts.push(wrappedBody);
   parts.push(bottomNav);
@@ -346,8 +356,9 @@ enWhoPosts.sort(byDateDesc);
 enWorkPosts.sort(byDateDesc);
 enWritingPosts.sort(byDateDesc);
 
-function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel, introBlock = "") {
+function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel, introBlock = "", noticeBlock = "") {
   const lines = [START, "", langToggleBlock(toggleTarget, toggleLabel), ""];
+  if (noticeBlock) lines.push(noticeBlock, "");
   if (introBlock) lines.push(introBlock, "");
   lines.push('<div class="post-list">', "");
   if (list.length === 0 && !introBlock) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
@@ -387,13 +398,7 @@ function buildSectionToggle(content, label, en) {
   return `<details class="section-intro who-bio">\n<summary>${label}</summary>\n\n${inner}\n\n</details>`;
 }
 
-function buildHomeNoticeBlock(content) {
-  if (!content) return "";
-  return `<div class="home-notice">\n\n${content}\n\n</div>`;
-}
-
 // ── 한국어 페이지 ─────────────────────────────────
-const koNoticeBlock = buildHomeNoticeBlock(koHomeNotice);
 const koHomeNav = [
   START,
   "",
@@ -414,12 +419,11 @@ const koWhoBio = buildSectionToggle(koWhoContent, "소개", false);
 const koWorkIntro = buildSectionToggle(koWorkContent, "소개", false);
 const koWritingIntro = buildSectionToggle(koWritingContent, "소개", false);
 upsertSection(indexPath, siteName, siteName, koHomeNav);
-upsertSection(whoIndexPath, "Who", siteName, renderPostList(koWhoPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Who/index", "EN", koWhoBio));
-upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "Home", "en/Work/index", "EN", koWorkIntro));
-upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN", koWritingIntro));
+upsertSection(whoIndexPath, "Who", siteName, renderPostList(koWhoPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Who/index", "EN", koWhoBio, koNoticeBlock));
+upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "Home", "en/Work/index", "EN", koWorkIntro, koNoticeBlock));
+upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN", koWritingIntro, koNoticeBlock));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
-const enNoticeBlock = buildHomeNoticeBlock(enHomeNotice);
 const enHomeNav = [
   START,
   "",
@@ -440,9 +444,9 @@ const enWhoBio = buildSectionToggle(enWhoContent, "About", true);
 const enWorkIntro = buildSectionToggle(enWorkContent, "About", true);
 const enWritingIntro = buildSectionToggle(enWritingContent, "About", true);
 upsertSection(enIndexPath, siteName, siteName, enHomeNav);
-upsertSection(enWhoIndexPath, "Who", siteName, renderPostList(enWhoPosts, "No posts yet.", "/en/", "Home", "Who/index", "KR", enWhoBio));
-upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "Home", "Work/index", "KR", enWorkIntro));
-upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "Home", "Writing/index", "KR", enWritingIntro));
+upsertSection(enWhoIndexPath, "Who", siteName, renderPostList(enWhoPosts, "No posts yet.", "/en/", "Home", "Who/index", "KR", enWhoBio, enNoticeBlock));
+upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "Home", "Work/index", "KR", enWorkIntro, enNoticeBlock));
+upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "Home", "Writing/index", "KR", enWritingIntro, enNoticeBlock));
 
 if (datesDirty) {
   fs.writeFileSync(datesPath, JSON.stringify(savedDates, null, 2) + "\n", "utf8");

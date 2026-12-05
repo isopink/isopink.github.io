@@ -3,6 +3,12 @@ title: "LLMorphism"
 ---
 <div class="lang-toggle"><a href="/Writing/LLMorphism">KR</a></div>
 
+<div class="home-notice">
+
+Leaving for New York on December 29.
+
+</div>
+
 <div class="en-body" lang="en">
 
 In the early days of today's large language models, there was a camp that criticized LLMs as **stochastic parrots**. Their argument was that the transformer architecture, inheriting from RNNs, is ultimately a probability calculator predicting the next token—fundamentally no different from a parrot mimicking humans. Harsh as the phrasing may be, it is not technically wrong.
