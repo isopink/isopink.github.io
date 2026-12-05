@@ -179,7 +179,7 @@ function isWritingRel(rel) {
   return /^writing\//i.test(rel);
 }
 
-// 각 섹션의 <Section>.md (Who.md, Work.md, Writing.md) 개괄 설명을 추출해 토글용으로 쓰고 복사본 제거
+// 각 섹션의 <Section>.md (Who.md, Work.md, Writing.md) 개괄 설명 및 홈 한 줄 소식(Now.md) 추출 후 복사본 제거
 function extractSectionIntro(secDir, secName) {
   const introPath = path.join(secDir, `${secName}.md`);
   if (!fs.existsSync(introPath)) return "";
@@ -188,6 +188,8 @@ function extractSectionIntro(secDir, secName) {
   return body.trim();
 }
 
+const koHomeNotice = extractSectionIntro(root, "Now");
+const enHomeNotice = extractSectionIntro(path.join(root, "en"), "Now");
 const koWhoContent = extractSectionIntro(path.join(root, "Who"), "Who");
 const koWorkContent = extractSectionIntro(path.join(root, "Work"), "Work");
 const koWritingContent = extractSectionIntro(path.join(root, "Writing"), "Writing");
@@ -385,7 +387,13 @@ function buildSectionToggle(content, label, en) {
   return `<details class="section-intro who-bio">\n<summary>${label}</summary>\n\n${inner}\n\n</details>`;
 }
 
+function buildHomeNoticeBlock(content) {
+  if (!content) return "";
+  return `<div class="home-notice">\n\n${content}\n\n</div>`;
+}
+
 // ── 한국어 페이지 ─────────────────────────────────
+const koNoticeBlock = buildHomeNoticeBlock(koHomeNotice);
 const koHomeNav = [
   START,
   "",
@@ -394,6 +402,7 @@ const koHomeNav = [
   '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
+  ...(koNoticeBlock ? ["", koNoticeBlock] : []),
   "",
   END,
   "",
@@ -408,6 +417,7 @@ upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아�
 upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN", koWritingIntro));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
+const enNoticeBlock = buildHomeNoticeBlock(enHomeNotice);
 const enHomeNav = [
   START,
   "",
@@ -416,6 +426,7 @@ const enHomeNav = [
   '  <a href="/en/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/en/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
+  ...(enNoticeBlock ? ["", enNoticeBlock] : []),
   "",
   END,
   "",

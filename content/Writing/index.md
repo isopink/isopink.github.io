@@ -10,7 +10,7 @@ description: "W"
 <details class="section-intro who-bio">
 <summary>소개</summary>
 
-제 생각을 공유합니다.
+재밌게 보세여
 
 </details>
 

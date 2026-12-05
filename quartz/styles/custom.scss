@@ -334,6 +334,44 @@ main.full-width .page-footer,
   }
 }
 
+// ── 랜딩 페이지 하단 한 줄 소식 배너 (Now.md) ──────
+article .home-notice {
+  margin-top: 3.5rem;
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--gray);
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--w-accent);
+      transform: translateY(-2px);
+    }
+  }
+
+  a,
+  a.internal,
+  a.external {
+    color: var(--darkgray);
+    text-decoration-color: var(--lightgray);
+
+    &:hover {
+      color: var(--dark);
+      text-decoration-color: var(--dark);
+    }
+  }
+}
+
 // ── 언어 전환 버튼 (다크모드 버튼 왼쪽) ──────────
 .lang-toggle {
   position: absolute;
