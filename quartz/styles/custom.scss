@@ -335,19 +335,15 @@ body[data-slug="en/index"] .page-header .article-title {
   display: none;
 }
 
-// Who / Wiki / Work / Writing 섹션 제목의 W 강조
+// Who / Work / Writing 섹션 제목의 W 강조
 body[data-slug="Who/index"] .page-header .article-title::first-letter,
 body[data-slug="who/index"] .page-header .article-title::first-letter,
-body[data-slug="Wiki/index"] .page-header .article-title::first-letter,
-body[data-slug="wiki/index"] .page-header .article-title::first-letter,
 body[data-slug="Work/index"] .page-header .article-title::first-letter,
 body[data-slug="work/index"] .page-header .article-title::first-letter,
 body[data-slug="Writing/index"] .page-header .article-title::first-letter,
 body[data-slug="writing/index"] .page-header .article-title::first-letter,
 body[data-slug="en/Who/index"] .page-header .article-title::first-letter,
 body[data-slug="en/who/index"] .page-header .article-title::first-letter,
-body[data-slug="en/Wiki/index"] .page-header .article-title::first-letter,
-body[data-slug="en/wiki/index"] .page-header .article-title::first-letter,
 body[data-slug="en/Work/index"] .page-header .article-title::first-letter,
 body[data-slug="en/work/index"] .page-header .article-title::first-letter,
 body[data-slug="en/Writing/index"] .page-header .article-title::first-letter,

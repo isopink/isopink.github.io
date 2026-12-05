@@ -136,25 +136,21 @@ function postDate(fm, canonicalKey) {
 
 const indexPath = path.join(root, "index.md");
 const whoIndexPath = path.join(root, "Who", "index.md");
-const wikiIndexPath = path.join(root, "Wiki", "index.md");
 const workIndexPath = path.join(root, "Work", "index.md");
 const writingIndexPath = path.join(root, "Writing", "index.md");
 
 const enIndexPath = path.join(root, "en", "index.md");
 const enWhoIndexPath = path.join(root, "en", "Who", "index.md");
-const enWikiIndexPath = path.join(root, "en", "Wiki", "index.md");
 const enWorkIndexPath = path.join(root, "en", "Work", "index.md");
 const enWritingIndexPath = path.join(root, "en", "Writing", "index.md");
 
 const GENERATED = new Set([
   "index",
   "who/index",
-  "wiki/index",
   "work/index",
   "writing/index",
   "en/index",
   "en/who/index",
-  "en/wiki/index",
   "en/work/index",
   "en/writing/index",
 ]);
@@ -173,10 +169,6 @@ function stripEn(rel) {
 
 function isWhoRel(rel) {
   return /^who\//i.test(rel);
-}
-
-function isWikiRel(rel) {
-  return /^wiki\//i.test(rel);
 }
 
 function isWorkRel(rel) {
@@ -207,10 +199,8 @@ function extractWhoBody(whoDir) {
 const koWhoContent = extractWhoBody(path.join(root, "Who"));
 const enWhoContent = extractWhoBody(path.join(root, "en", "Who"));
 
-const koWikiPosts = [];
 const koWorkPosts = [];
 const koWritingPosts = [];
-const enWikiPosts = [];
 const enWorkPosts = [];
 const enWritingPosts = [];
 const koRelMap = new Map(); // lower -> actual rel
@@ -235,7 +225,7 @@ for (const file of allFiles) {
   const en = isEnRel(rel);
   const sub = en ? stripEn(rel) : rel;
   if (isWhoRel(sub)) continue;
-  if (!isWikiRel(sub) && !isWorkRel(sub) && !isWritingRel(sub)) continue;
+  if (!isWorkRel(sub) && !isWritingRel(sub)) continue;
 
   const { fm, body } = splitFrontmatter(fs.readFileSync(file, "utf8"));
   if (/^draft[ \t]*:[ \t]*true\b/mi.test(fm)) {
@@ -251,13 +241,11 @@ for (const file of allFiles) {
   const entry = { rel, title, preview, date: postDate(fm, sub.toLowerCase()) };
   if (en) {
     enRelMap.set(sub.toLowerCase(), rel);
-    if (isWikiRel(sub)) enWikiPosts.push(entry);
-    else if (isWorkRel(sub)) enWorkPosts.push(entry);
+    if (isWorkRel(sub)) enWorkPosts.push(entry);
     else enWritingPosts.push(entry);
   } else {
     koRelMap.set(relLower, rel);
-    if (isWikiRel(rel)) koWikiPosts.push(entry);
-    else if (isWorkRel(rel)) koWorkPosts.push(entry);
+    if (isWorkRel(rel)) koWorkPosts.push(entry);
     else koWritingPosts.push(entry);
   }
 }
@@ -283,12 +271,12 @@ for (const file of allFiles) {
   if (isGeneratedPage(rel.toLowerCase())) continue;
   const en = isEnRel(rel);
   const sub = en ? stripEn(rel) : rel;
-  if (!isWikiRel(sub) && !isWorkRel(sub) && !isWritingRel(sub)) continue;
+  if (!isWorkRel(sub) && !isWritingRel(sub)) continue;
   let t = fs.readFileSync(file, "utf8");
   if (t.includes('class="back-link"')) continue;
   const { body } = splitFrontmatter(t);
   const head = t.slice(0, t.length - body.length);
-  const section = isWikiRel(sub) ? "Wiki" : isWorkRel(sub) ? "Work" : "Writing";
+  const section = isWorkRel(sub) ? "Work" : "Writing";
   const toggle = en
     ? langToggleBlock(koRelMap.get(sub.toLowerCase()) || `${section}/index`, "KR")
     : langToggleBlock(enRelMap.get(sub.toLowerCase()) || `en/${section}/index`, "EN");
@@ -302,10 +290,8 @@ for (const file of allFiles) {
 }
 
 const byDateDesc = (a, b) => b.date - a.date || a.title.localeCompare(b.title, "ko");
-koWikiPosts.sort(byDateDesc);
 koWorkPosts.sort(byDateDesc);
 koWritingPosts.sort(byDateDesc);
-enWikiPosts.sort(byDateDesc);
 enWorkPosts.sort(byDateDesc);
 enWritingPosts.sort(byDateDesc);
 
@@ -348,7 +334,6 @@ const koHomeNav = [
   "",
   '<nav class="home-nav" aria-label="섹션 선택">',
   '  <a href="/Who/"><span class="w-accent">W</span>ho</a>',
-  '  <a href="/Wiki/"><span class="w-accent">W</span>iki</a>',
   '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
@@ -370,7 +355,6 @@ const koWhoBlock = [
 
 upsertSection(indexPath, siteName, siteName, koHomeNav);
 upsertSection(whoIndexPath, "Who", siteName, koWhoBlock, koWhoContent);
-upsertSection(wikiIndexPath, "Wiki", siteName, renderPostList(koWikiPosts, "아직 올라온 노트가 없습니다.", "/", "← 홈", "en/Wiki/index", "EN"));
 upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "← 홈", "en/Work/index", "EN"));
 upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "← 홈", "en/Writing/index", "EN"));
 
@@ -380,7 +364,6 @@ const enHomeNav = [
   "",
   '<nav class="home-nav" aria-label="Section navigation">',
   '  <a href="/en/Who/"><span class="w-accent">W</span>ho</a>',
-  '  <a href="/en/Wiki/"><span class="w-accent">W</span>iki</a>',
   '  <a href="/en/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/en/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
@@ -403,7 +386,6 @@ const enWhoBlock = [
 upsertSection(enIndexPath, siteName, siteName, enHomeNav);
 const enWhoWrapped = enWhoContent ? `<div class="en-body" lang="en">\n\n${enWhoContent.trim()}\n\n</div>` : "";
 upsertSection(enWhoIndexPath, "Who", siteName, enWhoBlock, enWhoWrapped);
-upsertSection(enWikiIndexPath, "Wiki", siteName, renderPostList(enWikiPosts, "No notes yet.", "/en/", "← Home", "Wiki/index", "KR"));
 upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "← Home", "Work/index", "KR"));
 upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "← Home", "Writing/index", "KR"));
 
@@ -421,4 +403,4 @@ if (siteTitle && fs.existsSync(cfgPath)) {
     console.log(`pageTitle -> ${siteTitle}`);
   }
 }
-console.log(`KR: Wiki (${koWikiPosts.length}), Work (${koWorkPosts.length}), Writing (${koWritingPosts.length}) | EN: Wiki (${enWikiPosts.length}), Work (${enWorkPosts.length}), Writing (${enWritingPosts.length})`);
+console.log(`KR: Work (${koWorkPosts.length}), Writing (${koWritingPosts.length}) | EN: Work (${enWorkPosts.length}), Writing (${enWritingPosts.length})`);
