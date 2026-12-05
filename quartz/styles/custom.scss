@@ -18,10 +18,22 @@ $col: 640px;
 
 html {
   scroll-behavior: auto;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 body {
   -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+.page,
+#quartz-body {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 // 줄바꿈: 제목·목록은 어절 단위(keep-all), 본문은 양쪽 정렬에 맞춰 종이책 방식(normal)
@@ -222,6 +234,12 @@ article {
     max-width: 100%;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  pre,
+  table {
+    max-width: 100%;
+    overflow-x: auto;
   }
 
   // 유튜브 등 영상 임베드는 모바일에서도 16:9 비율 유지
