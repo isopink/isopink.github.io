@@ -265,7 +265,39 @@ function langToggleBlock(targetSlug, label) {
   return `<div class="lang-toggle"><a href="${toHref(targetSlug)}">${label}</a></div>`;
 }
 
-// 각 글(사이트용 복사본)에: 언어 전환 버튼 + 맨 끝 돌아가기 링크 추가
+// 같은 시리즈("<제목> 1", "<제목> 2" ...) 자동 연결 맵: 이전 편(글 위) / 다음 편(글 아래)
+const seriesLinkMap = new Map(); // relLower -> { prev, next }
+function registerSeries(posts) {
+  const groups = new Map();
+  for (const p of posts) {
+    const m = p.rel.match(/^(.+?)\s+(\d+)$/);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    const num = Number(m[2]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ ...p, num });
+  }
+  for (const list of groups.values()) {
+    if (list.length < 2) continue;
+    list.sort((a, b) => a.num - b.num);
+    for (let i = 0; i < list.length; i++) {
+      seriesLinkMap.set(list[i].rel.toLowerCase(), {
+        prev: i > 0 ? list[i - 1] : null,
+        next: i + 1 < list.length ? list[i + 1] : null,
+      });
+    }
+  }
+}
+registerSeries(koWorkPosts);
+registerSeries(koWritingPosts);
+registerSeries(enWorkPosts);
+registerSeries(enWritingPosts);
+
+function escHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// 각 글(사이트용 복사본)에: 언어 전환 버튼 + 시리즈 이전/다음 편 링크 + 맨 끝 돌아가기 링크 추가
 for (const file of allFiles) {
   const rel = path.relative(root, file).split(path.sep).join("/").replace(/\.md$/i, "");
   if (isGeneratedPage(rel.toLowerCase())) continue;
@@ -283,9 +315,21 @@ for (const file of allFiles) {
   const back = en
     ? `<p class="back-link"><a href="/en/${section}/">← ${section}</a></p>`
     : `<p class="back-link"><a href="/${section}/">← ${section}</a></p>`;
+  const series = seriesLinkMap.get(rel.toLowerCase());
+  const prevLink = series?.prev
+    ? `<p class="series-nav series-prev"><a href="${toHref(series.prev.rel)}">${en ? "← Previous: " : "← 이전 편: "}${escHtml(series.prev.title)}</a></p>`
+    : "";
+  const nextLink = series?.next
+    ? `<p class="series-nav series-next"><a href="${toHref(series.next.rel)}">${en ? "Next: " : "다음 편: "}${escHtml(series.next.title)} →</a></p>`
+    : "";
   const cleanBody = body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD";
   const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${cleanBody}\n\n</div>` : cleanBody;
-  t = head + toggle + "\n\n" + wrappedBody + "\n\n" + back + "\n";
+  const parts = [toggle];
+  if (prevLink) parts.push(prevLink);
+  parts.push(wrappedBody);
+  if (nextLink) parts.push(nextLink);
+  parts.push(back);
+  t = head + parts.join("\n\n") + "\n";
   fs.writeFileSync(file, t, "utf8");
 }
 

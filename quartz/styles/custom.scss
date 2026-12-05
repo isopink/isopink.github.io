@@ -116,6 +116,34 @@ article {
   word-break: keep-all;
 }
 
+// 시리즈 이전/다음 편 링크 (이전 편은 글 위, 다음 편은 글 아래)
+article .series-nav {
+  font-size: 0.875rem;
+  text-align: left;
+
+  a {
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--dark);
+    }
+  }
+}
+
+article .series-prev {
+  margin: 0 0 2rem;
+}
+
+article .series-next {
+  margin: 3rem 0 0;
+}
+
+article .series-next + .back-link {
+  margin-top: 1.25rem;
+}
+
 // 글 끝 "← 목록"
 article .back-link {
   margin: 4rem 0 0;
@@ -171,6 +199,7 @@ article {
   }
 
   .back-link,
+  .series-nav,
   .lang-toggle p,
   .post-list p,
   .post-list li,
