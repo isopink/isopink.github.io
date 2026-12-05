@@ -5,6 +5,8 @@ description: "W"
 
 <!-- posts:start -->
 
+<div class="lang-toggle"><a href="/en/">EN</a></div>
+
 <nav class="home-nav" aria-label="섹션 선택">
   <a href="/Who/"><span class="w-accent">W</span>ho</a>
   <a href="/Work/"><span class="w-accent">W</span>ork</a>

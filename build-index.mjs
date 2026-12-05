@@ -397,6 +397,8 @@ const koNoticeBlock = buildHomeNoticeBlock(koHomeNotice);
 const koHomeNav = [
   START,
   "",
+  langToggleBlock("en/index", "EN"),
+  "",
   '<nav class="home-nav" aria-label="섹션 선택">',
   '  <a href="/Who/"><span class="w-accent">W</span>ho</a>',
   '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
@@ -420,6 +422,8 @@ upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPos
 const enNoticeBlock = buildHomeNoticeBlock(enHomeNotice);
 const enHomeNav = [
   START,
+  "",
+  langToggleBlock("index", "KR"),
   "",
   '<nav class="home-nav" aria-label="Section navigation">',
   '  <a href="/en/Who/"><span class="w-accent">W</span>ho</a>',
