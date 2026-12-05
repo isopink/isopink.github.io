@@ -20,6 +20,6 @@ Physical Data의 산업 적용에 관심이 있다.
 
 <div class="lang-toggle"><a href="/en/Who/">EN</a></div>
 
-<p class="back-link"><a href="/">홈</a></p>
+<p class="back-link"><a href="/">Home</a></p>
 
 <!-- posts:end -->

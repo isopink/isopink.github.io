@@ -238,7 +238,7 @@ for (const file of allFiles) {
   const title = (fmValue(fm, "title") || path.basename(rel)).replace(/\|/g, "/");
   const desc = plain(fmValue(fm, "description"));
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
-  const entry = { rel, title, preview, date: postDate(fm, sub.toLowerCase()) };
+  const entry = { rel, title, preview, body, date: postDate(fm, sub.toLowerCase()) };
   if (en) {
     enRelMap.set(sub.toLowerCase(), rel);
     if (isWorkRel(sub)) enWorkPosts.push(entry);
@@ -374,7 +374,54 @@ const cfgTitle = fs.existsSync(cfgPath)
   : "W";
 const siteName = cfgTitle || "W";
 
+// 랜딩 페이지 그래프 뷰 데이터 생성 (시리즈 연결 + 본문 내 위키링크 연결)
+function buildGraphBlock(posts) {
+  if (posts.length === 0) return "";
+  const nodes = posts.map((p) => ({
+    id: p.rel.toLowerCase(),
+    label: p.title,
+    href: toHref(p.rel),
+  }));
+  const byRel = new Map();
+  const byBase = new Map();
+  for (const p of posts) {
+    byRel.set(p.rel.toLowerCase(), p.rel.toLowerCase());
+    byBase.set(path.basename(p.rel).toLowerCase(), p.rel.toLowerCase());
+    byBase.set(p.title.toLowerCase(), p.rel.toLowerCase());
+  }
+  const edgeSet = new Set();
+  const edges = [];
+  function addEdge(a, b) {
+    if (!a || !b || a === b) return;
+    const key = a < b ? `${a}|${b}` : `${b}|${a}`;
+    if (edgeSet.has(key)) return;
+    edgeSet.add(key);
+    edges.push({ source: a, target: b });
+  }
+  // 1) 시리즈 간 엣지
+  for (const p of posts) {
+    const s = seriesLinkMap.get(p.rel.toLowerCase());
+    if (s?.next) addEdge(p.rel.toLowerCase(), s.next.rel.toLowerCase());
+  }
+  // 2) 본문 내 [[...]] 링크 엣지
+  for (const p of posts) {
+    const srcId = p.rel.toLowerCase();
+    const raw = p.body || "";
+    for (const m of raw.matchAll(/\[\[([^\]|#]+?)(?:[|#][^\]]*)?\]\]/g)) {
+      const target = m[1].trim().replace(/\.md$/i, "").toLowerCase();
+      const dstId = byRel.get(target) || byBase.get(path.basename(target));
+      if (dstId) addEdge(srcId, dstId);
+    }
+  }
+  const payload = JSON.stringify({ nodes, edges }).replace(/'/g, "&#39;");
+  return [
+    `<div class="home-graph-wrap"><canvas id="home-graph" data-graph='${payload}'></canvas></div>`,
+    '<script src="/static/home-graph.js" defer></script>',
+  ].join("\n");
+}
+
 // ── 한국어 페이지 ─────────────────────────────────
+const koGraphBlock = buildGraphBlock([...koWorkPosts, ...koWritingPosts]);
 const koHomeNav = [
   START,
   "",
@@ -383,6 +430,8 @@ const koHomeNav = [
   '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
+  "",
+  koGraphBlock,
   "",
   END,
   "",
@@ -393,7 +442,7 @@ const koWhoBlock = [
   "",
   langToggleBlock("en/Who/index", "EN"),
   "",
-  '<p class="back-link"><a href="/">홈</a></p>',
+  '<p class="back-link"><a href="/">Home</a></p>',
   "",
   END,
   "",
@@ -401,10 +450,11 @@ const koWhoBlock = [
 
 upsertSection(indexPath, siteName, siteName, koHomeNav);
 upsertSection(whoIndexPath, "Who", siteName, koWhoBlock, koWhoContent);
-upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "홈", "en/Work/index", "EN"));
-upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "홈", "en/Writing/index", "EN"));
+upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "Home", "en/Work/index", "EN"));
+upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN"));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
+const enGraphBlock = buildGraphBlock([...enWorkPosts, ...enWritingPosts]);
 const enHomeNav = [
   START,
   "",
@@ -413,6 +463,8 @@ const enHomeNav = [
   '  <a href="/en/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/en/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
+  "",
+  enGraphBlock,
   "",
   END,
   "",
