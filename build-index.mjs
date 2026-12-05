@@ -317,10 +317,10 @@ for (const file of allFiles) {
     : `<p class="back-link"><a href="/${section}/">← ${section}</a></p>`;
   const series = seriesLinkMap.get(rel.toLowerCase());
   const prevLink = series?.prev
-    ? `<p class="series-nav series-prev"><a href="${toHref(series.prev.rel)}">${en ? "← Previous" : "← 이전 편"}</a></p>`
+    ? `<p class="series-nav series-prev"><a href="${toHref(series.prev.rel)}">${en ? "Previous" : "이전 편"}</a></p>`
     : "";
   const nextAnchor = series?.next
-    ? `<a class="series-next" href="${toHref(series.next.rel)}">${en ? "Next →" : "다음 편 →"}</a>`
+    ? `<a class="series-next" href="${toHref(series.next.rel)}">${en ? "Next" : "다음 편"}</a>`
     : "";
   const bottomNav = nextAnchor
     ? `<div class="back-link back-link-row"><a href="${en ? `/en/${section}/` : `/${section}/`}">← ${section}</a>${nextAnchor}</div>`
