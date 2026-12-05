@@ -51,7 +51,7 @@
       const s = idToIdx.get(e.source);
       const t = idToIdx.get(e.target);
       if (s !== undefined && t !== undefined && s !== t) {
-        edges.push({ s, t });
+        edges.push({ s, t, lenScale: 0.72 + Math.random() * 0.75 });
       }
     }
 
@@ -61,43 +61,20 @@
       adj[t].add(s);
     }
 
-    // Place the 3 hub nodes (Who, Work, Writing) widely spread across the canvas
-    const hubAnchors = {
-      "hub:who": { x: 0.18, y: 0.26 },
-      "hub:work": { x: 0.26, y: 0.78 },
-      "hub:writing": { x: 0.68, y: 0.48 },
-    };
-
-    const nodes = rawNodes.map((n, i) => {
-      const anchor = hubAnchors[n.id];
-      if (anchor) {
-        return {
-          id: n.id,
-          label: n.label || "",
-          href: n.href,
-          hub: true,
-          x: width * anchor.x,
-          y: height * anchor.y,
-          vx: 0,
-          vy: 0,
-          r: 6.5,
-        };
-      }
-      const angle = (i / Math.max(1, rawNodes.length - 3)) * Math.PI * 2;
-      const radX = width * 0.26;
-      const radY = height * 0.32;
-      return {
-        id: n.id,
-        label: "",
-        href: n.href,
-        hub: false,
-        x: width * 0.66 + Math.cos(angle) * radX,
-        y: height * 0.5 + Math.sin(angle) * radY,
-        vx: 0,
-        vy: 0,
-        r: 3.6,
-      };
-    });
+    // Organic random scatter across the canvas on each load
+    const nodes = rawNodes.map((n) => ({
+      id: n.id,
+      label: n.hub ? n.label || "" : "",
+      href: n.href,
+      hub: Boolean(n.hub),
+      x: width * (0.12 + Math.random() * 0.76),
+      y: height * (0.14 + Math.random() * 0.72),
+      vx: 0,
+      vy: 0,
+      r: n.hub ? 6.5 : 3.6,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.0004 + Math.random() * 0.0005,
+    }));
 
     function readColors() {
       const st = getComputedStyle(document.documentElement);
@@ -177,13 +154,13 @@
         }
       }
 
-      for (const { s, t } of edges) {
+      for (const { s, t, lenScale } of edges) {
         const a = nodes[s];
         const b = nodes[t];
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
-        const targetLen = a.hub || b.hub ? hubSpringLen : peerSpringLen;
+        const targetLen = (a.hub || b.hub ? hubSpringLen : peerSpringLen) * lenScale;
         const diff = (dist - targetLen) * springK * alpha;
         const fx = (dx / dist) * diff;
         const fy = (dy / dist) * diff;
@@ -280,11 +257,19 @@
     }
 
     let energy = 0.55;
-    function tick() {
+    function tick(now) {
       if (dragging !== -1) energy = Math.max(energy, 0.35);
       if (energy > 0.008) {
         stepPhysics(energy);
         energy *= 0.985;
+      } else {
+        // Subtle ambient floating drift
+        for (let i = 0; i < nodes.length; i++) {
+          if (i === dragging) continue;
+          const n = nodes[i];
+          n.x = Math.max(28, Math.min(width - 28, n.x + Math.cos(now * n.speed + n.phase) * 0.04));
+          n.y = Math.max(20, Math.min(height - 36, n.y + Math.sin(now * n.speed * 1.13 + n.phase) * 0.04));
+        }
       }
       draw();
       activeRaf = requestAnimationFrame(tick);

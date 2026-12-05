@@ -12,6 +12,6 @@ description: "W"
 </nav>
 
 <div class="home-graph-wrap"><canvas id="home-graph" data-graph='{"nodes":[{"id":"hub:who","label":"Who","href":"/en/Who/","hub":true},{"id":"hub:work","label":"Work","href":"/en/Work/","hub":true},{"id":"hub:writing","label":"Writing","href":"/en/Writing/","hub":true},{"id":"en/writing/안전지대 트랩 1","label":"","href":"/en/Writing/%EC%95%88%EC%A0%84%EC%A7%80%EB%8C%80-%ED%8A%B8%EB%9E%A9-1","hub":false},{"id":"en/writing/네트워킹","label":"","href":"/en/Writing/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%82%B9","hub":false},{"id":"en/writing/천을귀인 1","label":"","href":"/en/Writing/%EC%B2%9C%EC%9D%84%EA%B7%80%EC%9D%B8-1","hub":false},{"id":"en/writing/쓰나미에서 살아남는법","label":"","href":"/en/Writing/%EC%93%B0%EB%82%98%EB%AF%B8%EC%97%90%EC%84%9C-%EC%82%B4%EC%95%84%EB%82%A8%EB%8A%94%EB%B2%95","hub":false},{"id":"en/writing/친절하자","label":"","href":"/en/Writing/%EC%B9%9C%EC%A0%88%ED%95%98%EC%9E%90","hub":false},{"id":"en/writing/npc와 대화하기","label":"","href":"/en/Writing/NPC%EC%99%80-%EB%8C%80%ED%99%94%ED%95%98%EA%B8%B0","hub":false}],"edges":[{"source":"hub:writing","target":"en/writing/안전지대 트랩 1"},{"source":"hub:writing","target":"en/writing/네트워킹"},{"source":"hub:writing","target":"en/writing/천을귀인 1"},{"source":"hub:writing","target":"en/writing/쓰나미에서 살아남는법"},{"source":"hub:writing","target":"en/writing/친절하자"},{"source":"hub:writing","target":"en/writing/npc와 대화하기"}]}'></canvas></div>
-<script src="/static/home-graph.js?v=19694012" defer></script>
+<script src="/static/home-graph.js?v=cbfc4f47" defer></script>
 
 <!-- posts:end -->
