@@ -61,11 +61,11 @@
       adj[t].add(s);
     }
 
-    // Place the 3 hub nodes (Who, Work, Writing) in a balanced triangle; child nodes nearby
+    // Place the 3 hub nodes (Who, Work, Writing) widely spread across the canvas
     const hubAnchors = {
-      "hub:who": { x: 0.24, y: 0.34 },
-      "hub:work": { x: 0.28, y: 0.72 },
-      "hub:writing": { x: 0.64, y: 0.5 },
+      "hub:who": { x: 0.18, y: 0.26 },
+      "hub:work": { x: 0.26, y: 0.78 },
+      "hub:writing": { x: 0.68, y: 0.48 },
     };
 
     const nodes = rawNodes.map((n, i) => {
@@ -84,14 +84,15 @@
         };
       }
       const angle = (i / Math.max(1, rawNodes.length - 3)) * Math.PI * 2;
-      const rad = Math.min(width, height) * 0.22;
+      const radX = width * 0.26;
+      const radY = height * 0.32;
       return {
         id: n.id,
         label: "",
         href: n.href,
         hub: false,
-        x: width * 0.64 + Math.cos(angle) * rad,
-        y: height * 0.5 + Math.sin(angle) * rad,
+        x: width * 0.66 + Math.cos(angle) * radX,
+        y: height * 0.5 + Math.sin(angle) * radY,
         vx: 0,
         vy: 0,
         r: 3.6,
@@ -152,11 +153,12 @@
     function stepPhysics(alpha) {
       const cx = width / 2;
       const cy = height / 2;
-      const baseRepulse = Math.min(width, height) * 4.4;
-      const hubSpringLen = Math.min(width, height) * 0.24;
-      const peerSpringLen = Math.min(width, height) * 0.14;
-      const springK = 0.05;
-      const gravity = 0.014;
+      const baseRepulse = Math.max(width, height) * 7.8;
+      const hubSpringLen = Math.min(width, height) * 0.32;
+      const peerSpringLen = Math.min(width, height) * 0.19;
+      const springK = 0.04;
+      const gravityX = 0.0028;
+      const gravityY = 0.0045;
 
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
@@ -164,7 +166,7 @@
           const dy = nodes[j].y - nodes[i].y;
           const dist2 = dx * dx + dy * dy + 0.01;
           const dist = Math.sqrt(dist2);
-          const mult = nodes[i].hub && nodes[j].hub ? 2.4 : nodes[i].hub || nodes[j].hub ? 1.3 : 0.85;
+          const mult = nodes[i].hub && nodes[j].hub ? 3.2 : nodes[i].hub || nodes[j].hub ? 1.5 : 1.0;
           const force = ((baseRepulse * mult) / dist2) * alpha;
           const fx = (dx / dist) * force;
           const fy = (dy / dist) * force;
@@ -191,8 +193,8 @@
         b.vy -= fy;
       }
 
-      const padX = 36;
-      const padY = 24;
+      const padX = 28;
+      const padY = 20;
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (i === dragging) {
@@ -200,12 +202,12 @@
           n.vy = 0;
           continue;
         }
-        n.vx += (cx - n.x) * gravity * alpha;
-        n.vy += (cy - n.y) * gravity * alpha;
+        n.vx += (cx - n.x) * gravityX * alpha;
+        n.vy += (cy - n.y) * gravityY * alpha;
         n.vx *= 0.84;
         n.vy *= 0.84;
         n.x = Math.max(padX, Math.min(width - padX, n.x + n.vx));
-        n.y = Math.max(padY, Math.min(height - padY - 14, n.y + n.vy));
+        n.y = Math.max(padY, Math.min(height - padY - 16, n.y + n.vy));
       }
     }
 
