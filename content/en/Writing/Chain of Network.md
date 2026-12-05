@@ -1,7 +1,8 @@
 ---
 title: "Chain of Network"
+draft: true
 ---
-<div class="lang-toggle"><a href="/Writing/Chain-of-Network">KR</a></div>
+<div class="lang-toggle"><a href="/Writing/">KR</a></div>
 
 <div class="en-body" lang="en">
 

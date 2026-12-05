@@ -11,7 +11,7 @@ description: "W"
 
 - [[Writing/안전지대를 벗어나다|안전지대를 벗어나다]]
 
-- [[Writing/Chain of Network|Chain of Network]]
+- [[Writing/네트워킹|네트워킹]]
 
 - [[Writing/천을귀인 1|천을귀인 1]]
 
