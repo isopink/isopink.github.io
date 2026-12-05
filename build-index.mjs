@@ -2,7 +2,6 @@
 // Usage: node build-index.mjs <content-dir>
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 
 const root = process.argv[2];
 if (!root || !fs.existsSync(root)) {
@@ -380,95 +379,6 @@ const cfgTitle = fs.existsSync(cfgPath)
   : "W";
 const siteName = cfgTitle || "W";
 
-// 랜딩 페이지 그래프 뷰 데이터 생성 (Who / Work / Writing 중심 노드 + 새끼 글 노드 + 시리즈/위키링크 엣지)
-function buildGraphBlock(whoPosts, workPosts, writingPosts, en) {
-  const prefix = en ? "/en" : "";
-  const nodes = [
-    { id: "hub:who", label: "Who", href: `${prefix}/Who/`, hub: true },
-    { id: "hub:work", label: "Work", href: `${prefix}/Work/`, hub: true },
-    { id: "hub:writing", label: "Writing", href: `${prefix}/Writing/`, hub: true },
-  ];
-  const posts = [...whoPosts, ...workPosts, ...writingPosts];
-  for (const p of posts) {
-    nodes.push({
-      id: p.rel.toLowerCase(),
-      label: "",
-      href: toHref(p.rel),
-      hub: false,
-    });
-  }
-
-  const byRel = new Map();
-  const byBase = new Map();
-  for (const p of posts) {
-    const id = p.rel.toLowerCase();
-    byRel.set(id, id);
-    byBase.set(path.basename(p.rel).toLowerCase(), id);
-    byBase.set(p.title.toLowerCase(), id);
-  }
-
-  const edgeSet = new Set();
-  const edges = [];
-  function addEdge(a, b) {
-    if (!a || !b || a === b) return;
-    const key = a < b ? `${a}|${b}` : `${b}|${a}`;
-    if (edgeSet.has(key)) return;
-    edgeSet.add(key);
-    edges.push({ source: a, target: b });
-  }
-
-  // 1) 중심 노드와 소속 글 연결
-  for (const p of whoPosts) addEdge("hub:who", p.rel.toLowerCase());
-  for (const p of workPosts) addEdge("hub:work", p.rel.toLowerCase());
-  for (const p of writingPosts) addEdge("hub:writing", p.rel.toLowerCase());
-
-  // 2) 새끼 노드끼리 시리즈 엣지 연결
-  for (const p of posts) {
-    const s = seriesLinkMap.get(p.rel.toLowerCase());
-    if (s?.next) addEdge(p.rel.toLowerCase(), s.next.rel.toLowerCase());
-  }
-
-  // 3) 새끼 노드끼리 본문 내 [[위키링크]] 및 [마크다운](링크) 엣지 연결
-  const byHref = new Map();
-  for (const p of posts) {
-    byHref.set(toHref(p.rel).toLowerCase(), p.rel.toLowerCase());
-  }
-  byBase.set("who", "hub:who");
-  for (const p of posts) {
-    const srcId = p.rel.toLowerCase();
-    const raw = p.body || "";
-    for (const m of raw.matchAll(/(?<!!)\[\[([^\]|#]+?)(?:[|#][^\]]*)?\]\]/g)) {
-      const target = m[1].trim().replace(/\.md$/i, "").toLowerCase();
-      const dstId = byRel.get(target) || byBase.get(path.basename(target));
-      if (dstId) addEdge(srcId, dstId);
-    }
-    for (const m of raw.matchAll(/(?<!!)\[[^\]]*\]\(([^)#\s]+)(?:#[^)\s]*)?\)/g)) {
-      const rawUrl = m[1].trim();
-      if (/^https?:\/\//i.test(rawUrl)) continue;
-      let decoded = rawUrl;
-      try { decoded = decodeURI(rawUrl); } catch {}
-      const clean = decoded.replace(/\.md$/i, "").toLowerCase();
-      const baseHyphen = path.basename(clean).replace(/-/g, " ");
-      const dstId =
-        byHref.get(rawUrl.toLowerCase()) ||
-        byRel.get(clean.replace(/^\//, "")) ||
-        byBase.get(path.basename(clean)) ||
-        byBase.get(baseHyphen);
-      if (dstId) addEdge(srcId, dstId);
-    }
-  }
-
-  const payload = JSON.stringify({ nodes, edges }).replace(/'/g, "&#39;");
-  const graphJsPath = path.join(repoDir, "quartz", "static", "home-graph.js");
-  const graphVer = fs.existsSync(graphJsPath)
-    ? crypto.createHash("sha1").update(fs.readFileSync(graphJsPath)).digest("hex").slice(0, 8)
-    : "1";
-  return [
-    `<div class="home-graph-wrap"><canvas id="home-graph" data-graph='${payload}'></canvas></div>`,
-    `<script src="/static/home-graph.js?v=${graphVer}" defer></script>`,
-  ].join("\n");
-}
-
 function buildSectionToggle(content, label, en) {
   if (!content) return "";
   const inner = en ? `<div class="en-body" lang="en">\n\n${content}\n\n</div>` : content;
@@ -476,7 +386,6 @@ function buildSectionToggle(content, label, en) {
 }
 
 // ── 한국어 페이지 ─────────────────────────────────
-const koGraphBlock = buildGraphBlock(koWhoPosts, koWorkPosts, koWritingPosts, false);
 const koHomeNav = [
   START,
   "",
@@ -485,8 +394,6 @@ const koHomeNav = [
   '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
-  "",
-  koGraphBlock,
   "",
   END,
   "",
@@ -501,7 +408,6 @@ upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아�
 upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN", koWritingIntro));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
-const enGraphBlock = buildGraphBlock(enWhoPosts, enWorkPosts, enWritingPosts, true);
 const enHomeNav = [
   START,
   "",
@@ -510,8 +416,6 @@ const enHomeNav = [
   '  <a href="/en/Work/"><span class="w-accent">W</span>ork</a>',
   '  <a href="/en/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
-  "",
-  enGraphBlock,
   "",
   END,
   "",
