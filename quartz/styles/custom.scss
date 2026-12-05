@@ -386,6 +386,46 @@ body[data-slug="en/writing/index"] .page-header .article-title::first-letter {
   color: var(--w-accent);
 }
 
+// Who 페이지 상단 자기소개 토글
+article details.who-bio {
+  margin: 0 0 2.25rem;
+  border: none;
+  padding: 0;
+
+  > summary {
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--gray);
+    list-style: none;
+    user-select: none;
+    transition: color 0.15s ease;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "+ ";
+      color: var(--w-accent);
+      font-weight: 600;
+    }
+
+    &:hover {
+      color: var(--dark);
+    }
+  }
+
+  &[open] > summary {
+    color: var(--dark);
+    margin-bottom: 1.25rem;
+
+    &::before {
+      content: "− ";
+    }
+  }
+}
+
 .post-list .empty-list {
   color: var(--gray);
   font-size: 0.9375rem;

@@ -1,4 +1,4 @@
-﻿# Publish: copy published notes (Who + Work/Done + Writing/Done) into content/, commit, push.
+﻿# Publish: copy published notes (Who/Who.md + Who/Done + Work/Done + Writing/Done) into content/, commit, push.
 # GitHub Actions then builds and deploys the site.
 $ErrorActionPreference = 'Continue'
 
@@ -22,30 +22,40 @@ if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
 # English notes in "60 사이트/en/" are maintained directly by the agent (OpenAI translate.mjs disabled).
 $contentDir = Join-Path $repo 'content'
 
-# 1. Mirror Who, en/Who, Image (and exclude Writing/Work so drafts never enter the public repo)
+# 1. Mirror Image and root files (exclude Who/Work/Writing so drafts never enter the public repo)
 $excludeDirs = @(
     '.obsidian',
+    (Join-Path $src.FullName 'Who'),
     (Join-Path $src.FullName 'Writing'),
     (Join-Path $src.FullName 'Work'),
+    (Join-Path $src.FullName 'en\Who'),
     (Join-Path $src.FullName 'en\Writing'),
     (Join-Path $src.FullName 'en\Work')
 )
 robocopy $src.FullName $contentDir /MIR /XD $excludeDirs /XF *.bat AGENTS.md /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "ERROR: robocopy failed ($LASTEXITCODE)"; exit 1 }
 
-# 2. Publish ONLY notes inside Work/Done and Writing/Done (flattened to content/Work and content/Writing)
-foreach ($sec in @('Work', 'Writing')) {
+# 2. Publish Who/Work/Writing Done notes (flattened to content/<Section>/) + Who.md bio
+foreach ($sec in @('Who', 'Work', 'Writing')) {
     $koDest = Join-Path $contentDir $sec
     $enDest = Join-Path (Join-Path $contentDir 'en') $sec
     if (Test-Path -LiteralPath $koDest) { Remove-Item -LiteralPath $koDest -Recurse -Force }
     if (Test-Path -LiteralPath $enDest) { Remove-Item -LiteralPath $enDest -Recurse -Force }
     New-Item -ItemType Directory -Path $koDest, $enDest -Force | Out-Null
 
+    if ($sec -eq 'Who') {
+        $koBio = Join-Path (Join-Path $src.FullName 'Who') 'Who.md'
+        $enBio = Join-Path (Join-Path (Join-Path $src.FullName 'en') 'Who') 'Who.md'
+        if (Test-Path -LiteralPath $koBio) { Copy-Item -LiteralPath $koBio -Destination (Join-Path $koDest 'Who.md') -Force }
+        if (Test-Path -LiteralPath $enBio) { Copy-Item -LiteralPath $enBio -Destination (Join-Path $enDest 'Who.md') -Force }
+    }
+
     $doneDir = Join-Path (Join-Path $src.FullName $sec) 'Done'
     if (Test-Path -LiteralPath $doneDir) {
         $enSecDir = Join-Path (Join-Path $src.FullName 'en') $sec
         $enDoneDir = Join-Path $enSecDir 'Done'
         foreach ($f in (Get-ChildItem -LiteralPath $doneDir -Filter *.md -File)) {
+            if ($sec -eq 'Who' -and $f.Name -ieq 'Who.md') { continue }
             Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $koDest $f.Name) -Force
             $enCand1 = Join-Path $enDoneDir $f.Name
             $enCand2 = Join-Path $enSecDir $f.Name

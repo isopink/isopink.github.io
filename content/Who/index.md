@@ -2,6 +2,14 @@
 title: "Who"
 description: "W"
 ---
+
+<!-- posts:start -->
+
+<div class="lang-toggle"><a href="/en/Who/">EN</a></div>
+
+<details class="who-bio">
+<summary>소개</summary>
+
 AI, Robotics를 공부한다. 
 Physical Data의 산업 적용에 관심이 있다. 
 
@@ -16,9 +24,11 @@ Physical Data의 산업 적용에 관심이 있다.
 - 다양한 사람과 대화하기 
 - 낯선 곳으로의 여행
 
-<!-- posts:start -->
+</details>
 
-<div class="lang-toggle"><a href="/en/Who/">EN</a></div>
+<div class="post-list">
+
+</div>
 
 <p class="back-link"><a href="/">Home</a></p>
 

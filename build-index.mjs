@@ -180,28 +180,22 @@ function isWritingRel(rel) {
   return /^writing\//i.test(rel);
 }
 
-// Who/Who.md (또는 Who 폴더 안의 노트) 내용을 Who/index.md로 병합하고 원본 복사본 제거
-function extractWhoBody(whoDir) {
-  if (!fs.existsSync(whoDir)) return "";
-  const files = fs
-    .readdirSync(whoDir, { withFileTypes: true })
-    .filter((e) => e.isFile() && e.name.toLowerCase().endsWith(".md") && e.name.toLowerCase() !== "index.md")
-    .map((e) => path.join(whoDir, e.name));
-  if (files.length === 0) return "";
-  const bodies = [];
-  for (const f of files) {
-    const { body } = splitFrontmatter(fs.readFileSync(f, "utf8"));
-    if (body.trim()) bodies.push(body.trim());
-    fs.unlinkSync(f); // content/ 복사본만 제거 (볼트 원본은 그대로 유지)
-  }
-  return bodies.join("\n\n");
+// Who/Who.md 자기소개 내용만 추출해 토글용으로 쓰고 복사본 제거 (Who/Done의 다른 글들은 일반 글로 유지)
+function extractWhoBio(whoDir) {
+  const bioPath = path.join(whoDir, "Who.md");
+  if (!fs.existsSync(bioPath)) return "";
+  const { body } = splitFrontmatter(fs.readFileSync(bioPath, "utf8"));
+  fs.unlinkSync(bioPath); // content/ 복사본만 제거 (볼트 원본은 그대로 유지)
+  return body.trim();
 }
 
-const koWhoContent = extractWhoBody(path.join(root, "Who"));
-const enWhoContent = extractWhoBody(path.join(root, "en", "Who"));
+const koWhoContent = extractWhoBio(path.join(root, "Who"));
+const enWhoContent = extractWhoBio(path.join(root, "en", "Who"));
 
+const koWhoPosts = [];
 const koWorkPosts = [];
 const koWritingPosts = [];
+const enWhoPosts = [];
 const enWorkPosts = [];
 const enWritingPosts = [];
 const koRelMap = new Map(); // lower -> actual rel
@@ -225,8 +219,7 @@ for (const file of allFiles) {
   if (isGeneratedPage(relLower)) continue;
   const en = isEnRel(rel);
   const sub = en ? stripEn(rel) : rel;
-  if (isWhoRel(sub)) continue;
-  if (!isWorkRel(sub) && !isWritingRel(sub)) continue;
+  if (!isWhoRel(sub) && !isWorkRel(sub) && !isWritingRel(sub)) continue;
 
   const { fm, body } = splitFrontmatter(fs.readFileSync(file, "utf8"));
   if (/^draft[ \t]*:[ \t]*true\b/mi.test(fm)) {
@@ -242,11 +235,13 @@ for (const file of allFiles) {
   const entry = { rel, title, preview, body, date: postDate(fm, sub.toLowerCase()) };
   if (en) {
     enRelMap.set(sub.toLowerCase(), rel);
-    if (isWorkRel(sub)) enWorkPosts.push(entry);
+    if (isWhoRel(sub)) enWhoPosts.push(entry);
+    else if (isWorkRel(sub)) enWorkPosts.push(entry);
     else enWritingPosts.push(entry);
   } else {
     koRelMap.set(relLower, rel);
-    if (isWorkRel(rel)) koWorkPosts.push(entry);
+    if (isWhoRel(rel)) koWhoPosts.push(entry);
+    else if (isWorkRel(rel)) koWorkPosts.push(entry);
     else koWritingPosts.push(entry);
   }
 }
@@ -289,8 +284,10 @@ function registerSeries(posts) {
     }
   }
 }
+registerSeries(koWhoPosts);
 registerSeries(koWorkPosts);
 registerSeries(koWritingPosts);
+registerSeries(enWhoPosts);
 registerSeries(enWorkPosts);
 registerSeries(enWritingPosts);
 
@@ -304,12 +301,12 @@ for (const file of allFiles) {
   if (isGeneratedPage(rel.toLowerCase())) continue;
   const en = isEnRel(rel);
   const sub = en ? stripEn(rel) : rel;
-  if (!isWorkRel(sub) && !isWritingRel(sub)) continue;
+  if (!isWhoRel(sub) && !isWorkRel(sub) && !isWritingRel(sub)) continue;
   let t = fs.readFileSync(file, "utf8");
   if (t.includes('class="back-link"')) continue;
   const { body } = splitFrontmatter(t);
   const head = t.slice(0, t.length - body.length);
-  const section = isWorkRel(sub) ? "Work" : "Writing";
+  const section = isWhoRel(sub) ? "Who" : isWorkRel(sub) ? "Work" : "Writing";
   const toggle = en
     ? langToggleBlock(koRelMap.get(sub.toLowerCase()) || `${section}/index`, "KR")
     : langToggleBlock(enRelMap.get(sub.toLowerCase()) || `en/${section}/index`, "EN");
@@ -337,14 +334,18 @@ for (const file of allFiles) {
 }
 
 const byDateDesc = (a, b) => b.date - a.date || a.title.localeCompare(b.title, "ko");
+koWhoPosts.sort(byDateDesc);
 koWorkPosts.sort(byDateDesc);
 koWritingPosts.sort(byDateDesc);
+enWhoPosts.sort(byDateDesc);
 enWorkPosts.sort(byDateDesc);
 enWritingPosts.sort(byDateDesc);
 
-function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel) {
-  const lines = [START, "", langToggleBlock(toggleTarget, toggleLabel), "", '<div class="post-list">', ""];
-  if (list.length === 0) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
+function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel, introBlock = "") {
+  const lines = [START, "", langToggleBlock(toggleTarget, toggleLabel), ""];
+  if (introBlock) lines.push(introBlock, "");
+  lines.push('<div class="post-list">', "");
+  if (list.length === 0 && !introBlock) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
   for (const p of list) {
     lines.push(`- [[${p.rel}|${p.title}]]`, "");
   }
@@ -376,14 +377,14 @@ const cfgTitle = fs.existsSync(cfgPath)
 const siteName = cfgTitle || "W";
 
 // 랜딩 페이지 그래프 뷰 데이터 생성 (Who / Work / Writing 중심 노드 + 새끼 글 노드 + 시리즈/위키링크 엣지)
-function buildGraphBlock(workPosts, writingPosts, en) {
+function buildGraphBlock(whoPosts, workPosts, writingPosts, en) {
   const prefix = en ? "/en" : "";
   const nodes = [
     { id: "hub:who", label: "Who", href: `${prefix}/Who/`, hub: true },
     { id: "hub:work", label: "Work", href: `${prefix}/Work/`, hub: true },
     { id: "hub:writing", label: "Writing", href: `${prefix}/Writing/`, hub: true },
   ];
-  const posts = [...workPosts, ...writingPosts];
+  const posts = [...whoPosts, ...workPosts, ...writingPosts];
   for (const p of posts) {
     nodes.push({
       id: p.rel.toLowerCase(),
@@ -413,6 +414,7 @@ function buildGraphBlock(workPosts, writingPosts, en) {
   }
 
   // 1) 중심 노드와 소속 글 연결
+  for (const p of whoPosts) addEdge("hub:who", p.rel.toLowerCase());
   for (const p of workPosts) addEdge("hub:work", p.rel.toLowerCase());
   for (const p of writingPosts) addEdge("hub:writing", p.rel.toLowerCase());
 
@@ -463,8 +465,14 @@ function buildGraphBlock(workPosts, writingPosts, en) {
   ].join("\n");
 }
 
+function buildWhoToggle(content, label, en) {
+  if (!content) return "";
+  const inner = en ? `<div class="en-body" lang="en">\n\n${content}\n\n</div>` : content;
+  return `<details class="who-bio">\n<summary>${label}</summary>\n\n${inner}\n\n</details>`;
+}
+
 // ── 한국어 페이지 ─────────────────────────────────
-const koGraphBlock = buildGraphBlock(koWorkPosts, koWritingPosts, false);
+const koGraphBlock = buildGraphBlock(koWhoPosts, koWorkPosts, koWritingPosts, false);
 const koHomeNav = [
   START,
   "",
@@ -480,24 +488,14 @@ const koHomeNav = [
   "",
 ].join("\n");
 
-const koWhoBlock = [
-  START,
-  "",
-  langToggleBlock("en/Who/index", "EN"),
-  "",
-  '<p class="back-link"><a href="/">Home</a></p>',
-  "",
-  END,
-  "",
-].join("\n");
-
+const koWhoBio = buildWhoToggle(koWhoContent, "소개", false);
 upsertSection(indexPath, siteName, siteName, koHomeNav);
-upsertSection(whoIndexPath, "Who", siteName, koWhoBlock, koWhoContent);
+upsertSection(whoIndexPath, "Who", siteName, renderPostList(koWhoPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Who/index", "EN", koWhoBio));
 upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "Home", "en/Work/index", "EN"));
 upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN"));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
-const enGraphBlock = buildGraphBlock(enWorkPosts, enWritingPosts, true);
+const enGraphBlock = buildGraphBlock(enWhoPosts, enWorkPosts, enWritingPosts, true);
 const enHomeNav = [
   START,
   "",
@@ -513,20 +511,9 @@ const enHomeNav = [
   "",
 ].join("\n");
 
-const enWhoBlock = [
-  START,
-  "",
-  langToggleBlock("Who/index", "KR"),
-  "",
-  '<p class="back-link"><a href="/en/">Home</a></p>',
-  "",
-  END,
-  "",
-].join("\n");
-
+const enWhoBio = buildWhoToggle(enWhoContent, "About", true);
 upsertSection(enIndexPath, siteName, siteName, enHomeNav);
-const enWhoWrapped = enWhoContent ? `<div class="en-body" lang="en">\n\n${enWhoContent.trim()}\n\n</div>` : "";
-upsertSection(enWhoIndexPath, "Who", siteName, enWhoBlock, enWhoWrapped);
+upsertSection(enWhoIndexPath, "Who", siteName, renderPostList(enWhoPosts, "No posts yet.", "/en/", "Home", "Who/index", "KR", enWhoBio));
 upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "Home", "Work/index", "KR"));
 upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "Home", "Writing/index", "KR"));
 
@@ -544,4 +531,4 @@ if (siteTitle && fs.existsSync(cfgPath)) {
     console.log(`pageTitle -> ${siteTitle}`);
   }
 }
-console.log(`KR: Work (${koWorkPosts.length}), Writing (${koWritingPosts.length}) | EN: Work (${enWorkPosts.length}), Writing (${enWritingPosts.length})`);
+console.log(`KR: Who (${koWhoPosts.length}), Work (${koWorkPosts.length}), Writing (${koWritingPosts.length}) | EN: Who (${enWhoPosts.length}), Work (${enWorkPosts.length}), Writing (${enWritingPosts.length})`);
