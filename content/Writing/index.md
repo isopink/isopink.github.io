@@ -10,12 +10,7 @@ description: "W"
 <details class="section-intro who-bio">
 <summary>소개</summary>
 
-생각을 어딘가에 분출하고 싶은데 
-인스타는 그런 플랫폼은 아닌 것 같고 
-스레드는 좀 역하구여 
-링크드인도 아닌 것 같고..  X도.. 
-그래서 제가 만들었어요 
-재밌게 보세여
+제 생각을 공유합니다.
 
 </details>
 
