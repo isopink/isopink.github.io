@@ -12,6 +12,8 @@ description: "W"
 
 <div class="en-body" lang="en">
 
+I will write about things that reflect who I am.
+
 **Current Focus**
 - Autonomous indoor drone flight based on dynamic scene graphs
 - Policy learning and Sim2Real for legged robots
@@ -22,8 +24,6 @@ description: "W"
 - Studying new fields
 - Talking with diverse people
 - Traveling to unfamiliar places
-
-I will write about things that reflect who I am.
 
 </div>
 

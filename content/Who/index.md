@@ -10,6 +10,8 @@ description: "W"
 <details class="section-intro who-bio">
 <summary>소개</summary>
 
+나를 잘 드러내는 것들을 쓰겠습니다. 
+
 **요즘 하는 것들**
 - 동적 장면 그래프 기반 실내 자율비행 드론
 - 보행 로봇 정책 학습 및 Sim2Real 
@@ -20,8 +22,6 @@ description: "W"
 - 새로운 분야를 공부하기
 - 다양한 사람과 대화하기 
 - 낯선 곳으로의 여행
-
-나를 잘 드러내는 것들을 쓰겠습니다.
 
 </details>
 
