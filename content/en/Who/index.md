@@ -11,12 +11,12 @@ I am interested in the industrial application of Physical Data.
 - Autonomous indoor drone flight based on 3D dynamic scene graphs
 - Policy learning and Sim2Real for legged robots
 - Multimodal autonomous driving robot
-- Multi-agent automated trading
+- Multi-agent stock trading
 
 **Interests**
-- Traveling to unfamiliar places
-- Absorbing knowledge from new fields
+- Studying new fields
 - Talking with diverse people
+- Traveling to unfamiliar places
 
 </div>
 
