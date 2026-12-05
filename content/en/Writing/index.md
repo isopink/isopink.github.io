@@ -12,7 +12,12 @@ description: "W"
 
 <div class="en-body" lang="en">
 
-I have a lot on my mind, and nowhere else to let it out.
+I wanted somewhere to let my thoughts out.
+Instagram did not seem like that kind of platform,
+Threads felt a bit off-putting,
+LinkedIn did not feel right either... nor X...
+So I built this myself.
+Hope you enjoy reading.
 
 </div>
 

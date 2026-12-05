@@ -12,13 +12,10 @@ description: "W"
 
 <div class="en-body" lang="en">
 
-I study AI and robotics.
-I am interested in the industrial application of Physical Data.
-
 **Current Focus**
-- Autonomous indoor drone flight based on 3D dynamic scene graphs
+- Autonomous indoor drone flight based on dynamic scene graphs
 - Policy learning and Sim2Real for legged robots
-- Multimodal autonomous driving robot
+- Multimodal autonomous driving
 - Multi-agent stock trading
 
 **Interests**
@@ -26,7 +23,7 @@ I am interested in the industrial application of Physical Data.
 - Talking with diverse people
 - Traveling to unfamiliar places
 
-I will write about my hobbies and my days from time to time.
+I will write about things that reflect who I am.
 
 </div>
 
