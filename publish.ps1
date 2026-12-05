@@ -25,6 +25,31 @@ if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
 robocopy $src.FullName (Join-Path $repo 'content') /MIR /XD .obsidian /XF *.bat AGENTS.md /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "ERROR: robocopy failed ($LASTEXITCODE)"; exit 1 }
 
+# Auto-collect embedded images referenced by site notes from anywhere in the vault (e.g., 90 Archive/Image or vault root)
+$contentDir = Join-Path $repo 'content'
+$contentImgDir = Join-Path $contentDir 'Image'
+if (-not (Test-Path -LiteralPath $contentImgDir)) { New-Item -ItemType Directory -Path $contentImgDir -Force | Out-Null }
+$mediaExts = '\.(png|jpe?g|gif|webp|svg|avif|mp4|webm|mov)$'
+$referenced = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+foreach ($md in (Get-ChildItem -LiteralPath $contentDir -Filter *.md -Recurse -File)) {
+    $raw = Get-Content -LiteralPath $md.FullName -Raw -Encoding UTF8
+    if (-not $raw) { continue }
+    foreach ($m in [regex]::Matches($raw, '!\[\[([^\]|#]+?)(?:[|#][^\]]*)?\]\]')) {
+        $fname = [System.IO.Path]::GetFileName($m.Groups[1].Value.Trim())
+        if ($fname -match $mediaExts) { [void]$referenced.Add($fname) }
+    }
+}
+foreach ($fname in $referenced) {
+    $dest = Join-Path $contentImgDir $fname
+    if (-not (Test-Path -LiteralPath $dest)) {
+        $found = Get-ChildItem -LiteralPath $vault -Filter $fname -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($found) {
+            Copy-Item -LiteralPath $found.FullName -Destination $dest -Force
+            Write-Host "Collected media: $fname"
+        }
+    }
+}
+
 # Append an auto-generated post list (title + preview) to content/index.md
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Host 'ERROR: node not found in PATH.'; exit 1 }
 node (Join-Path $repo 'build-index.mjs') (Join-Path $repo 'content')

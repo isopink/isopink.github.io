@@ -9,6 +9,8 @@ description: "W"
 
 <div class="post-list">
 
+- [[en/Writing/안전지대를 벗어나다|Stepping Out of the Comfort Zone]]
+
 - [[en/Writing/Chain of Network|Chain of Network]]
 
 - [[en/Writing/천을귀인 1|My Benefactors #1]]
