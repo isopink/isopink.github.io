@@ -10,8 +10,7 @@ description: "W"
 <details class="section-intro who-bio">
 <summary>소개</summary>
 
-제가 말이 많은데 분출할 곳이 없네요 
-재밌게 보시길
+제가 생각이 많은데 분출할 곳이 없네요
 
 </details>
 

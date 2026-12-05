@@ -26,6 +26,8 @@ I am interested in the industrial application of Physical Data.
 - Talking with diverse people
 - Traveling to unfamiliar places
 
+I will write about my hobbies and my days from time to time.
+
 </div>
 
 </details>

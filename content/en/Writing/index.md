@@ -12,8 +12,7 @@ description: "W"
 
 <div class="en-body" lang="en">
 
-I have a lot to say, and nowhere else to let it out.
-Hope you enjoy reading.
+I have a lot on my mind, and nowhere else to let it out.
 
 </div>
 

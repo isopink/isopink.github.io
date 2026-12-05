@@ -24,6 +24,8 @@ Physical Data의 산업 적용에 관심이 있다.
 - 다양한 사람과 대화하기 
 - 낯선 곳으로의 여행
 
+취미를, 하루를, 가끔씩 쓸게요
+
 </details>
 
 <div class="post-list">
