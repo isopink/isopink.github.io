@@ -8,4 +8,4 @@
 
 평소 영어를 가까이 하려고 하지만, 요즘은 번역본이 올라와서 본다. NPC처럼 살지 마라.. 수동적으로 살지 마라. Proactive 하게 살자. 계속해서 K가 떠올랐다. 예상되는 답변, 뻔한 반응, 지루한 대화들. K는 그날 NPC와 대화했음이 분명하다.
 
-<p class="back-link"><a href="/Writing/">← Writing</a></p>
+<p class="back-link"><a href="/Writing/">Writing</a></p>

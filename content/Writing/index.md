@@ -33,6 +33,6 @@ description: "W"
 
 </div>
 
-<p class="back-link"><a href="/">← 홈</a></p>
+<p class="back-link"><a href="/">홈</a></p>
 
 <!-- posts:end -->

@@ -24,6 +24,6 @@ I am interested in the industrial application of Physical Data.
 
 <div class="lang-toggle"><a href="/Who/">KR</a></div>
 
-<p class="back-link"><a href="/en/">← Home</a></p>
+<p class="back-link"><a href="/en/">Home</a></p>
 
 <!-- posts:end -->

@@ -13,6 +13,6 @@ description: "W"
 
 </div>
 
-<p class="back-link"><a href="/en/">← Home</a></p>
+<p class="back-link"><a href="/en/">Home</a></p>
 
 <!-- posts:end -->

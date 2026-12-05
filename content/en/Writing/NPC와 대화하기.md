@@ -15,4 +15,4 @@ I usually try to stay close to English, though lately I watch the translated ver
 
 </div>
 
-<p class="back-link"><a href="/en/Writing/">← Writing</a></p>
+<p class="back-link"><a href="/en/Writing/">Writing</a></p>

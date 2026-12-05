@@ -313,8 +313,8 @@ for (const file of allFiles) {
     ? langToggleBlock(koRelMap.get(sub.toLowerCase()) || `${section}/index`, "KR")
     : langToggleBlock(enRelMap.get(sub.toLowerCase()) || `en/${section}/index`, "EN");
   const back = en
-    ? `<p class="back-link"><a href="/en/${section}/">← ${section}</a></p>`
-    : `<p class="back-link"><a href="/${section}/">← ${section}</a></p>`;
+    ? `<p class="back-link"><a href="/en/${section}/">${section}</a></p>`
+    : `<p class="back-link"><a href="/${section}/">${section}</a></p>`;
   const series = seriesLinkMap.get(rel.toLowerCase());
   const prevLink = series?.prev
     ? `<p class="series-nav series-prev"><a href="${toHref(series.prev.rel)}">${en ? "Previous" : "이전 편"}</a></p>`
@@ -323,7 +323,7 @@ for (const file of allFiles) {
     ? `<a class="series-next" href="${toHref(series.next.rel)}">${en ? "Next" : "다음 편"}</a>`
     : "";
   const bottomNav = nextAnchor
-    ? `<div class="back-link back-link-row"><a href="${en ? `/en/${section}/` : `/${section}/`}">← ${section}</a>${nextAnchor}</div>`
+    ? `<div class="back-link back-link-row"><a href="${en ? `/en/${section}/` : `/${section}/`}">${section}</a>${nextAnchor}</div>`
     : back;
   const cleanBody = body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD";
   const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${cleanBody}\n\n</div>` : cleanBody;
@@ -393,7 +393,7 @@ const koWhoBlock = [
   "",
   langToggleBlock("en/Who/index", "EN"),
   "",
-  '<p class="back-link"><a href="/">← 홈</a></p>',
+  '<p class="back-link"><a href="/">홈</a></p>',
   "",
   END,
   "",
@@ -401,8 +401,8 @@ const koWhoBlock = [
 
 upsertSection(indexPath, siteName, siteName, koHomeNav);
 upsertSection(whoIndexPath, "Who", siteName, koWhoBlock, koWhoContent);
-upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "← 홈", "en/Work/index", "EN"));
-upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "← 홈", "en/Writing/index", "EN"));
+upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "홈", "en/Work/index", "EN"));
+upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "홈", "en/Writing/index", "EN"));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
 const enHomeNav = [
@@ -423,7 +423,7 @@ const enWhoBlock = [
   "",
   langToggleBlock("Who/index", "KR"),
   "",
-  '<p class="back-link"><a href="/en/">← Home</a></p>',
+  '<p class="back-link"><a href="/en/">Home</a></p>',
   "",
   END,
   "",
@@ -432,8 +432,8 @@ const enWhoBlock = [
 upsertSection(enIndexPath, siteName, siteName, enHomeNav);
 const enWhoWrapped = enWhoContent ? `<div class="en-body" lang="en">\n\n${enWhoContent.trim()}\n\n</div>` : "";
 upsertSection(enWhoIndexPath, "Who", siteName, enWhoBlock, enWhoWrapped);
-upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "← Home", "Work/index", "KR"));
-upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "← Home", "Writing/index", "KR"));
+upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "Home", "Work/index", "KR"));
+upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "Home", "Writing/index", "KR"));
 
 if (datesDirty) {
   fs.writeFileSync(datesPath, JSON.stringify(savedDates, null, 2) + "\n", "utf8");
