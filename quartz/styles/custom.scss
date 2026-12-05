@@ -446,12 +446,12 @@ body[data-slug="en/writing/index"] .page-header .article-title::first-letter {
   }
 
   .page-header .article-title {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     margin-bottom: 1.5rem;
   }
 
   article {
-    font-size: 0.90625rem;   // ~14.5px: 모바일에서 명조 본문이 깔끔하게 읽히는 크기
+    font-size: 1rem;   // 16px: 모바일에서 명조 본문이 편하게 읽히는 크기
     line-height: 1.8;
 
     p {
