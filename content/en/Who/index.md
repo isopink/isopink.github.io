@@ -7,7 +7,7 @@ description: "W"
 
 <div class="lang-toggle"><a href="/Who/">KR</a></div>
 
-<details class="who-bio">
+<details class="section-intro who-bio">
 <summary>About</summary>
 
 <div class="en-body" lang="en">

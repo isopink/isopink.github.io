@@ -7,7 +7,7 @@ description: "W"
 
 <div class="lang-toggle"><a href="/en/Who/">EN</a></div>
 
-<details class="who-bio">
+<details class="section-intro who-bio">
 <summary>소개</summary>
 
 AI, Robotics를 공부한다. 

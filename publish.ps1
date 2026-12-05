@@ -35,7 +35,7 @@ $excludeDirs = @(
 robocopy $src.FullName $contentDir /MIR /XD $excludeDirs /XF *.bat AGENTS.md /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "ERROR: robocopy failed ($LASTEXITCODE)"; exit 1 }
 
-# 2. Publish Who/Work/Writing Done notes (flattened to content/<Section>/) + Who.md bio
+# 2. Publish Who/Work/Writing Done notes (flattened to content/<Section>/) + <Section>.md intro toggle
 foreach ($sec in @('Who', 'Work', 'Writing')) {
     $koDest = Join-Path $contentDir $sec
     $enDest = Join-Path (Join-Path $contentDir 'en') $sec
@@ -43,19 +43,18 @@ foreach ($sec in @('Who', 'Work', 'Writing')) {
     if (Test-Path -LiteralPath $enDest) { Remove-Item -LiteralPath $enDest -Recurse -Force }
     New-Item -ItemType Directory -Path $koDest, $enDest -Force | Out-Null
 
-    if ($sec -eq 'Who') {
-        $koBio = Join-Path (Join-Path $src.FullName 'Who') 'Who.md'
-        $enBio = Join-Path (Join-Path (Join-Path $src.FullName 'en') 'Who') 'Who.md'
-        if (Test-Path -LiteralPath $koBio) { Copy-Item -LiteralPath $koBio -Destination (Join-Path $koDest 'Who.md') -Force }
-        if (Test-Path -LiteralPath $enBio) { Copy-Item -LiteralPath $enBio -Destination (Join-Path $enDest 'Who.md') -Force }
-    }
+    $introName = "$sec.md"
+    $koIntro = Join-Path (Join-Path $src.FullName $sec) $introName
+    $enIntro = Join-Path (Join-Path (Join-Path $src.FullName 'en') $sec) $introName
+    if (Test-Path -LiteralPath $koIntro) { Copy-Item -LiteralPath $koIntro -Destination (Join-Path $koDest $introName) -Force }
+    if (Test-Path -LiteralPath $enIntro) { Copy-Item -LiteralPath $enIntro -Destination (Join-Path $enDest $introName) -Force }
 
     $doneDir = Join-Path (Join-Path $src.FullName $sec) 'Done'
     if (Test-Path -LiteralPath $doneDir) {
         $enSecDir = Join-Path (Join-Path $src.FullName 'en') $sec
         $enDoneDir = Join-Path $enSecDir 'Done'
         foreach ($f in (Get-ChildItem -LiteralPath $doneDir -Filter *.md -File)) {
-            if ($sec -eq 'Who' -and $f.Name -ieq 'Who.md') { continue }
+            if ($f.Name -ieq $introName) { continue }
             Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $koDest $f.Name) -Force
             $enCand1 = Join-Path $enDoneDir $f.Name
             $enCand2 = Join-Path $enSecDir $f.Name

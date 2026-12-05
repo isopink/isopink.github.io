@@ -180,17 +180,21 @@ function isWritingRel(rel) {
   return /^writing\//i.test(rel);
 }
 
-// Who/Who.md 자기소개 내용만 추출해 토글용으로 쓰고 복사본 제거 (Who/Done의 다른 글들은 일반 글로 유지)
-function extractWhoBio(whoDir) {
-  const bioPath = path.join(whoDir, "Who.md");
-  if (!fs.existsSync(bioPath)) return "";
-  const { body } = splitFrontmatter(fs.readFileSync(bioPath, "utf8"));
-  fs.unlinkSync(bioPath); // content/ 복사본만 제거 (볼트 원본은 그대로 유지)
+// 각 섹션의 <Section>.md (Who.md, Work.md, Writing.md) 개괄 설명을 추출해 토글용으로 쓰고 복사본 제거
+function extractSectionIntro(secDir, secName) {
+  const introPath = path.join(secDir, `${secName}.md`);
+  if (!fs.existsSync(introPath)) return "";
+  const { body } = splitFrontmatter(fs.readFileSync(introPath, "utf8"));
+  fs.unlinkSync(introPath); // content/ 복사본만 제거 (볼트 원본은 그대로 유지)
   return body.trim();
 }
 
-const koWhoContent = extractWhoBio(path.join(root, "Who"));
-const enWhoContent = extractWhoBio(path.join(root, "en", "Who"));
+const koWhoContent = extractSectionIntro(path.join(root, "Who"), "Who");
+const koWorkContent = extractSectionIntro(path.join(root, "Work"), "Work");
+const koWritingContent = extractSectionIntro(path.join(root, "Writing"), "Writing");
+const enWhoContent = extractSectionIntro(path.join(root, "en", "Who"), "Who");
+const enWorkContent = extractSectionIntro(path.join(root, "en", "Work"), "Work");
+const enWritingContent = extractSectionIntro(path.join(root, "en", "Writing"), "Writing");
 
 const koWhoPosts = [];
 const koWorkPosts = [];
@@ -465,10 +469,10 @@ function buildGraphBlock(whoPosts, workPosts, writingPosts, en) {
   ].join("\n");
 }
 
-function buildWhoToggle(content, label, en) {
+function buildSectionToggle(content, label, en) {
   if (!content) return "";
   const inner = en ? `<div class="en-body" lang="en">\n\n${content}\n\n</div>` : content;
-  return `<details class="who-bio">\n<summary>${label}</summary>\n\n${inner}\n\n</details>`;
+  return `<details class="section-intro who-bio">\n<summary>${label}</summary>\n\n${inner}\n\n</details>`;
 }
 
 // ── 한국어 페이지 ─────────────────────────────────
@@ -488,11 +492,13 @@ const koHomeNav = [
   "",
 ].join("\n");
 
-const koWhoBio = buildWhoToggle(koWhoContent, "소개", false);
+const koWhoBio = buildSectionToggle(koWhoContent, "소개", false);
+const koWorkIntro = buildSectionToggle(koWorkContent, "소개", false);
+const koWritingIntro = buildSectionToggle(koWritingContent, "소개", false);
 upsertSection(indexPath, siteName, siteName, koHomeNav);
 upsertSection(whoIndexPath, "Who", siteName, renderPostList(koWhoPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Who/index", "EN", koWhoBio));
-upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "Home", "en/Work/index", "EN"));
-upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN"));
+upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "Home", "en/Work/index", "EN", koWorkIntro));
+upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN", koWritingIntro));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
 const enGraphBlock = buildGraphBlock(enWhoPosts, enWorkPosts, enWritingPosts, true);
@@ -511,11 +517,13 @@ const enHomeNav = [
   "",
 ].join("\n");
 
-const enWhoBio = buildWhoToggle(enWhoContent, "About", true);
+const enWhoBio = buildSectionToggle(enWhoContent, "About", true);
+const enWorkIntro = buildSectionToggle(enWorkContent, "About", true);
+const enWritingIntro = buildSectionToggle(enWritingContent, "About", true);
 upsertSection(enIndexPath, siteName, siteName, enHomeNav);
 upsertSection(enWhoIndexPath, "Who", siteName, renderPostList(enWhoPosts, "No posts yet.", "/en/", "Home", "Who/index", "KR", enWhoBio));
-upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "Home", "Work/index", "KR"));
-upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "Home", "Writing/index", "KR"));
+upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "Home", "Work/index", "KR", enWorkIntro));
+upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "Home", "Writing/index", "KR", enWritingIntro));
 
 if (datesDirty) {
   fs.writeFileSync(datesPath, JSON.stringify(savedDates, null, 2) + "\n", "utf8");
