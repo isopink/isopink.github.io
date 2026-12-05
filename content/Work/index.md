@@ -7,9 +7,14 @@ description: "W"
 
 <div class="lang-toggle"><a href="/en/Work/">EN</a></div>
 
-<div class="post-list">
+<details class="section-intro who-bio">
+<summary>소개</summary>
 
-<p class="empty-list">아직 올라온 작업이 없습니다.</p>
+기억에 남는 작업들을 올립니다
+
+</details>
+
+<div class="post-list">
 
 </div>
 

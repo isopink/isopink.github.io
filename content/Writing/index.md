@@ -7,6 +7,14 @@ description: "W"
 
 <div class="lang-toggle"><a href="/en/Writing/">EN</a></div>
 
+<details class="section-intro who-bio">
+<summary>소개</summary>
+
+제가 말이 많은데 분출할 곳이 없네요 
+재밌게 보시길
+
+</details>
+
 <div class="post-list">
 
 - [[Writing/안전지대 트랩 1|안전지대 트랩 1]]

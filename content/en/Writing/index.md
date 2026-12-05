@@ -7,6 +7,18 @@ description: "W"
 
 <div class="lang-toggle"><a href="/Writing/">KR</a></div>
 
+<details class="section-intro who-bio">
+<summary>About</summary>
+
+<div class="en-body" lang="en">
+
+I have a lot to say, and nowhere else to let it out.
+Hope you enjoy reading.
+
+</div>
+
+</details>
+
 <div class="post-list">
 
 - [[en/Writing/안전지대 트랩 1|The Comfort Zone Trap #1]]

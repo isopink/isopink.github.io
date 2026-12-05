@@ -7,9 +7,18 @@ description: "W"
 
 <div class="lang-toggle"><a href="/Work/">KR</a></div>
 
-<div class="post-list">
+<details class="section-intro who-bio">
+<summary>About</summary>
 
-<p class="empty-list">No works yet.</p>
+<div class="en-body" lang="en">
+
+I post memorable works here.
+
+</div>
+
+</details>
+
+<div class="post-list">
 
 </div>
 
