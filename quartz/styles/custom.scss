@@ -84,8 +84,22 @@ article {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  position: relative;
   margin: 0 0 2.75rem;
   padding: 0 0 1rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--lightgray);
+    opacity: 0.65;
+    transform: scaleY(0.5);
+    transform-origin: bottom;
+  }
 
   .page-title {
     margin: 0;
