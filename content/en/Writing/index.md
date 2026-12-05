@@ -9,7 +9,7 @@ description: "W"
 
 <div class="post-list">
 
-- [[en/Writing/안전지대를 벗어나다|Stepping Out of the Comfort Zone]]
+- [[en/Writing/안전지대 트랩 1|The Comfort Zone Trap #1]]
 
 - [[en/Writing/네트워킹|Networking]]
 
