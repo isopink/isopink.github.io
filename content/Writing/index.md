@@ -9,16 +9,6 @@ description: "W"
 
 <div class="post-list">
 
-- [[Writing/안전지대 트랩 3|안전지대 트랩 3]]
-
-- [[Writing/안전지대 트랩 2|안전지대 트랩 2]]
-
-- [[Writing/천을귀인 4|천을귀인 4]]
-
-- [[Writing/천을귀인 3|천을귀인 3]]
-
-- [[Writing/천을귀인 2|천을귀인 2]]
-
 - [[Writing/안전지대 트랩 1|안전지대 트랩 1]]
 
 - [[Writing/네트워킹|네트워킹]]

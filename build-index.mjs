@@ -2,6 +2,7 @@
 // Usage: node build-index.mjs <content-dir>
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const root = process.argv[2];
 if (!root || !fs.existsSync(root)) {
@@ -452,9 +453,13 @@ function buildGraphBlock(workPosts, writingPosts, en) {
   }
 
   const payload = JSON.stringify({ nodes, edges }).replace(/'/g, "&#39;");
+  const graphJsPath = path.join(repoDir, "quartz", "static", "home-graph.js");
+  const graphVer = fs.existsSync(graphJsPath)
+    ? crypto.createHash("sha1").update(fs.readFileSync(graphJsPath)).digest("hex").slice(0, 8)
+    : "1";
   return [
     `<div class="home-graph-wrap"><canvas id="home-graph" data-graph='${payload}'></canvas></div>`,
-    '<script src="/static/home-graph.js" defer></script>',
+    `<script src="/static/home-graph.js?v=${graphVer}" defer></script>`,
   ].join("\n");
 }
 

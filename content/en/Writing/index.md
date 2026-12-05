@@ -9,16 +9,6 @@ description: "W"
 
 <div class="post-list">
 
-- [[en/Writing/안전지대 트랩 3|The Comfort Zone Trap #3]]
-
-- [[en/Writing/안전지대 트랩 2|The Comfort Zone Trap #2]]
-
-- [[en/Writing/천을귀인 4|My Benefactors #4]]
-
-- [[en/Writing/천을귀인 3|My Benefactors #3]]
-
-- [[en/Writing/천을귀인 2|My Benefactors #2]]
-
 - [[en/Writing/안전지대 트랩 1|The Comfort Zone Trap #1]]
 
 - [[en/Writing/네트워킹|Networking]]
