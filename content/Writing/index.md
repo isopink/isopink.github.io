@@ -16,6 +16,8 @@ description: "W"
 
 <div class="post-list">
 
+- [[Writing/LLMorphism|LLMorphism]]
+
 - [[Writing/안전지대 트랩 1|안전지대 트랩 1]]
 
 - [[Writing/네트워킹|네트워킹]]
