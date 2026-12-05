@@ -5,13 +5,13 @@ title: "LLMorphism"
 
 <div class="en-body" lang="en">
 
-In the early days of today's large language models, there was a camp that criticized LLMs as **stochastic parrots**. Their argument was that the transformer architecture, inheriting from RNNs, is ultimately a probability calculator predicting the next token—fundamentally no different from a parrot mimicking humans. Harsh as the phrasing may be, it is not technically wrong. If my memory serves me right, many prominent scholars stood in that camp.
+In the early days of today's large language models, there was a camp that criticized LLMs as **stochastic parrots**. Their argument was that the transformer architecture, inheriting from RNNs, is ultimately a probability calculator predicting the next token—fundamentally no different from a parrot mimicking humans. Harsh as the phrasing may be, it is not technically wrong.
 
 ![[Pasted image 20261206052146.png]]
 
 Meanwhile, in English, there is the suffix *morphism*. Having encountered mathematical terms such as *isomorphism* and *homomorphism*, I grew familiar with the word—structure-preserving transformations and the like... I will stop the technical talk here.
 
-Recently, I came across the term *LLMorphism*, which concerns a human cognitive bias. Rather than LLMs imitating humans, it poses a striking question: **what if humans have been thinking like LLMs all along?**—the idea that people, too, have been outputting words and assembling sentences probabilistically from the start. Does that not sound fairly plausible?
+Recently, I came across the term *LLMorphism*, which concerns a human cognitive bias. Rather than LLMs imitating humans, it poses a striking question: **what if humans have been thinking like LLMs all along?**—the idea that people, too, have been outputting words and assembling sentences probabilistically from the start.
 
 Setting aside whether LLMorphism is true or false, what I have been witnessing lately is *GPTmorphism*: works created entirely by humans being met with suspicion that they were written by GPT.
 
