@@ -17,6 +17,8 @@ Setting aside whether LLMorphism is true or false, what I have been witnessing l
 
 ![[Pasted image 20261206050859.png]]
 
+I sincerely hope Hyewon escapes the swamp of Korean men.
+
 </div>
 
 <p class="back-link"><a href="/en/Writing/">Writing</a></p>
