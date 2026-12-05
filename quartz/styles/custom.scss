@@ -116,21 +116,37 @@ article {
   word-break: keep-all;
 }
 
-// 시리즈 이전/다음 편 링크 (이전 편은 글 위, 다음 편은 글 아래 우측)
-article .series-nav {
+// 시리즈 이전/다음 편 링크 & 글 끝 "← 목록"
+// 기본: 본문 주색(다크모드 흰색), 호버: 밑줄 없이 포인트 컬러(빨간색)로 그라데이션 전환
+article .series-nav,
+article .back-link {
   font-size: 0.875rem;
   text-align: left;
 
   a,
   a.internal,
   a.external {
-    color: var(--gray);
+    display: inline-block;
     text-decoration: none;
-    background: none;
-    transition: color 0.15s ease;
+    text-decoration-color: transparent;
+    background-image: linear-gradient(
+      90deg,
+      var(--w-accent) 0%,
+      var(--w-accent) 42%,
+      var(--dark) 58%,
+      var(--dark) 100%
+    );
+    background-size: 240% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: background-position 0.35s ease;
 
     &:hover {
-      color: var(--dark);
+      background-position: 0% 0;
+      text-decoration: none;
+      text-decoration-color: transparent;
     }
   }
 }
@@ -139,29 +155,14 @@ article .series-prev {
   margin: -0.75rem 0 2rem;
 }
 
-// 글 끝 "← 목록" (+ 시리즈 다음 편 있으면 같은 줄 오른쪽)
 article .back-link {
   margin: 4rem 0 0;
-  font-size: 0.875rem;
 
   &.back-link-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-  }
-
-  a,
-  a.internal,
-  a.external {
-    color: var(--gray);
-    text-decoration: none;
-    background: none;
-    transition: color 0.15s ease;
-
-    &:hover {
-      color: var(--dark);
-    }
   }
 }
 
