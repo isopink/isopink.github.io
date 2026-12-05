@@ -421,13 +421,32 @@ function buildGraphBlock(workPosts, writingPosts, en) {
     if (s?.next) addEdge(p.rel.toLowerCase(), s.next.rel.toLowerCase());
   }
 
-  // 3) 새끼 노드끼리 본문 내 [[...]] 링크 엣지 연결
+  // 3) 새끼 노드끼리 본문 내 [[위키링크]] 및 [마크다운](링크) 엣지 연결
+  const byHref = new Map();
+  for (const p of posts) {
+    byHref.set(toHref(p.rel).toLowerCase(), p.rel.toLowerCase());
+  }
+  byBase.set("who", "hub:who");
   for (const p of posts) {
     const srcId = p.rel.toLowerCase();
     const raw = p.body || "";
-    for (const m of raw.matchAll(/\[\[([^\]|#]+?)(?:[|#][^\]]*)?\]\]/g)) {
+    for (const m of raw.matchAll(/(?<!!)\[\[([^\]|#]+?)(?:[|#][^\]]*)?\]\]/g)) {
       const target = m[1].trim().replace(/\.md$/i, "").toLowerCase();
       const dstId = byRel.get(target) || byBase.get(path.basename(target));
+      if (dstId) addEdge(srcId, dstId);
+    }
+    for (const m of raw.matchAll(/(?<!!)\[[^\]]*\]\(([^)#\s]+)(?:#[^)\s]*)?\)/g)) {
+      const rawUrl = m[1].trim();
+      if (/^https?:\/\//i.test(rawUrl)) continue;
+      let decoded = rawUrl;
+      try { decoded = decodeURI(rawUrl); } catch {}
+      const clean = decoded.replace(/\.md$/i, "").toLowerCase();
+      const baseHyphen = path.basename(clean).replace(/-/g, " ");
+      const dstId =
+        byHref.get(rawUrl.toLowerCase()) ||
+        byRel.get(clean.replace(/^\//, "")) ||
+        byBase.get(path.basename(clean)) ||
+        byBase.get(baseHyphen);
       if (dstId) addEdge(srcId, dstId);
     }
   }
