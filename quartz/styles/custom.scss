@@ -362,12 +362,12 @@ article .home-notice {
     text-overflow: ellipsis;
 
     &::before {
-      content: "";
+      content: "News";
       flex-shrink: 0;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--w-accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--w-accent);
     }
   }
 
