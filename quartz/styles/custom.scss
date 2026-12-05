@@ -117,7 +117,6 @@ article {
 }
 
 // 시리즈 이전/다음 편 링크 & 글 끝 "← 목록"
-// 기본: 본문 주색(다크모드 흰색), 호버: 밑줄 없이 포인트 컬러(빨간색)로 그라데이션 전환
 article .series-nav,
 article .back-link {
   font-size: 0.875rem;
@@ -126,27 +125,14 @@ article .back-link {
   a,
   a.internal,
   a.external {
-    display: inline-block;
+    color: var(--gray);
     text-decoration: none;
-    text-decoration-color: transparent;
-    background-image: linear-gradient(
-      90deg,
-      var(--w-accent) 0%,
-      var(--w-accent) 42%,
-      var(--dark) 58%,
-      var(--dark) 100%
-    );
-    background-size: 240% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transition: background-position 0.35s ease;
+    background: none;
+    transition: color 0.15s ease;
 
     &:hover {
-      background-position: 0% 0;
+      color: var(--dark);
       text-decoration: none;
-      text-decoration-color: transparent;
     }
   }
 }
