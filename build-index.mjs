@@ -356,7 +356,7 @@ enWhoPosts.sort(byDateDesc);
 enWorkPosts.sort(byDateDesc);
 enWritingPosts.sort(byDateDesc);
 
-const NEW_WINDOW_MS = 24 * 60 * 60 * 1000; // 최근 24시간 이내 공개된 글에 new 표시
+const NEW_WINDOW_MS = 3 * 24 * 60 * 60 * 1000; // 최근 3일 이내 공개된 글에 new 표시
 function isNewPost(p) {
   return p && p.date && publishNowMs - p.date.getTime() <= NEW_WINDOW_MS;
 }
