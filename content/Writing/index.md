@@ -30,8 +30,6 @@ description: "W"
 
 - [[Writing/천을귀인 1|천을귀인 1]]
 
-- [[Writing/쓰나미에서 살아남는법|쓰나미에서 살아남는법]]
-
 - [[Writing/친절하자|친절하자]]
 
 - [[Writing/NPC와 대화하기|NPC와 대화하기]]
