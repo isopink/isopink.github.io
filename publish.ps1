@@ -82,12 +82,17 @@ foreach ($md in (Get-ChildItem -LiteralPath $contentDir -Filter *.md -Recurse -F
     }
 }
 foreach ($fname in $referenced) {
-    $dest = Join-Path $contentImgDir $fname
-    if (-not (Test-Path -LiteralPath $dest)) {
-        $found = Get-ChildItem -LiteralPath $vault -Filter $fname -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
-        if ($found) {
-            Copy-Item -LiteralPath $found.FullName -Destination $dest -Force
-            Write-Host "Collected media: $fname"
+    $baseName = [System.IO.Path]::GetFileNameWithoutExtension($fname)
+    $ext = [System.IO.Path]::GetExtension($fname)
+    $candidates = @($fname, "$baseName-dark$ext")
+    foreach ($cand in $candidates) {
+        $dest = Join-Path $contentImgDir $cand
+        if (-not (Test-Path -LiteralPath $dest)) {
+            $found = Get-ChildItem -LiteralPath $vault -Filter $cand -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) {
+                Copy-Item -LiteralPath $found.FullName -Destination $dest -Force
+                Write-Host "Collected media: $cand"
+            }
         }
     }
 }

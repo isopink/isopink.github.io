@@ -26,6 +26,14 @@ I post memorable works here.
 
 <div class="post-list">
 
+- [[en/Work/글로벌 퍼블리싱 에이전트 4|Global Publishing Agent 4]]
+
+- [[en/Work/글로벌 퍼블리싱 에이전트 3|Global Publishing Agent 3]]
+
+- [[en/Work/글로벌 퍼블리싱 에이전트 2|Global Publishing Agent 2]]
+
+- [[en/Work/글로벌 퍼블리싱 에이전트 1|Global Publishing Agent 1]]
+
 </div>
 
 <p class="back-link"><a href="/en/">Home</a></p>

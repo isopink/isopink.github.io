@@ -300,6 +300,43 @@ function escHtml(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+// 다크 모드 전용 쌍 파일(*-dark.png 등)이 있으면 라이트/다크 자동 전환 래퍼로 확장
+const imgRootDir = path.join(root, "Image");
+const imgFilesLower = new Map();
+if (fs.existsSync(imgRootDir)) {
+  for (const e of fs.readdirSync(imgRootDir, { withFileTypes: true })) {
+    if (e.isFile()) imgFilesLower.set(e.name.toLowerCase(), e.name);
+  }
+}
+
+function expandThemeFigures(mdBody) {
+  return mdBody.replace(/!\[\[([^\]|#]+?)([|#][^\]]*)?\]\]/g, (full, target, suffix = "") => {
+    const trimmed = target.trim();
+    const ext = path.extname(trimmed);
+    if (!/\.(png|jpe?g|webp|svg|avif)$/i.test(ext)) return full;
+    const base = path.basename(trimmed, ext);
+    if (/-dark$/i.test(base)) return full;
+    const darkActual = imgFilesLower.get(`${base}-dark${ext}`.toLowerCase());
+    if (!darkActual) return full;
+    const dirPart = trimmed.includes("/") ? trimmed.slice(0, trimmed.lastIndexOf("/") + 1) : "";
+    const darkTarget = dirPart + darkActual;
+    return [
+      '<div class="theme-figure">',
+      '<div class="theme-figure-light">',
+      "",
+      `![[${trimmed}${suffix}]]`,
+      "",
+      "</div>",
+      '<div class="theme-figure-dark">',
+      "",
+      `![[${darkTarget}${suffix}]]`,
+      "",
+      "</div>",
+      "</div>",
+    ].join("\n");
+  });
+}
+
 function buildHomeNoticeBlock(content) {
   if (!content) return "";
   return `<div class="home-notice"><div class="notice-text">\n\n${content}\n\n</div></div>`;
@@ -336,7 +373,7 @@ for (const file of allFiles) {
   const bottomNav = nextAnchor
     ? `<div class="back-link back-link-row"><a href="${en ? `/en/${section}/` : `/${section}/`}">${section}</a>${nextAnchor}</div>`
     : back;
-  const cleanBody = body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD";
+  const cleanBody = expandThemeFigures(body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD");
   const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${cleanBody}\n\n</div>` : cleanBody;
   const notice = en ? enNoticeBlock : koNoticeBlock;
   const parts = [toggle];

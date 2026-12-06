@@ -12,6 +12,19 @@ $col: 640px;
   --w-accent: #e5534b;
 }
 
+:root[saved-theme="dark"],
+body.theme-dark {
+  article .theme-figure-light,
+  .theme-figure-light {
+    display: none;
+  }
+
+  article .theme-figure-dark,
+  .theme-figure-dark {
+    display: block;
+  }
+}
+
 .w-accent {
   color: var(--w-accent);
 }
@@ -270,6 +283,19 @@ article {
   figure,
   figcaption {
     text-align: center;
+  }
+
+  // 다크/라이트 모드별 전용 다이어그램 전환
+  .theme-figure {
+    margin: 1.5rem 0;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .theme-figure-dark {
+    display: none;
   }
 
   h1, h2, h3, h4 {
