@@ -5,7 +5,7 @@ title: "Echo 2 : 하이브리드 분류와 현지화"
 
 <div class="home-notice"><div class="notice-text">
 
-12월 29일에 미국으로 출국합니다
+공사 중입니다.
 
 </div></div>
 

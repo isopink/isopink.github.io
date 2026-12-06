@@ -5,7 +5,7 @@ title: "Echo 1 : Frictionless Static Publishing"
 
 <div class="home-notice"><div class="notice-text">
 
-Leaving for the US on December 29.
+Under construction.
 
 </div></div>
 

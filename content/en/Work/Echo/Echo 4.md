@@ -5,7 +5,7 @@ title: "Echo 4 : Self-Improving Loop with Graph RAG"
 
 <div class="home-notice"><div class="notice-text">
 
-Leaving for the US on December 29.
+Under construction.
 
 </div></div>
 

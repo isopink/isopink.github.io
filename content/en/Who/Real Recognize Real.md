@@ -5,7 +5,7 @@ title: "Real Recognize Real"
 
 <div class="home-notice"><div class="notice-text">
 
-Leaving for the US on December 29.
+Under construction.
 
 </div></div>
 
