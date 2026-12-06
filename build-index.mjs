@@ -466,10 +466,10 @@ const cfgTitle = fs.existsSync(cfgPath)
   : "W";
 const siteName = cfgTitle || "W";
 
-function buildSectionToggle(content, label, en) {
+function buildSectionToggle(content, _label, en) {
   if (!content) return "";
   const inner = en ? `<div class="en-body" lang="en">\n\n${content}\n\n</div>` : content;
-  return `<details class="section-intro who-bio">\n<summary>${label}</summary>\n\n${inner}\n\n</details>`;
+  return `<div class="section-intro">\n\n${inner}\n\n</div>`;
 }
 
 // ── 프로젝트 하위 폴더 페이지 생성 (<Section>/<Sub>/index.md) ──

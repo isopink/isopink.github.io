@@ -13,8 +13,7 @@ Under construction.
 
 </div></div>
 
-<details class="section-intro who-bio">
-<summary>About</summary>
+<div class="section-intro">
 
 <div class="en-body" lang="en">
 
@@ -22,7 +21,7 @@ A global publishing agent designed to let a single manuscript reverberate across
 
 </div>
 
-</details>
+</div>
 
 <div class="post-list">
 

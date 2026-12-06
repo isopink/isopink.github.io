@@ -13,12 +13,11 @@ description: "W"
 
 </div></div>
 
-<details class="section-intro who-bio">
-<summary>소개</summary>
+<div class="section-intro">
 
 재밌었던 프로젝트들을 재미있게 공유합니다.
 
-</details>
+</div>
 
 <div class="post-list">
 

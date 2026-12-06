@@ -486,42 +486,19 @@ body[data-slug="en/writing/index"] .page-header .article-title::first-letter {
   color: var(--w-accent);
 }
 
-// Who 페이지 상단 자기소개 토글
-article details.who-bio {
-  margin: 0 0 2.25rem;
-  border: none;
-  padding: 0;
+// 섹션 및 프로젝트 제목 바로 아래 소개 문구
+article .section-intro {
+  margin: -1.1rem 0 2.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--gray);
 
-  > summary {
-    cursor: pointer;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--gray);
-    list-style: none;
-    user-select: none;
-    transition: color 0.15s ease;
+  p {
+    margin: 0 0 0.85em;
+    text-align: left;
 
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    &::before {
-      content: "+ ";
-      color: var(--w-accent);
-      font-weight: 600;
-    }
-
-    &:hover {
-      color: var(--dark);
-    }
-  }
-
-  &[open] > summary {
-    color: var(--dark);
-    margin-bottom: 1.25rem;
-
-    &::before {
-      content: "− ";
+    &:last-child {
+      margin-bottom: 0;
     }
   }
 }
@@ -673,6 +650,15 @@ article details.who-bio {
     h1 { font-size: 1.3rem; }
     h2 { font-size: 1.15rem; }
     h3 { font-size: 1.025rem; }
+  }
+
+  article .section-intro {
+    margin: -0.75rem 0 2rem;
+    font-size: 0.9rem;
+
+    p {
+      text-align: left;
+    }
   }
 
   .post-list li {
