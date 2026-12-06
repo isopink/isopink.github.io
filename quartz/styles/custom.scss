@@ -320,16 +320,18 @@ main.full-width .page-footer,
 
 // ── 홈 선택 메뉴 (Work / Writing) ───────────────
 
-.new-badge {
-  display: inline-block;
-  margin-left: 0.45rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--w-accent);
-  line-height: 1;
-  vertical-align: middle;
-  text-decoration: none;
+@keyframes w-breathe {
+  0%,
+  100% {
+    color: var(--dark);
+  }
+  50% {
+    color: var(--w-accent);
+  }
+}
+
+.w-accent.is-new {
+  animation: w-breathe 4.8s ease-in-out infinite;
 }
 
 .home-nav {

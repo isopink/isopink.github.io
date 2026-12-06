@@ -356,14 +356,16 @@ enWhoPosts.sort(byDateDesc);
 enWorkPosts.sort(byDateDesc);
 enWritingPosts.sort(byDateDesc);
 
-const NEW_WINDOW_MS = 3 * 24 * 60 * 60 * 1000; // 최근 3일 이내 공개된 글에 new 표시
+const NEW_WINDOW_MS = 3 * 24 * 60 * 60 * 1000; // 최근 3일 이내 공개된 글이 있는 섹션의 W에 숨쉬기 효과
 function isNewPost(p) {
   return p && p.date && publishNowMs - p.date.getTime() <= NEW_WINDOW_MS;
 }
 function hasNewPost(list) {
   return list.some(isNewPost);
 }
-const NEW_BADGE = '<span class="new-badge">new</span>';
+function wSpan(list) {
+  return hasNewPost(list) ? '<span class="w-accent is-new">W</span>' : '<span class="w-accent">W</span>';
+}
 
 function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel, introBlock = "", noticeBlock = "") {
   const lines = [START, "", langToggleBlock(toggleTarget, toggleLabel), ""];
@@ -414,9 +416,9 @@ const koHomeNav = [
   langToggleBlock("en/index", "EN"),
   "",
   '<nav class="home-nav" aria-label="섹션 선택">',
-  `  <a href="/Who/"><span class="w-accent">W</span>ho${hasNewPost(koWhoPosts) ? NEW_BADGE : ""}</a>`,
-  `  <a href="/Work/"><span class="w-accent">W</span>ork${hasNewPost(koWorkPosts) ? NEW_BADGE : ""}</a>`,
-  `  <a href="/Writing/"><span class="w-accent">W</span>riting${hasNewPost(koWritingPosts) ? NEW_BADGE : ""}</a>`,
+  `  <a href="/Who/">${wSpan(koWhoPosts)}ho</a>`,
+  `  <a href="/Work/">${wSpan(koWorkPosts)}ork</a>`,
+  `  <a href="/Writing/">${wSpan(koWritingPosts)}riting</a>`,
   "</nav>",
   ...(koNoticeBlock ? ["", koNoticeBlock] : []),
   "",
@@ -439,9 +441,9 @@ const enHomeNav = [
   langToggleBlock("index", "KR"),
   "",
   '<nav class="home-nav" aria-label="Section navigation">',
-  `  <a href="/en/Who/"><span class="w-accent">W</span>ho${hasNewPost(enWhoPosts) ? NEW_BADGE : ""}</a>`,
-  `  <a href="/en/Work/"><span class="w-accent">W</span>ork${hasNewPost(enWorkPosts) ? NEW_BADGE : ""}</a>`,
-  `  <a href="/en/Writing/"><span class="w-accent">W</span>riting${hasNewPost(enWritingPosts) ? NEW_BADGE : ""}</a>`,
+  `  <a href="/en/Who/">${wSpan(enWhoPosts)}ho</a>`,
+  `  <a href="/en/Work/">${wSpan(enWorkPosts)}ork</a>`,
+  `  <a href="/en/Writing/">${wSpan(enWritingPosts)}riting</a>`,
   "</nav>",
   ...(enNoticeBlock ? ["", enNoticeBlock] : []),
   "",
