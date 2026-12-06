@@ -425,12 +425,6 @@ for (const file of allFiles) {
 }
 
 const byDateDesc = (a, b) => b.date - a.date || a.title.localeCompare(b.title, "ko");
-koWhoPosts.sort(byDateDesc);
-koWorkPosts.sort(byDateDesc);
-koWritingPosts.sort(byDateDesc);
-enWhoPosts.sort(byDateDesc);
-enWorkPosts.sort(byDateDesc);
-enWritingPosts.sort(byDateDesc);
 
 function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel, introBlock = "", noticeBlock = "") {
   const lines = [START, "", langToggleBlock(toggleTarget, toggleLabel), ""];
@@ -550,11 +544,33 @@ for (const sf of subFolderMap.values()) {
   pushToSection(section, true, { rel: `en/${section}/${subName}/index`, title: subName, isFolder: true, date: latestEn });
 }
 
+const WORK_ORDER = [
+  "Autonomous Drive",
+  "Autonomous Flight",
+  "Sim-to-Real",
+  "Physical Ontology",
+  "A2A Protocol",
+  "Echo",
+  "Sigma Engine",
+  "Architectural Design",
+].map((s) => s.toLowerCase());
+
+function byWorkOrder(a, b) {
+  const ia = WORK_ORDER.indexOf(a.title.toLowerCase());
+  const ib = WORK_ORDER.indexOf(b.title.toLowerCase());
+  if (ia !== -1 || ib !== -1) {
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  }
+  return byDateDesc(a, b);
+}
+
 koWhoPosts.sort(byDateDesc);
-koWorkPosts.sort(byDateDesc);
+koWorkPosts.sort(byWorkOrder);
 koWritingPosts.sort(byDateDesc);
 enWhoPosts.sort(byDateDesc);
-enWorkPosts.sort(byDateDesc);
+enWorkPosts.sort(byWorkOrder);
 enWritingPosts.sort(byDateDesc);
 
 // ── 한국어 페이지 ─────────────────────────────────
