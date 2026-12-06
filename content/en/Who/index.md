@@ -24,13 +24,14 @@ A collection of my tastes.
 - Autonomous indoor drone flight based on dynamic graphs
 - Multimodal indoor autonomous robot
 - Policy learning and Sim2Real for bipedal robots
-- Multi-agent trading
-- Global publishing agent
+- Sigma Engine - Multi-agent trading
+- Echo - Global publishing agent
+- A2A Protocol
 
 **Interests**
 - Studying new fields
 - Talking with diverse people
-- Traveling to unfamiliar places
+- Leaving for unfamiliar places
 
 </div>
 
