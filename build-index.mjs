@@ -356,19 +356,6 @@ enWhoPosts.sort(byDateDesc);
 enWorkPosts.sort(byDateDesc);
 enWritingPosts.sort(byDateDesc);
 
-const NEW_WINDOW_MS = 3 * 24 * 60 * 60 * 1000; // 최근 3일 이내 공개된 글이 있는 섹션의 W에 숨쉬기 효과
-function isNewPost(p) {
-  return p && p.date && publishNowMs - p.date.getTime() <= NEW_WINDOW_MS;
-}
-function hasNewPost(list) {
-  return list.some(isNewPost);
-}
-function navLabel(rest, list) {
-  return hasNewPost(list)
-    ? `<span class="w-accent">W</span><span class="w-rest is-new">${rest}</span>`
-    : `<span class="w-accent">W</span>${rest}`;
-}
-
 function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel, introBlock = "", noticeBlock = "") {
   const lines = [START, "", langToggleBlock(toggleTarget, toggleLabel), ""];
   if (noticeBlock) lines.push(noticeBlock, "");
@@ -418,9 +405,9 @@ const koHomeNav = [
   langToggleBlock("en/index", "EN"),
   "",
   '<nav class="home-nav" aria-label="섹션 선택">',
-  `  <a href="/Who/">${navLabel("ho", koWhoPosts)}</a>`,
-  `  <a href="/Work/">${navLabel("ork", koWorkPosts)}</a>`,
-  `  <a href="/Writing/">${navLabel("riting", koWritingPosts)}</a>`,
+  '  <a href="/Who/"><span class="w-accent">W</span>ho</a>',
+  '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
+  '  <a href="/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
   ...(koNoticeBlock ? ["", koNoticeBlock] : []),
   "",
@@ -443,9 +430,9 @@ const enHomeNav = [
   langToggleBlock("index", "KR"),
   "",
   '<nav class="home-nav" aria-label="Section navigation">',
-  `  <a href="/en/Who/">${navLabel("ho", enWhoPosts)}</a>`,
-  `  <a href="/en/Work/">${navLabel("ork", enWorkPosts)}</a>`,
-  `  <a href="/en/Writing/">${navLabel("riting", enWritingPosts)}</a>`,
+  '  <a href="/en/Who/"><span class="w-accent">W</span>ho</a>',
+  '  <a href="/en/Work/"><span class="w-accent">W</span>ork</a>',
+  '  <a href="/en/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
   ...(enNoticeBlock ? ["", enNoticeBlock] : []),
   "",

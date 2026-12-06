@@ -8,9 +8,9 @@ description: "W"
 <div class="lang-toggle"><a href="/en/">EN</a></div>
 
 <nav class="home-nav" aria-label="섹션 선택">
-  <a href="/Who/"><span class="w-accent">W</span><span class="w-rest is-new">ho</span></a>
+  <a href="/Who/"><span class="w-accent">W</span>ho</a>
   <a href="/Work/"><span class="w-accent">W</span>ork</a>
-  <a href="/Writing/"><span class="w-accent">W</span><span class="w-rest is-new">riting</span></a>
+  <a href="/Writing/"><span class="w-accent">W</span>riting</a>
 </nav>
 
 <div class="home-notice"><div class="notice-text">
