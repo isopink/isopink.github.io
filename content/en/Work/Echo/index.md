@@ -18,7 +18,7 @@ Under construction.
 
 <div class="en-body" lang="en">
 
-A global publishing agent designed to let a single manuscript reverberate across languages and platforms.
+A global publishing agent designed to let a single manuscript reverberate across languages and platforms. - Planned for use in a startup.
 
 </div>
 

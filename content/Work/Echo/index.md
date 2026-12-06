@@ -16,7 +16,7 @@ description: "W"
 <details class="section-intro who-bio">
 <summary>소개</summary>
 
-글 한 편이 언어와 플랫폼의 경계를 넘어 메아리처럼 퍼져 나가도록 설계한 글로벌 퍼블리싱 에이전트.
+글 한 편이 언어와 플랫폼의 경계를 넘어 퍼져 나가도록 설계한 글로벌 퍼블리싱 에이전트. - 스타트업에 사용할 예정
 
 </details>
 
