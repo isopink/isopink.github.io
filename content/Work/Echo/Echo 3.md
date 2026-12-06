@@ -1,7 +1,7 @@
 ---
 title: "Echo 3 : 배포 정합성과 유입 측정"
 ---
-<div class="lang-toggle"><a href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-3">EN</a></div>
+<div class="lang-toggle"><a href="/en/Work/Echo/Echo-3">EN</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -9,7 +9,7 @@ title: "Echo 3 : 배포 정합성과 유입 측정"
 
 </div></div>
 
-<p class="series-nav series-prev"><a href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-2">이전 편</a></p>
+<p class="series-nav series-prev"><a href="/Work/Echo/Echo-2">이전 편</a></p>
 
 #### 비동기 배포의 함정
 
@@ -34,4 +34,4 @@ title: "Echo 3 : 배포 정합성과 유입 측정"
 
 공개 HTTPS 이미지 URL이 필요한 Instagram은 미러링에서 제외된 정적 경로 `quartz/static/cards/`에 Headless 브라우저로 렌더링한 타이포 카드를 올려 처리한다. 마지막으로 모든 외부 링크에 채널별 UTM 파라미터를 자동 부착해 실제 유입과 체류를 회수한다. 4편에서는 이 데이터와 볼트 지식망을 Graph RAG로 묶는 자기 개선 루프를 다룬다.
 
-<div class="back-link back-link-row"><a href="/Work/">Work</a><a class="series-next" href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-4">다음 편</a></div>
+<div class="back-link back-link-row"><a href="/Work/Echo/">Echo</a><a class="series-next" href="/Work/Echo/Echo-4">다음 편</a></div>

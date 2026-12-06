@@ -1,7 +1,7 @@
 ---
 title: "Echo 1 : 마찰 없는 정적 출판"
 ---
-<div class="lang-toggle"><a href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-1">EN</a></div>
+<div class="lang-toggle"><a href="/en/Work/Echo/Echo-1">EN</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -34,4 +34,4 @@ title: "Echo 1 : 마찰 없는 정적 출판"
 
 이제 발행의 마찰은 사라졌다. 다만 사이트에 올려두는 것만으로는 독자에게 닿지 않는다. 2편에서는 원고 한 편을 주요국 플랫폼과 커뮤니티 문법에 맞춰 퍼뜨리는 확산 계층을 다룬다.
 
-<div class="back-link back-link-row"><a href="/Work/">Work</a><a class="series-next" href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-2">다음 편</a></div>
+<div class="back-link back-link-row"><a href="/Work/Echo/">Echo</a><a class="series-next" href="/Work/Echo/Echo-2">다음 편</a></div>

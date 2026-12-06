@@ -1,7 +1,7 @@
 ---
 title: "Echo 3 : Consistency Gates and Attribution"
 ---
-<div class="lang-toggle"><a href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-3">KR</a></div>
+<div class="lang-toggle"><a href="/Work/Echo/Echo-3">KR</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -9,7 +9,7 @@ Leaving for the US on December 29.
 
 </div></div>
 
-<p class="series-nav series-prev"><a href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-2">Previous</a></p>
+<p class="series-nav series-prev"><a href="/en/Work/Echo/Echo-2">Previous</a></p>
 
 <div class="en-body" lang="en">
 
@@ -38,4 +38,4 @@ For Instagram, whose Graph API requires a publicly reachable HTTPS image URL, ty
 
 </div>
 
-<div class="back-link back-link-row"><a href="/en/Work/">Work</a><a class="series-next" href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-4">Next</a></div>
+<div class="back-link back-link-row"><a href="/en/Work/Echo/">Echo</a><a class="series-next" href="/en/Work/Echo/Echo-4">Next</a></div>

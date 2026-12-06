@@ -1,7 +1,7 @@
 ---
 title: "Echo 2 : Hybrid Routing and Localization"
 ---
-<div class="lang-toggle"><a href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-2">KR</a></div>
+<div class="lang-toggle"><a href="/Work/Echo/Echo-2">KR</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -9,7 +9,7 @@ Leaving for the US on December 29.
 
 </div></div>
 
-<p class="series-nav series-prev"><a href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-1">Previous</a></p>
+<p class="series-nav series-prev"><a href="/en/Work/Echo/Echo-1">Previous</a></p>
 
 <div class="en-body" lang="en">
 
@@ -40,4 +40,4 @@ While the home site stays strictly bilingual in Korean and English, the distribu
 
 </div>
 
-<div class="back-link back-link-row"><a href="/en/Work/">Work</a><a class="series-next" href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-3">Next</a></div>
+<div class="back-link back-link-row"><a href="/en/Work/Echo/">Echo</a><a class="series-next" href="/en/Work/Echo/Echo-3">Next</a></div>

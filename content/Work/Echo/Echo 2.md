@@ -1,7 +1,7 @@
 ---
 title: "Echo 2 : 하이브리드 분류와 현지화"
 ---
-<div class="lang-toggle"><a href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-2">EN</a></div>
+<div class="lang-toggle"><a href="/en/Work/Echo/Echo-2">EN</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -9,7 +9,7 @@ title: "Echo 2 : 하이브리드 분류와 현지화"
 
 </div></div>
 
-<p class="series-nav series-prev"><a href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-1">이전 편</a></p>
+<p class="series-nav series-prev"><a href="/Work/Echo/Echo-1">이전 편</a></p>
 
 #### 왜 LLM에게 전부 맡기지 않는가
 
@@ -36,4 +36,4 @@ title: "Echo 2 : 하이브리드 분류와 현지화"
 
 본진 웹사이트는 한영 두 축으로 단순하게 두되, 확산 계층에서는 파급력이 큰 중국어권과 일본의 주요 테크 플랫폼까지 현지어로 각색해 도달 반경을 넓힌다. 3편에서는 실제 운영에서 부딪히는 배포 정합성과 측정 설계를 다룬다.
 
-<div class="back-link back-link-row"><a href="/Work/">Work</a><a class="series-next" href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-3">다음 편</a></div>
+<div class="back-link back-link-row"><a href="/Work/Echo/">Echo</a><a class="series-next" href="/Work/Echo/Echo-3">다음 편</a></div>

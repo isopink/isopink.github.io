@@ -1,7 +1,7 @@
 ---
 title: "Echo 5 : Global Marketing Engine"
 ---
-<div class="lang-toggle"><a href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-5">KR</a></div>
+<div class="lang-toggle"><a href="/Work/Echo/Echo-5">KR</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -9,7 +9,7 @@ Leaving for the US on December 29.
 
 </div></div>
 
-<p class="series-nav series-prev"><a href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-4">Previous</a></p>
+<p class="series-nav series-prev"><a href="/en/Work/Echo/Echo-4">Previous</a></p>
 
 <div class="en-body" lang="en">
 
@@ -42,4 +42,4 @@ Layer 1 is live today; following custom domain migration, Layers 2 through 4 wil
 
 </div>
 
-<p class="back-link"><a href="/en/Work/">Work</a></p>
+<p class="back-link"><a href="/en/Work/Echo/">Echo</a></p>

@@ -1,7 +1,7 @@
 ---
 title: "Echo 5 : 글로벌 마케팅 엔진"
 ---
-<div class="lang-toggle"><a href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-5">EN</a></div>
+<div class="lang-toggle"><a href="/en/Work/Echo/Echo-5">EN</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -9,7 +9,7 @@ title: "Echo 5 : 글로벌 마케팅 엔진"
 
 </div></div>
 
-<p class="series-nav series-prev"><a href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-4">이전 편</a></p>
+<p class="series-nav series-prev"><a href="/Work/Echo/Echo-4">이전 편</a></p>
 
 #### 하나의 아키텍처로 묶인 네 계층
 
@@ -38,4 +38,4 @@ Echo가 지향하는 궁극적인 목표는 단순한 블로그 운영 자동화
 
 현재 1층 정적 출판 계층이 가동 중이며, 커스텀 도메인 전환을 마친 뒤 2층부터 4층까지 순차적으로 연결해 이 메아리를 완성해 나갈 계획이다.
 
-<p class="back-link"><a href="/Work/">Work</a></p>
+<p class="back-link"><a href="/Work/Echo/">Echo</a></p>

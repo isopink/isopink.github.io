@@ -1,7 +1,7 @@
 ---
 title: "Echo 4 : Graph RAG 자기 개선 루프"
 ---
-<div class="lang-toggle"><a href="/en/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-4">EN</a></div>
+<div class="lang-toggle"><a href="/en/Work/Echo/Echo-4">EN</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -9,7 +9,7 @@ title: "Echo 4 : Graph RAG 자기 개선 루프"
 
 </div></div>
 
-<p class="series-nav series-prev"><a href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-3">이전 편</a></p>
+<p class="series-nav series-prev"><a href="/Work/Echo/Echo-3">이전 편</a></p>
 
 #### 고정 룰의 한계
 
@@ -36,4 +36,4 @@ title: "Echo 4 : Graph RAG 자기 개선 루프"
 
 다음 발행 시 Graph RAG는 유사 토픽 클러스터에서 성공 서브그래프와 실패 서브그래프를 대조 인출해 각색 어댑터에 주입한다. 출판과 확산, 학습이 하나의 루프로 닫히면 원고 한 편이 닿는 반경은 시스템의 복리로 커진다. 마지막 5편에서는 네 계층을 하나의 전체 아키텍처로 묶고, Echo가 지향하는 최종 목표를 정리한다.
 
-<div class="back-link back-link-row"><a href="/Work/">Work</a><a class="series-next" href="/Work/%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-5">다음 편</a></div>
+<div class="back-link back-link-row"><a href="/Work/Echo/">Echo</a><a class="series-next" href="/Work/Echo/Echo-5">다음 편</a></div>

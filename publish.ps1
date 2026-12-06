@@ -65,6 +65,26 @@ foreach ($sec in @('Who', 'Work', 'Writing')) {
                 Copy-Item -LiteralPath $enCand2 -Destination (Join-Path $enDest $f.Name) -Force
             }
         }
+        # Project/topic subfolders inside Done/ (e.g., Work/Done/Echo/*.md -> content/Work/Echo/*.md)
+        foreach ($sub in (Get-ChildItem -LiteralPath $doneDir -Directory)) {
+            $koSubDest = Join-Path $koDest $sub.Name
+            $enSubDest = Join-Path $enDest $sub.Name
+            New-Item -ItemType Directory -Path $koSubDest, $enSubDest -Force | Out-Null
+            foreach ($f in (Get-ChildItem -LiteralPath $sub.FullName -Filter *.md -File)) {
+                Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $koSubDest $f.Name) -Force
+                $enCands = @(
+                    (Join-Path (Join-Path $enDoneDir $sub.Name) $f.Name),
+                    (Join-Path (Join-Path $enSecDir $sub.Name) $f.Name),
+                    (Join-Path $enSecDir $f.Name)
+                )
+                foreach ($cand in $enCands) {
+                    if (Test-Path -LiteralPath $cand) {
+                        Copy-Item -LiteralPath $cand -Destination (Join-Path $enSubDest $f.Name) -Force
+                        break
+                    }
+                }
+            }
+        }
     }
 }
 

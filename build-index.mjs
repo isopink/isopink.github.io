@@ -156,7 +156,7 @@ const GENERATED = new Set([
 ]);
 
 function isGeneratedPage(relLower) {
-  return GENERATED.has(relLower);
+  return GENERATED.has(relLower) || /^(?:en\/)?(?:who|work|writing)\/[^/]+\/index$/i.test(relLower);
 }
 
 function isEnRel(rel) {
@@ -197,14 +197,37 @@ const enWhoContent = extractSectionIntro(path.join(root, "en", "Who"), "Who");
 const enWorkContent = extractSectionIntro(path.join(root, "en", "Work"), "Work");
 const enWritingContent = extractSectionIntro(path.join(root, "en", "Writing"), "Writing");
 
+// 섹션 내 프로젝트 하위 폴더(<Section>/<Sub>/<Sub>.md)의 선택적 소개 추출
+const subFolderIntros = new Map(); // "<ko|en>/<Section>/<Sub>" (lower) -> body
+for (const lang of ["ko", "en"]) {
+  for (const sec of ["Who", "Work", "Writing"]) {
+    const secDir = lang === "en" ? path.join(root, "en", sec) : path.join(root, sec);
+    if (!fs.existsSync(secDir)) continue;
+    for (const e of fs.readdirSync(secDir, { withFileTypes: true })) {
+      if (!e.isDirectory() || e.name.startsWith(".")) continue;
+      const body = extractSectionIntro(path.join(secDir, e.name), e.name);
+      if (body) subFolderIntros.set(`${lang}/${sec}/${e.name}`.toLowerCase(), body);
+    }
+  }
+}
+
 const koWhoPosts = [];
 const koWorkPosts = [];
 const koWritingPosts = [];
 const enWhoPosts = [];
 const enWorkPosts = [];
 const enWritingPosts = [];
+const subFolderMap = new Map(); // "<Section>/<Sub>" (lower) -> { section, subName, koPosts, enPosts }
 const koRelMap = new Map(); // lower -> actual rel
 const enRelMap = new Map(); // lower (without en/) -> actual rel (with en/)
+
+function getOrCreateSubFolder(section, subName) {
+  const k = `${section}/${subName}`.toLowerCase();
+  if (!subFolderMap.has(k)) {
+    subFolderMap.set(k, { section, subName, koPosts: [], enPosts: [] });
+  }
+  return subFolderMap.get(k);
+}
 
 // 한국어 파일을 영어(en/)보다 먼저 순회하고, 같은 언어 내에서는 수정 시각(mtime) 오름차순으로 순회해
 // 한 번에 여러 글의 draft를 해제해도 해제(수정)한 순서대로 최신 시각이 기록되게 함
@@ -238,15 +261,22 @@ for (const file of allFiles) {
   const desc = plain(fmValue(fm, "description"));
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
   const entry = { rel, title, preview, body, date: postDate(fm, sub.toLowerCase()) };
-  if (en) {
-    enRelMap.set(sub.toLowerCase(), rel);
-    if (isWhoRel(sub)) enWhoPosts.push(entry);
-    else if (isWorkRel(sub)) enWorkPosts.push(entry);
+  const segs = sub.split("/");
+  const section = isWhoRel(sub) ? "Who" : isWorkRel(sub) ? "Work" : "Writing";
+  if (en) enRelMap.set(sub.toLowerCase(), rel);
+  else koRelMap.set(relLower, rel);
+
+  if (segs.length >= 3) {
+    const sf = getOrCreateSubFolder(section, segs[1]);
+    if (en) sf.enPosts.push(entry);
+    else sf.koPosts.push(entry);
+  } else if (en) {
+    if (section === "Who") enWhoPosts.push(entry);
+    else if (section === "Work") enWorkPosts.push(entry);
     else enWritingPosts.push(entry);
   } else {
-    koRelMap.set(relLower, rel);
-    if (isWhoRel(rel)) koWhoPosts.push(entry);
-    else if (isWorkRel(rel)) koWorkPosts.push(entry);
+    if (section === "Who") koWhoPosts.push(entry);
+    else if (section === "Work") koWorkPosts.push(entry);
     else koWritingPosts.push(entry);
   }
 }
@@ -295,6 +325,10 @@ registerSeries(koWritingPosts);
 registerSeries(enWhoPosts);
 registerSeries(enWorkPosts);
 registerSeries(enWritingPosts);
+for (const sf of subFolderMap.values()) {
+  registerSeries(sf.koPosts);
+  registerSeries(sf.enPosts);
+}
 
 function escHtml(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -356,13 +390,16 @@ for (const file of allFiles) {
   if (t.includes('class="back-link"')) continue;
   const { body } = splitFrontmatter(t);
   const head = t.slice(0, t.length - body.length);
+  const segs = sub.split("/");
   const section = isWhoRel(sub) ? "Who" : isWorkRel(sub) ? "Work" : "Writing";
+  const subFolder = segs.length >= 3 ? segs[1] : null;
+  const parentSlug = subFolder ? `${section}/${subFolder}/index` : `${section}/index`;
+  const parentHref = toHref(en ? `en/${parentSlug}` : parentSlug);
+  const parentLabel = subFolder || section;
   const toggle = en
-    ? langToggleBlock(koRelMap.get(sub.toLowerCase()) || `${section}/index`, "KR")
-    : langToggleBlock(enRelMap.get(sub.toLowerCase()) || `en/${section}/index`, "EN");
-  const back = en
-    ? `<p class="back-link"><a href="/en/${section}/">${section}</a></p>`
-    : `<p class="back-link"><a href="/${section}/">${section}</a></p>`;
+    ? langToggleBlock(koRelMap.get(sub.toLowerCase()) || parentSlug, "KR")
+    : langToggleBlock(enRelMap.get(sub.toLowerCase()) || `en/${parentSlug}`, "EN");
+  const back = `<p class="back-link"><a href="${parentHref}">${escHtml(parentLabel)}</a></p>`;
   const series = seriesLinkMap.get(rel.toLowerCase());
   const prevLink = series?.prev
     ? `<p class="series-nav series-prev"><a href="${toHref(series.prev.rel)}">${en ? "Previous" : "이전 편"}</a></p>`
@@ -371,7 +408,7 @@ for (const file of allFiles) {
     ? `<a class="series-next" href="${toHref(series.next.rel)}">${en ? "Next" : "다음 편"}</a>`
     : "";
   const bottomNav = nextAnchor
-    ? `<div class="back-link back-link-row"><a href="${en ? `/en/${section}/` : `/${section}/`}">${section}</a>${nextAnchor}</div>`
+    ? `<div class="back-link back-link-row"><a href="${parentHref}">${escHtml(parentLabel)}</a>${nextAnchor}</div>`
     : back;
   const cleanBody = expandThemeFigures(body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD");
   const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${cleanBody}\n\n</div>` : cleanBody;
@@ -400,7 +437,11 @@ function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, togg
   lines.push('<div class="post-list">', "");
   if (list.length === 0 && !introBlock) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
   for (const p of list) {
-    lines.push(`- [[${p.rel}|${p.title}]]`, "");
+    if (p.isFolder) {
+      lines.push(`- <a href="${toHref(p.rel)}">${escHtml(p.title)}</a>`, "");
+    } else {
+      lines.push(`- [[${p.rel}|${p.title}]]`, "");
+    }
   }
   lines.push("</div>", "", `<p class="back-link"><a href="${backHref}">${backLabel}</a></p>`, "", END, "");
   return lines.join("\n");
@@ -434,6 +475,89 @@ function buildSectionToggle(content, label, en) {
   const inner = en ? `<div class="en-body" lang="en">\n\n${content}\n\n</div>` : content;
   return `<details class="section-intro who-bio">\n<summary>${label}</summary>\n\n${inner}\n\n</details>`;
 }
+
+// ── 프로젝트 하위 폴더 페이지 생성 (<Section>/<Sub>/index.md) ──
+function sortSubFolderPosts(list) {
+  const numbered = list.every((p) => /\s+\d+$/.test(p.rel));
+  if (numbered) {
+    list.sort((a, b) => {
+      const na = Number((a.rel.match(/\s+(\d+)$/) || [])[1] || 0);
+      const nb = Number((b.rel.match(/\s+(\d+)$/) || [])[1] || 0);
+      return na - nb || a.title.localeCompare(b.title, "ko");
+    });
+  } else {
+    list.sort(byDateDesc);
+  }
+}
+
+function pushToSection(section, en, entry) {
+  if (en) {
+    if (section === "Who") enWhoPosts.push(entry);
+    else if (section === "Work") enWorkPosts.push(entry);
+    else enWritingPosts.push(entry);
+  } else {
+    if (section === "Who") koWhoPosts.push(entry);
+    else if (section === "Work") koWorkPosts.push(entry);
+    else koWritingPosts.push(entry);
+  }
+}
+
+for (const sf of subFolderMap.values()) {
+  const { section, subName, koPosts, enPosts } = sf;
+  sortSubFolderPosts(koPosts);
+  sortSubFolderPosts(enPosts);
+  const latestKo = koPosts.reduce((m, p) => (p.date > m ? p.date : m), new Date(0));
+  const latestEn = enPosts.reduce((m, p) => (p.date > m ? p.date : m), latestKo);
+
+  if (koPosts.length > 0 || subFolderIntros.has(`ko/${section}/${subName}`.toLowerCase())) {
+    const koSubIndex = path.join(root, section, subName, "index.md");
+    const koSubIntro = buildSectionToggle(subFolderIntros.get(`ko/${section}/${subName}`.toLowerCase()) || "", "소개", false);
+    upsertSection(
+      koSubIndex,
+      subName,
+      siteName,
+      renderPostList(
+        koPosts,
+        "아직 올라온 글이 없습니다.",
+        `/${section}/`,
+        section,
+        `en/${section}/${subName}/index`,
+        "EN",
+        koSubIntro,
+        koNoticeBlock,
+      ),
+    );
+    pushToSection(section, false, { rel: `${section}/${subName}/index`, title: subName, isFolder: true, date: latestKo });
+  }
+
+  if (enPosts.length > 0 || subFolderIntros.has(`en/${section}/${subName}`.toLowerCase())) {
+    const enSubIndex = path.join(root, "en", section, subName, "index.md");
+    const enSubIntro = buildSectionToggle(subFolderIntros.get(`en/${section}/${subName}`.toLowerCase()) || "", "About", true);
+    upsertSection(
+      enSubIndex,
+      subName,
+      siteName,
+      renderPostList(
+        enPosts,
+        "No posts yet.",
+        `/en/${section}/`,
+        section,
+        `${section}/${subName}/index`,
+        "KR",
+        enSubIntro,
+        enNoticeBlock,
+      ),
+    );
+    pushToSection(section, true, { rel: `en/${section}/${subName}/index`, title: subName, isFolder: true, date: latestEn });
+  }
+}
+
+koWhoPosts.sort(byDateDesc);
+koWorkPosts.sort(byDateDesc);
+koWritingPosts.sort(byDateDesc);
+enWhoPosts.sort(byDateDesc);
+enWorkPosts.sort(byDateDesc);
+enWritingPosts.sort(byDateDesc);
 
 // ── 한국어 페이지 ─────────────────────────────────
 const koHomeNav = [
