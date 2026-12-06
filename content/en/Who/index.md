@@ -21,9 +21,9 @@ Leaving for the US on December 29.
 A collection of my tastes.
 
 **Current Focus**
-- Autonomous indoor drone flight based on dynamic scene graphs
+- Autonomous indoor drone flight based on dynamic graphs
 - Multimodal indoor autonomous robot
-- Policy learning and Sim2Real for legged robots
+- Policy learning and Sim2Real for bipedal robots
 - Multi-agent trading
 - Global publishing agent
 
