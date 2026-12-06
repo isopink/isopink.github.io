@@ -22,7 +22,7 @@ description: "W"
 
 <div class="post-list">
 
-- [[Work/글로벌 퍼블리싱 에이전트 5|Echo 5 : 1인 글로벌 마케팅 엔진]]
+- [[Work/글로벌 퍼블리싱 에이전트 5|Echo 5 : 글로벌 마케팅 엔진]]
 
 - [[Work/글로벌 퍼블리싱 에이전트 4|Echo 4 : Graph RAG 자기 개선 루프]]
 
