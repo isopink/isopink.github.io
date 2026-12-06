@@ -26,15 +26,15 @@ I post memorable works here.
 
 <div class="post-list">
 
-- [[en/Work/글로벌 퍼블리싱 에이전트 5|Echo 5]]
+- [[en/Work/글로벌 퍼블리싱 에이전트 5|Echo 5 : One-Person Global Marketing Engine]]
 
-- [[en/Work/글로벌 퍼블리싱 에이전트 4|Echo 4]]
+- [[en/Work/글로벌 퍼블리싱 에이전트 4|Echo 4 : Self-Improving Loop with Graph RAG]]
 
-- [[en/Work/글로벌 퍼블리싱 에이전트 3|Echo 3]]
+- [[en/Work/글로벌 퍼블리싱 에이전트 3|Echo 3 : Consistency Gates and Attribution]]
 
-- [[en/Work/글로벌 퍼블리싱 에이전트 2|Echo 2]]
+- [[en/Work/글로벌 퍼블리싱 에이전트 2|Echo 2 : Hybrid Routing and Localization]]
 
-- [[en/Work/글로벌 퍼블리싱 에이전트 1|Echo 1]]
+- [[en/Work/글로벌 퍼블리싱 에이전트 1|Echo 1 : Frictionless Static Publishing]]
 
 </div>
 
