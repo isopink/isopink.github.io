@@ -22,9 +22,9 @@ description: "W"
 
 <div class="post-list">
 
-- [[Writing/LLMorphism|LLMorphism]]
+- [[Writing/LLMorphism|LLMorphism]] <span class="new-badge">new</span>
 
-- [[Writing/안전지대 트랩 1|안전지대 트랩 1]]
+- [[Writing/안전지대 트랩 1|안전지대 트랩 1]] <span class="new-badge">new</span>
 
 - [[Writing/네트워킹|네트워킹]]
 

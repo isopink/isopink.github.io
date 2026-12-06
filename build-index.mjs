@@ -356,6 +356,15 @@ enWhoPosts.sort(byDateDesc);
 enWorkPosts.sort(byDateDesc);
 enWritingPosts.sort(byDateDesc);
 
+const NEW_WINDOW_MS = 24 * 60 * 60 * 1000; // 최근 24시간 이내 공개된 글에 new 표시
+function isNewPost(p) {
+  return p && p.date && publishNowMs - p.date.getTime() <= NEW_WINDOW_MS;
+}
+function hasNewPost(list) {
+  return list.some(isNewPost);
+}
+const NEW_BADGE = '<span class="new-badge">new</span>';
+
 function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel, introBlock = "", noticeBlock = "") {
   const lines = [START, "", langToggleBlock(toggleTarget, toggleLabel), ""];
   if (noticeBlock) lines.push(noticeBlock, "");
@@ -363,7 +372,8 @@ function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, togg
   lines.push('<div class="post-list">', "");
   if (list.length === 0 && !introBlock) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
   for (const p of list) {
-    lines.push(`- [[${p.rel}|${p.title}]]`, "");
+    const badge = isNewPost(p) ? ` ${NEW_BADGE}` : "";
+    lines.push(`- [[${p.rel}|${p.title}]]${badge}`, "");
   }
   lines.push("</div>", "", `<p class="back-link"><a href="${backHref}">${backLabel}</a></p>`, "", END, "");
   return lines.join("\n");
@@ -405,9 +415,9 @@ const koHomeNav = [
   langToggleBlock("en/index", "EN"),
   "",
   '<nav class="home-nav" aria-label="섹션 선택">',
-  '  <a href="/Who/"><span class="w-accent">W</span>ho</a>',
-  '  <a href="/Work/"><span class="w-accent">W</span>ork</a>',
-  '  <a href="/Writing/"><span class="w-accent">W</span>riting</a>',
+  `  <a href="/Who/"><span class="w-accent">W</span>ho${hasNewPost(koWhoPosts) ? NEW_BADGE : ""}</a>`,
+  `  <a href="/Work/"><span class="w-accent">W</span>ork${hasNewPost(koWorkPosts) ? NEW_BADGE : ""}</a>`,
+  `  <a href="/Writing/"><span class="w-accent">W</span>riting${hasNewPost(koWritingPosts) ? NEW_BADGE : ""}</a>`,
   "</nav>",
   ...(koNoticeBlock ? ["", koNoticeBlock] : []),
   "",
@@ -430,9 +440,9 @@ const enHomeNav = [
   langToggleBlock("index", "KR"),
   "",
   '<nav class="home-nav" aria-label="Section navigation">',
-  '  <a href="/en/Who/"><span class="w-accent">W</span>ho</a>',
-  '  <a href="/en/Work/"><span class="w-accent">W</span>ork</a>',
-  '  <a href="/en/Writing/"><span class="w-accent">W</span>riting</a>',
+  `  <a href="/en/Who/"><span class="w-accent">W</span>ho${hasNewPost(enWhoPosts) ? NEW_BADGE : ""}</a>`,
+  `  <a href="/en/Work/"><span class="w-accent">W</span>ork${hasNewPost(enWorkPosts) ? NEW_BADGE : ""}</a>`,
+  `  <a href="/en/Writing/"><span class="w-accent">W</span>riting${hasNewPost(enWritingPosts) ? NEW_BADGE : ""}</a>`,
   "</nav>",
   ...(enNoticeBlock ? ["", enNoticeBlock] : []),
   "",

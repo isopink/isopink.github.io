@@ -26,9 +26,9 @@ I share my thoughts here.
 
 <div class="post-list">
 
-- [[en/Writing/LLMorphism|LLMorphism]]
+- [[en/Writing/LLMorphism|LLMorphism]] <span class="new-badge">new</span>
 
-- [[en/Writing/안전지대 트랩 1|The Comfort Zone Trap #1]]
+- [[en/Writing/안전지대 트랩 1|The Comfort Zone Trap #1]] <span class="new-badge">new</span>
 
 - [[en/Writing/네트워킹|Networking]]
 

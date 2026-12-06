@@ -320,6 +320,18 @@ main.full-width .page-footer,
 
 // ── 홈 선택 메뉴 (Work / Writing) ───────────────
 
+.new-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--w-accent);
+  line-height: 1;
+  vertical-align: middle;
+  text-decoration: none;
+}
+
 .home-nav {
   display: flex;
   flex-direction: column;
@@ -330,6 +342,8 @@ main.full-width .page-footer,
   a,
   a.internal,
   a.external {
+    display: inline-flex;
+    align-items: baseline;
     font-size: 1.5rem;
     font-weight: 600;
     line-height: 1.4;
@@ -514,12 +528,13 @@ article details.who-bio {
       content: none;
     }
 
-    // 1행: 제목 ……… 날짜
+    // 1행: 제목 + (선택) new 배지
     p:first-of-type {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 1.5rem;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 0.2rem;
       margin: 0 0 0.35rem;
 
       a {
