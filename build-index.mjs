@@ -363,8 +363,10 @@ function isNewPost(p) {
 function hasNewPost(list) {
   return list.some(isNewPost);
 }
-function wSpan(list) {
-  return hasNewPost(list) ? '<span class="w-accent is-new">W</span>' : '<span class="w-accent">W</span>';
+function navLabel(rest, list) {
+  return hasNewPost(list)
+    ? `<span class="w-accent">W</span><span class="w-rest is-new">${rest}</span>`
+    : `<span class="w-accent">W</span>${rest}`;
 }
 
 function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel, introBlock = "", noticeBlock = "") {
@@ -416,9 +418,9 @@ const koHomeNav = [
   langToggleBlock("en/index", "EN"),
   "",
   '<nav class="home-nav" aria-label="섹션 선택">',
-  `  <a href="/Who/">${wSpan(koWhoPosts)}ho</a>`,
-  `  <a href="/Work/">${wSpan(koWorkPosts)}ork</a>`,
-  `  <a href="/Writing/">${wSpan(koWritingPosts)}riting</a>`,
+  `  <a href="/Who/">${navLabel("ho", koWhoPosts)}</a>`,
+  `  <a href="/Work/">${navLabel("ork", koWorkPosts)}</a>`,
+  `  <a href="/Writing/">${navLabel("riting", koWritingPosts)}</a>`,
   "</nav>",
   ...(koNoticeBlock ? ["", koNoticeBlock] : []),
   "",
@@ -441,9 +443,9 @@ const enHomeNav = [
   langToggleBlock("index", "KR"),
   "",
   '<nav class="home-nav" aria-label="Section navigation">',
-  `  <a href="/en/Who/">${wSpan(enWhoPosts)}ho</a>`,
-  `  <a href="/en/Work/">${wSpan(enWorkPosts)}ork</a>`,
-  `  <a href="/en/Writing/">${wSpan(enWritingPosts)}riting</a>`,
+  `  <a href="/en/Who/">${navLabel("ho", enWhoPosts)}</a>`,
+  `  <a href="/en/Work/">${navLabel("ork", enWorkPosts)}</a>`,
+  `  <a href="/en/Writing/">${navLabel("riting", enWritingPosts)}</a>`,
   "</nav>",
   ...(enNoticeBlock ? ["", enNoticeBlock] : []),
   "",

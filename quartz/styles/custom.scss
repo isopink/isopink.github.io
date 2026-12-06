@@ -320,18 +320,30 @@ main.full-width .page-footer,
 
 // ── 홈 선택 메뉴 (Work / Writing) ───────────────
 
-@keyframes w-breathe {
+@keyframes rest-glow {
   0%,
   100% {
-    color: var(--dark);
+    background-position: 100% 0;
   }
   50% {
-    color: var(--w-accent);
+    background-position: 0% 0;
   }
 }
 
-.w-accent.is-new {
-  animation: w-breathe 4.8s ease-in-out infinite;
+.w-rest.is-new {
+  background-image: linear-gradient(
+    90deg,
+    var(--w-accent) 0%,
+    var(--w-accent) 40%,
+    var(--dark) 60%,
+    var(--dark) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rest-glow 3s ease-in-out infinite;
 }
 
 .home-nav {
