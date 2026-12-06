@@ -20,19 +20,6 @@ Leaving for the US on December 29.
 
 A collection of my tastes.
 
-**Current Focus**
-- Autonomous indoor drone flight based on dynamic graphs
-- Multimodal indoor autonomous robot
-- Policy learning and Sim2Real for bipedal robots
-- Sigma Engine - Multi-agent trading
-- Echo - Global publishing agent
-- A2A Protocol
-
-**Interests**
-- Studying new fields
-- Talking with diverse people
-- Leaving for unfamiliar places
-
 </div>
 
 </details>

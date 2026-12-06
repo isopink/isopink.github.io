@@ -18,7 +18,7 @@ Leaving for the US on December 29.
 
 <div class="en-body" lang="en">
 
-I post memorable works here.
+Sharing projects I enjoyed, in an enjoyable way.
 
 </div>
 
