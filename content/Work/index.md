@@ -38,8 +38,6 @@ description: "W"
 
 - <a href="/Work/Sim-to-Real/">Sim-to-Real</a>
 
-- <a href="/Work/Tutoring/">Tutoring</a>
-
 </div>
 
 <p class="back-link"><a href="/">Home</a></p>

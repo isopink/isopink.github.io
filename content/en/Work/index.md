@@ -42,8 +42,6 @@ Sharing projects I enjoyed, in an enjoyable way.
 
 - <a href="/en/Work/Sim-to-Real/">Sim-to-Real</a>
 
-- <a href="/en/Work/Tutoring/">Tutoring</a>
-
 </div>
 
 <p class="back-link"><a href="/en/">Home</a></p>
