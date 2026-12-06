@@ -32,6 +32,8 @@ description: "W"
 
 - <a href="/Work/Autonomous-Flight/">Autonomous Flight</a>
 
+- <a href="/Work/Physical-Ontology/">Physical Ontology</a>
+
 - <a href="/Work/Sigma-Engine/">Sigma Engine</a>
 
 - <a href="/Work/Sim-to-Real/">Sim-to-Real</a>
