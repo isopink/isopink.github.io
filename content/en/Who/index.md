@@ -18,7 +18,7 @@ Leaving for New York on December 29.
 
 <div class="en-body" lang="en">
 
-I will write about things that reflect who I am.
+A collection of my tastes.
 
 **Current Focus**
 - Autonomous indoor drone flight based on dynamic scene graphs

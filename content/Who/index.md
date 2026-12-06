@@ -9,14 +9,14 @@ description: "W"
 
 <div class="home-notice"><a class="notice-label" href="/">Notice</a><div class="notice-text">
 
-12월 29일에 뉴욕으로 출국합니다
+12월 29일에 미국으로 출국합니다
 
 </div></div>
 
 <details class="section-intro who-bio">
 <summary>소개</summary>
 
-제 취향을 모아염
+취향을 모아염
 
 **요즘 하는 것들**
 - 동적 장면 그래프 기반 실내 자율비행 드론
