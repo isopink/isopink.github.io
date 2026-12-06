@@ -16,7 +16,7 @@ description: "W"
 <details class="section-intro who-bio">
 <summary>소개</summary>
 
-기억에 남는 작업들을 올립니다
+의미 있었던 활동에 대하여
 
 </details>
 

@@ -19,8 +19,4 @@ Leaving for New York on December 29.
 
 </div></div>
 
-<div class="home-video">
-  <iframe src="https://www.youtube-nocookie.com/embed/eFIMruzx_Rs?rel=0" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-</div>
-
 <!-- posts:end -->

@@ -347,21 +347,6 @@ main.full-width .page-footer,
   }
 }
 
-// ── 랜딩 페이지 하단 유튜브 영상 ───────────────────
-article .home-video {
-  margin-top: 3.5rem;
-  width: 100%;
-
-  iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    border: 0;
-    border-radius: 4px;
-  }
-}
-
 // NEWS 배너가 있는 페이지에서는 좌측 상단 W 숨기고 그 자리에 NEWS 한 줄 배너 배치
 body:has(.home-notice) {
   .page-header header .page-title {
@@ -671,10 +656,6 @@ article details.who-bio {
     h1 { font-size: 1.3rem; }
     h2 { font-size: 1.15rem; }
     h3 { font-size: 1.025rem; }
-  }
-
-  article .home-video {
-    margin-top: 2.5rem;
   }
 
   .post-list li {

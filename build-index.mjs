@@ -398,12 +398,6 @@ function buildSectionToggle(content, label, en) {
   return `<details class="section-intro who-bio">\n<summary>${label}</summary>\n\n${inner}\n\n</details>`;
 }
 
-const homeVideoBlock = [
-  '<div class="home-video">',
-  '  <iframe src="https://www.youtube-nocookie.com/embed/eFIMruzx_Rs?rel=0" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>',
-  "</div>",
-].join("\n");
-
 // ── 한국어 페이지 ─────────────────────────────────
 const koHomeNav = [
   START,
@@ -416,8 +410,6 @@ const koHomeNav = [
   '  <a href="/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
   ...(koNoticeBlock ? ["", koNoticeBlock] : []),
-  "",
-  homeVideoBlock,
   "",
   END,
   "",
@@ -443,8 +435,6 @@ const enHomeNav = [
   '  <a href="/en/Writing/"><span class="w-accent">W</span>riting</a>',
   "</nav>",
   ...(enNoticeBlock ? ["", enNoticeBlock] : []),
-  "",
-  homeVideoBlock,
   "",
   END,
   "",

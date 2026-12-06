@@ -16,7 +16,7 @@ description: "W"
 <details class="section-intro who-bio">
 <summary>소개</summary>
 
-나를 잘 드러내는 것들을 쓰겠습니다. 
+제 취향을 모아염
 
 **요즘 하는 것들**
 - 동적 장면 그래프 기반 실내 자율비행 드론
