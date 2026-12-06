@@ -26,6 +26,8 @@ I post memorable works here.
 
 <div class="post-list">
 
+- [[en/Work/글로벌 퍼블리싱 에이전트 5|Echo 5]]
+
 - [[en/Work/글로벌 퍼블리싱 에이전트 4|Echo 4]]
 
 - [[en/Work/글로벌 퍼블리싱 에이전트 3|Echo 3]]

@@ -22,6 +22,8 @@ description: "W"
 
 <div class="post-list">
 
+- [[Work/글로벌 퍼블리싱 에이전트 5|Echo 5]]
+
 - [[Work/글로벌 퍼블리싱 에이전트 4|Echo 4]]
 
 - [[Work/글로벌 퍼블리싱 에이전트 3|Echo 3]]
