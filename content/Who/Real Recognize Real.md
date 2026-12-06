@@ -8,6 +8,6 @@
 
 ![](https://www.youtube.com/watch?v=eFIMruzx_Rs)
 
-==🔴Watch my 9mm goes bang ==
+==🔴Watch my 9mm goes bang==
 
 <p class="back-link"><a href="/Who/">Who</a></p>
