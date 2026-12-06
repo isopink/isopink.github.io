@@ -1,4 +1,4 @@
-<div class="lang-toggle"><a href="/en/Work/Real-Recognize-Real">EN</a></div>
+<div class="lang-toggle"><a href="/en/Who/Real-Recognize-Real">EN</a></div>
 
 <div class="home-notice"><a class="notice-label" href="/">Notice</a><div class="notice-text">
 
@@ -10,4 +10,4 @@
 
 ==🔴Watch my 9mm goes bang ==
 
-<p class="back-link"><a href="/Work/">Work</a></p>
+<p class="back-link"><a href="/Who/">Who</a></p>

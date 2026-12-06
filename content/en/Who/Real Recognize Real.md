@@ -1,7 +1,7 @@
 ---
 title: "Real Recognize Real"
 ---
-<div class="lang-toggle"><a href="/Work/Real-Recognize-Real">KR</a></div>
+<div class="lang-toggle"><a href="/Who/Real-Recognize-Real">KR</a></div>
 
 <div class="home-notice"><a class="notice-label" href="/en/">Notice</a><div class="notice-text">
 
@@ -17,4 +17,4 @@ Leaving for New York on December 29.
 
 </div>
 
-<p class="back-link"><a href="/en/Work/">Work</a></p>
+<p class="back-link"><a href="/en/Who/">Who</a></p>

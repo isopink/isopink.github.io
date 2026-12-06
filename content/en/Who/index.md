@@ -37,6 +37,8 @@ I will write about things that reflect who I am.
 
 <div class="post-list">
 
+- [[en/Who/Real Recognize Real|Real Recognize Real]]
+
 </div>
 
 <p class="back-link"><a href="/en/">Home</a></p>
