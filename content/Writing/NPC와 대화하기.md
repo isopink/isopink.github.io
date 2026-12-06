@@ -1,6 +1,6 @@
 <div class="lang-toggle"><a href="/en/Writing/NPC%EC%99%80-%EB%8C%80%ED%99%94%ED%95%98%EA%B8%B0">EN</a></div>
 
-<div class="home-notice"><a class="notice-label" href="/">Notice</a><div class="notice-text">
+<div class="home-notice"><div class="notice-text">
 
 12월 29일에 미국으로 출국합니다
 

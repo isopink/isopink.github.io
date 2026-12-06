@@ -300,13 +300,13 @@ function escHtml(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function buildHomeNoticeBlock(content, homeHref) {
+function buildHomeNoticeBlock(content) {
   if (!content) return "";
-  return `<div class="home-notice"><a class="notice-label" href="${homeHref}">Notice</a><div class="notice-text">\n\n${content}\n\n</div></div>`;
+  return `<div class="home-notice"><div class="notice-text">\n\n${content}\n\n</div></div>`;
 }
 
-const koNoticeBlock = buildHomeNoticeBlock(koHomeNotice, "/");
-const enNoticeBlock = buildHomeNoticeBlock(enHomeNotice, "/en/");
+const koNoticeBlock = buildHomeNoticeBlock(koHomeNotice);
+const enNoticeBlock = buildHomeNoticeBlock(enHomeNotice);
 
 // 각 글(사이트용 복사본)에: 언어 전환 버튼 + 상단 NEWS 배너 + 시리즈 이전/다음 편 링크 + 맨 끝 돌아가기 링크 추가
 for (const file of allFiles) {

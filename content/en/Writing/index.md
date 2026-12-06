@@ -7,9 +7,9 @@ description: "W"
 
 <div class="lang-toggle"><a href="/Writing/">KR</a></div>
 
-<div class="home-notice"><a class="notice-label" href="/en/">Notice</a><div class="notice-text">
+<div class="home-notice"><div class="notice-text">
 
-Leaving for New York on December 29.
+Leaving for the US on December 29.
 
 </div></div>
 
