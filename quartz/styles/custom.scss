@@ -344,41 +344,6 @@ main.full-width .page-footer,
   display: none;
 }
 
-// 메인페이지(index, en/index)에서만 하단 그래프 뷰 표시
-body[data-slug="index"],
-body[data-slug="en/index"] {
-  main.full-width .page-footer {
-    display: block;
-    margin-top: 2.5rem;
-  }
-
-  .graph {
-    margin: 0;
-
-    > h3 {
-      display: none;
-    }
-
-    > .graph-outer {
-      height: 300px;
-      border: 1px solid var(--lightgray);
-      border-radius: 6px;
-      background: transparent;
-
-      > .global-graph-icon {
-        color: var(--gray);
-        opacity: 0.45;
-        transition: opacity 0.15s ease, color 0.15s ease;
-
-        &:hover {
-          color: var(--dark);
-          opacity: 0.9;
-        }
-      }
-    }
-  }
-}
-
 // ── 홈 선택 메뉴 (Work / Writing) ───────────────
 
 .home-nav {
@@ -707,17 +672,6 @@ article details.who-bio {
 
     p:nth-of-type(2) {
       font-size: 0.875rem;
-    }
-  }
-
-  body[data-slug="index"],
-  body[data-slug="en/index"] {
-    main.full-width .page-footer {
-      margin-top: 2rem;
-    }
-
-    .graph > .graph-outer {
-      height: 240px;
     }
   }
 }
