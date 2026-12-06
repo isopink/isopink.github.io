@@ -13,6 +13,17 @@ Leaving for the US on December 29.
 
 </div></div>
 
+<details class="section-intro who-bio">
+<summary>About</summary>
+
+<div class="en-body" lang="en">
+
+A global publishing agent designed to let a single manuscript reverberate across languages and platforms.
+
+</div>
+
+</details>
+
 <div class="post-list">
 
 - [[en/Work/Echo/Echo 1|Echo 1 : Frictionless Static Publishing]]
