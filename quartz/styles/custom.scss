@@ -43,6 +43,14 @@ body {
   overscroll-behavior-x: none;
 }
 
+// 모든 페이지 링크 밑줄 제거 (hover, focus, active 포함)
+a,
+a:hover,
+a:focus,
+a:active {
+  text-decoration: none;
+}
+
 .page,
 #quartz-body {
   max-width: 100%;
@@ -304,19 +312,20 @@ article {
     margin-top: 2.2em;
   }
 
-  // 링크: 배경 상자 없이 밑줄만
+  // 링크: 배경 상자·밑줄 없이 은은한 투명도 반응만
   a.internal,
   a.external {
     background: none;
     padding: 0;
     color: var(--dark);
-    text-decoration: underline;
-    text-decoration-color: var(--lightgray);
-    text-underline-offset: 3px;
-    transition: text-decoration-color 0.15s ease;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
 
-    &:hover {
-      text-decoration-color: var(--dark);
+    &:hover,
+    &:focus,
+    &:active {
+      text-decoration: none;
+      opacity: 0.65;
     }
   }
 
@@ -409,11 +418,13 @@ article .home-notice {
   .notice-text a.internal,
   .notice-text a.external {
     color: var(--darkgray);
-    text-decoration-color: var(--lightgray);
+    text-decoration: none;
 
-    &:hover {
+    &:hover,
+    &:focus,
+    &:active {
       color: var(--dark);
-      text-decoration-color: var(--dark);
+      text-decoration: none;
     }
   }
 }
@@ -551,17 +562,22 @@ article details.who-bio {
       gap: 0.2rem;
       margin: 0 0 0.35rem;
 
-      a {
+      a,
+      a.internal,
+      a.external {
         font-size: 1.125rem;
         font-weight: 600;
         color: var(--dark);
         text-decoration: none;
         line-height: 1.5;
         letter-spacing: -0.01em;
+        transition: opacity 0.15s ease;
 
-        &:hover {
-          text-decoration: underline;
-          text-decoration-color: var(--dark);
+        &:hover,
+        &:focus,
+        &:active {
+          text-decoration: none;
+          opacity: 0.65;
         }
       }
 
