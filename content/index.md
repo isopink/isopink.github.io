@@ -13,11 +13,11 @@ description: "W"
   <a href="/Writing/"><span class="w-accent">W</span>riting</a>
 </nav>
 
-<div class="home-notice">
+<div class="home-notice"><a class="notice-label" href="/">Notice</a><div class="notice-text">
 
 12월 29일에 뉴욕으로 출국합니다
 
-</div>
+</div></div>
 
 <div class="home-video">
   <iframe src="https://www.youtube-nocookie.com/embed/eFIMruzx_Rs?rel=0" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>

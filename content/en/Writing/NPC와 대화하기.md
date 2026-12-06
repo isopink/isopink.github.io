@@ -3,11 +3,11 @@ title: "Talking to an NPC"
 ---
 <div class="lang-toggle"><a href="/Writing/NPC%EC%99%80-%EB%8C%80%ED%99%94%ED%95%98%EA%B8%B0">KR</a></div>
 
-<div class="home-notice">
+<div class="home-notice"><a class="notice-label" href="/en/">Notice</a><div class="notice-text">
 
 Leaving for New York on December 29.
 
-</div>
+</div></div>
 
 <div class="en-body" lang="en">
 

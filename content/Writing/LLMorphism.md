@@ -1,10 +1,10 @@
 <div class="lang-toggle"><a href="/en/Writing/LLMorphism">EN</a></div>
 
-<div class="home-notice">
+<div class="home-notice"><a class="notice-label" href="/">Notice</a><div class="notice-text">
 
 12월 29일에 뉴욕으로 출국합니다
 
-</div>
+</div></div>
 
 오늘날 거대 언어 모델의 초창기에는 LLM을 **확률론적 앵무새**라고 비판하는 진영이 있었다. RNN을 계승한 트랜스포머 구조에서는 결국 다음 토큰을 예측하는 확률 계산기이며, 근본적으로는 인간 흉내를 내는 앵무새랑 다를 바가 없다는 주장이다. 표현이 과격해서 그렇지, 기술적으로 틀린 말은 아니다. 
 

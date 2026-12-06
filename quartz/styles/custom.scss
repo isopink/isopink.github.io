@@ -370,7 +370,7 @@ body:has(.home-notice) {
   }
 }
 
-// ── 랜딩 페이지 상단 News 한 줄 소식 배너 (Now.md) ──
+// ── 상단 Notice 한 줄 소식 배너 (Now.md) ──
 article .home-notice {
   position: absolute;
   top: 4.5rem;
@@ -381,7 +381,32 @@ article .home-notice {
   padding: 0;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
   z-index: 10;
+
+  a.notice-label,
+  a.notice-label.internal,
+  a.notice-label.external {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--w-accent);
+    text-decoration: none;
+    background: none;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+      opacity: 0.75;
+      text-decoration: none;
+    }
+  }
+
+  .notice-text {
+    min-width: 0;
+    overflow: hidden;
+  }
 
   p {
     margin: 0;
@@ -389,27 +414,15 @@ article .home-notice {
     line-height: 1;
     color: var(--gray);
     text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-
-    &::before {
-      content: "Notice";
-      flex-shrink: 0;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--w-accent);
-    }
   }
 
-  a,
-  a.internal,
-  a.external {
+  .notice-text a,
+  .notice-text a.internal,
+  .notice-text a.external {
     color: var(--darkgray);
     text-decoration-color: var(--lightgray);
 
