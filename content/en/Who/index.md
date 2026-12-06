@@ -22,9 +22,10 @@ A collection of my tastes.
 
 **Current Focus**
 - Autonomous indoor drone flight based on dynamic scene graphs
+- Multimodal indoor autonomous robot
 - Policy learning and Sim2Real for legged robots
-- Multimodal autonomous driving
-- Multi-agent stock trading
+- Multi-agent trading
+- Global publishing agent
 
 **Interests**
 - Studying new fields

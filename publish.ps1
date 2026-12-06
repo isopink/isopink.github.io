@@ -25,6 +25,7 @@ $contentDir = Join-Path $repo 'content'
 # 1. Mirror Image and root files (exclude Who/Work/Writing so drafts never enter the public repo)
 $excludeDirs = @(
     '.obsidian',
+    '_private',
     (Join-Path $src.FullName 'Who'),
     (Join-Path $src.FullName 'Writing'),
     (Join-Path $src.FullName 'Work'),
@@ -32,7 +33,7 @@ $excludeDirs = @(
     (Join-Path $src.FullName 'en\Writing'),
     (Join-Path $src.FullName 'en\Work')
 )
-robocopy $src.FullName $contentDir /MIR /XD $excludeDirs /XF *.bat AGENTS.md /NFL /NDL /NJH /NJS /NP | Out-Null
+robocopy $src.FullName $contentDir /MIR /XD $excludeDirs /XF *.bat AGENTS.md 확장계획.md /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "ERROR: robocopy failed ($LASTEXITCODE)"; exit 1 }
 
 # 2. Publish Who/Work/Writing Done notes (flattened to content/<Section>/) + <Section>.md intro toggle
