@@ -17,7 +17,7 @@ Leaving for the US on December 29.
 
 "If you hold on to a palm tree, you die."
 
-He holds a degree in art and a degree in CS. So do I.
+He studied art and computer science. So did I.
 
 </div>
 
