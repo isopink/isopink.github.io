@@ -197,14 +197,25 @@ const enWhoContent = extractSectionIntro(path.join(root, "en", "Who"), "Who");
 const enWorkContent = extractSectionIntro(path.join(root, "en", "Work"), "Work");
 const enWritingContent = extractSectionIntro(path.join(root, "en", "Writing"), "Writing");
 
-// 섹션 내 프로젝트 하위 폴더(<Section>/<Sub>/<Sub>.md)의 선택적 소개 추출
+// 섹션 내 프로젝트 하위 폴더(<Section>/<Sub>/<Sub>.md) 스캔 및 선택적 소개 추출
 const subFolderIntros = new Map(); // "<ko|en>/<Section>/<Sub>" (lower) -> body
+const subFolderMap = new Map(); // "<Section>/<Sub>" (lower) -> { section, subName, koPosts, enPosts }
+
+function getOrCreateSubFolder(section, subName) {
+  const k = `${section}/${subName}`.toLowerCase();
+  if (!subFolderMap.has(k)) {
+    subFolderMap.set(k, { section, subName, koPosts: [], enPosts: [] });
+  }
+  return subFolderMap.get(k);
+}
+
 for (const lang of ["ko", "en"]) {
   for (const sec of ["Who", "Work", "Writing"]) {
     const secDir = lang === "en" ? path.join(root, "en", sec) : path.join(root, sec);
     if (!fs.existsSync(secDir)) continue;
     for (const e of fs.readdirSync(secDir, { withFileTypes: true })) {
       if (!e.isDirectory() || e.name.startsWith(".")) continue;
+      getOrCreateSubFolder(sec, e.name);
       const body = extractSectionIntro(path.join(secDir, e.name), e.name);
       if (body) subFolderIntros.set(`${lang}/${sec}/${e.name}`.toLowerCase(), body);
     }
@@ -217,17 +228,8 @@ const koWritingPosts = [];
 const enWhoPosts = [];
 const enWorkPosts = [];
 const enWritingPosts = [];
-const subFolderMap = new Map(); // "<Section>/<Sub>" (lower) -> { section, subName, koPosts, enPosts }
 const koRelMap = new Map(); // lower -> actual rel
 const enRelMap = new Map(); // lower (without en/) -> actual rel (with en/)
-
-function getOrCreateSubFolder(section, subName) {
-  const k = `${section}/${subName}`.toLowerCase();
-  if (!subFolderMap.has(k)) {
-    subFolderMap.set(k, { section, subName, koPosts: [], enPosts: [] });
-  }
-  return subFolderMap.get(k);
-}
 
 // 한국어 파일을 영어(en/)보다 먼저 순회하고, 같은 언어 내에서는 수정 시각(mtime) 오름차순으로 순회해
 // 한 번에 여러 글의 draft를 해제해도 해제(수정)한 순서대로 최신 시각이 기록되게 함
@@ -509,47 +511,43 @@ for (const sf of subFolderMap.values()) {
   const latestKo = koPosts.reduce((m, p) => (p.date > m ? p.date : m), new Date(0));
   const latestEn = enPosts.reduce((m, p) => (p.date > m ? p.date : m), latestKo);
 
-  if (koPosts.length > 0 || subFolderIntros.has(`ko/${section}/${subName}`.toLowerCase())) {
-    const koSubIndex = path.join(root, section, subName, "index.md");
-    const koSubIntro = buildSectionToggle(subFolderIntros.get(`ko/${section}/${subName}`.toLowerCase()) || "", "소개", false);
-    upsertSection(
-      koSubIndex,
-      subName,
-      siteName,
-      renderPostList(
-        koPosts,
-        "아직 올라온 글이 없습니다.",
-        `/${section}/`,
-        section,
-        `en/${section}/${subName}/index`,
-        "EN",
-        koSubIntro,
-        koNoticeBlock,
-      ),
-    );
-    pushToSection(section, false, { rel: `${section}/${subName}/index`, title: subName, isFolder: true, date: latestKo });
-  }
+  const koSubIndex = path.join(root, section, subName, "index.md");
+  const koSubIntro = buildSectionToggle(subFolderIntros.get(`ko/${section}/${subName}`.toLowerCase()) || "", "소개", false);
+  upsertSection(
+    koSubIndex,
+    subName,
+    siteName,
+    renderPostList(
+      koPosts,
+      "TBD",
+      `/${section}/`,
+      section,
+      `en/${section}/${subName}/index`,
+      "EN",
+      koSubIntro,
+      koNoticeBlock,
+    ),
+  );
+  pushToSection(section, false, { rel: `${section}/${subName}/index`, title: subName, isFolder: true, date: latestKo });
 
-  if (enPosts.length > 0 || subFolderIntros.has(`en/${section}/${subName}`.toLowerCase())) {
-    const enSubIndex = path.join(root, "en", section, subName, "index.md");
-    const enSubIntro = buildSectionToggle(subFolderIntros.get(`en/${section}/${subName}`.toLowerCase()) || "", "About", true);
-    upsertSection(
-      enSubIndex,
-      subName,
-      siteName,
-      renderPostList(
-        enPosts,
-        "No posts yet.",
-        `/en/${section}/`,
-        section,
-        `${section}/${subName}/index`,
-        "KR",
-        enSubIntro,
-        enNoticeBlock,
-      ),
-    );
-    pushToSection(section, true, { rel: `en/${section}/${subName}/index`, title: subName, isFolder: true, date: latestEn });
-  }
+  const enSubIndex = path.join(root, "en", section, subName, "index.md");
+  const enSubIntro = buildSectionToggle(subFolderIntros.get(`en/${section}/${subName}`.toLowerCase()) || "", "About", true);
+  upsertSection(
+    enSubIndex,
+    subName,
+    siteName,
+    renderPostList(
+      enPosts,
+      "TBD",
+      `/en/${section}/`,
+      section,
+      `${section}/${subName}/index`,
+      "KR",
+      enSubIntro,
+      enNoticeBlock,
+    ),
+  );
+  pushToSection(section, true, { rel: `en/${section}/${subName}/index`, title: subName, isFolder: true, date: latestEn });
 }
 
 koWhoPosts.sort(byDateDesc);

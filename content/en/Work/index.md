@@ -28,6 +28,20 @@ Sharing projects I enjoyed, in an enjoyable way.
 
 - <a href="/en/Work/Echo/">Echo</a>
 
+- <a href="/en/Work/A2A-Protocol/">A2A Protocol</a>
+
+- <a href="/en/Work/Architectural-Design/">Architectural Design</a>
+
+- <a href="/en/Work/Autonomous-Drive/">Autonomous Drive</a>
+
+- <a href="/en/Work/Autonomous-Flight/">Autonomous Flight</a>
+
+- <a href="/en/Work/Sigma-Engine/">Sigma Engine</a>
+
+- <a href="/en/Work/Sim-to-Real/">Sim-to-Real</a>
+
+- <a href="/en/Work/Tutoring/">Tutoring</a>
+
 </div>
 
 <p class="back-link"><a href="/en/">Home</a></p>
