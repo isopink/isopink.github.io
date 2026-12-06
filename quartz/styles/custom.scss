@@ -398,11 +398,11 @@ article .home-notice {
     text-overflow: ellipsis;
 
     &::before {
-      content: "NEWS";
+      content: "Notice";
       flex-shrink: 0;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
       color: var(--w-accent);
     }
   }
