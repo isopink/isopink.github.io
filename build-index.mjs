@@ -372,8 +372,7 @@ function renderPostList(list, emptyText, backHref, backLabel, toggleTarget, togg
   lines.push('<div class="post-list">', "");
   if (list.length === 0 && !introBlock) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
   for (const p of list) {
-    const badge = isNewPost(p) ? ` ${NEW_BADGE}` : "";
-    lines.push(`- [[${p.rel}|${p.title}]]${badge}`, "");
+    lines.push(`- [[${p.rel}|${p.title}]]`, "");
   }
   lines.push("</div>", "", `<p class="back-link"><a href="${backHref}">${backLabel}</a></p>`, "", END, "");
   return lines.join("\n");

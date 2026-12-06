@@ -37,7 +37,7 @@ A collection of my tastes.
 
 <div class="post-list">
 
-- [[en/Who/Real Recognize Real|Real Recognize Real]] <span class="new-badge">new</span>
+- [[en/Who/Real Recognize Real|Real Recognize Real]]
 
 </div>
 

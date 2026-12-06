@@ -22,19 +22,19 @@ description: "W"
 
 <div class="post-list">
 
-- [[Writing/LLMorphism|LLMorphism]] <span class="new-badge">new</span>
+- [[Writing/LLMorphism|LLMorphism]]
 
-- [[Writing/안전지대 트랩 1|안전지대 트랩 1]] <span class="new-badge">new</span>
+- [[Writing/안전지대 트랩 1|안전지대 트랩 1]]
 
-- [[Writing/네트워킹|네트워킹]] <span class="new-badge">new</span>
+- [[Writing/네트워킹|네트워킹]]
 
-- [[Writing/천을귀인 1|천을귀인 1]] <span class="new-badge">new</span>
+- [[Writing/천을귀인 1|천을귀인 1]]
 
-- [[Writing/쓰나미에서 살아남는법|쓰나미에서 살아남는법]] <span class="new-badge">new</span>
+- [[Writing/쓰나미에서 살아남는법|쓰나미에서 살아남는법]]
 
-- [[Writing/친절하자|친절하자]] <span class="new-badge">new</span>
+- [[Writing/친절하자|친절하자]]
 
-- [[Writing/NPC와 대화하기|NPC와 대화하기]] <span class="new-badge">new</span>
+- [[Writing/NPC와 대화하기|NPC와 대화하기]]
 
 </div>
 
