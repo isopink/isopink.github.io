@@ -53,8 +53,39 @@ plugins:
     enabled: false
   - source: "@quartz-community/explorer"
     enabled: false
+  # 그래프 뷰: 메인페이지(index, en/index) 하단에만 표시 (custom.scss에서 제어)
   - source: "@quartz-community/graph"
-    enabled: false
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 10
+    options:
+      localGraph:
+        drag: true
+        zoom: true
+        depth: -1
+        scale: 1.05
+        repelForce: 0.55
+        centerForce: 0.35
+        linkDistance: 34
+        fontSize: 0.65
+        opacityScale: 1
+        showTags: false
+        focusOnHover: true
+        enableRadial: false
+      globalGraph:
+        drag: true
+        zoom: true
+        depth: -1
+        scale: 0.95
+        repelForce: 0.55
+        centerForce: 0.25
+        linkDistance: 34
+        fontSize: 0.65
+        opacityScale: 1
+        showTags: false
+        focusOnHover: true
+        enableRadial: false
   - source: "@quartz-community/table-of-contents"
     enabled: false
   - source: "@quartz-community/backlinks"
