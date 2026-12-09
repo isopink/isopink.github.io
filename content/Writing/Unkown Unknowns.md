@@ -10,8 +10,8 @@
 
  Known Knowns : 내가 아는 것
  Known Unknowns : 내가 모른다는 것을 아는 것
- Unknown Knowns : 알고 있지만 인식하지 못하는 것
- Unknown Unknowns : 내가 모른다는 사실조차 모르는 것
+ Unknown Knowns : 알지만 인식하지 못하는 것
+ Unknown Unknowns : 모른다는 사실조차 모르는 것
 
 나는 지식을 이렇게 네 가지로 분류한다. 가장 중요한 건 Unknown Unknowns다. 공부를 할 때도 모르는 문제보다 안다고 착각하는 문제가 더 위험하다. AI 활용도 마찬가지다. 모르는 것은 AI에게 물어보면 되지만, 모른다는 사실조차 모르면 질문 자체를 할 수 없다. 
 
