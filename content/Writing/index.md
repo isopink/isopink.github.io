@@ -21,7 +21,7 @@ description: "W"
 
 <div class="post-list">
 
-- [[Writing/모른다는 사실조차 모르고 있다|모른다는 사실조차 모르고 있다]]
+- [[Writing/Unkown Unknowns|Unkown Unknowns]]
 
 - [[Writing/LLMorphism|LLMorphism]]
 
