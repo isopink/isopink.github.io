@@ -21,7 +21,7 @@ description: "W"
 
 <div class="post-list">
 
-- [[Writing/Unkown Unknowns|Unkown Unknowns]]
+- [[Writing/Unknown Unknowns|Unknown Unknowns]]
 
 - [[Writing/LLMorphism|LLMorphism]]
 
