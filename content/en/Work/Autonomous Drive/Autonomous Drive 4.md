@@ -15,7 +15,7 @@ Under construction.
 
 #### Before and After
 
-To see whether the fixes from Part 3 and the camera calibration actually worked, we measured before and after on the real robot using the same method.
+Fixing something is not the end. You have to measure whether it got better. On the real robot, with the same method, we measured before and after.
 
 | Measure | Before | After |
 | --- | --- | --- |
@@ -26,39 +26,45 @@ To see whether the fixes from Part 3 and the camera calibration actually worked,
 | Camera focal length fx | 615, a placeholder with about 60% bearing error | 386.98, measured |
 | Restarting the recognition worker | Reboot required | Succeeds without reboot |
 
-The focal length fx was not covered in Part 3. Replacing the placeholder with the measured value corrected the computed object bearings. Recognition and feature extraction took 130 ms on average and 158 ms at most.
+One thing Part 3 left out: the camera focal length fx. The placeholder 615 had object bearings off by about 60%. Only after switching to the measured 386.98 did the robot look the right way.
+
+Recognizing an object and extracting its features took 130 ms on average, 158 ms at most.
 
 #### Two Runs
 
-The full flow worked end to end in two real runs.
+Two runs went all the way through.
 
-On November 28, the first full run, we asked three questions. All three times the robot reached the goal and found the object. Each move took two to three turns, and 93 to 112 seconds passed from question to find.
+**November 28**, the first full run. Three questions, and all three times it reached the goal and found the object. Each move took two to three turns, and 93 to 112 seconds passed from question to find.
 
-On December 2, we asked by voice during autonomous patrol. The robot remembered the objects it saw while patrolling, and when it got the question it stopped patrolling, went to the requested object, a banana, and found it.
+**December 2**, this time we asked aloud in the middle of patrol. The robot remembered what it had seen on its rounds, and when it heard the question it stopped patrolling and went to the banana. Found it.
 
 ![[ad-patrol.gif]]
 
-The memory map during autonomous patrol on December 2. The original 10x video is sped up a further 4x.
+The memory map during autonomous patrol on December 2. The original 10x video, sped up 4x more.
 
-Conditions and observations from that test:
+The conditions that day:
 
-- **Patrol route**: 13 points linking the upper and lower aisles, with a 4-second stop at each.
-- **Targets**: "a yellow banana" and "a cup". A monitor, router, and switch were also queried as confusers and discarded.
-- **Detection threshold**: 0.08, lowered because a banana lying flat scored below 0.15.
-- **Handling a question**: When a question arrives, the patrol goal is canceled and the robot switches to search one second later.
+- **Patrol route**: 13 points linking the upper and lower aisles, a 4-second stop at each.
+- **Targets**: "a yellow banana" and "a cup". A monitor, router, and switch were queried as confusers and filtered out.
+- **Detection threshold**: 0.08, lowered because a banana lying flat scored under 0.15.
+- **Handling a question**: The patrol goal is canceled and search starts one second later.
 - **Result**: Asked "Where is the banana?", it went to the banana memory and found it with probability 1.00.
-- **Recognition range**: The banana was detected only within about 1 m, and a tumbler was detected as a cup at 0.5 m with a score of 0.32.
+- **Recognition range**: The banana was caught only within about 1 m. A tumbler was caught as a cup at 0.5 m with a score of 0.32.
 
-#### Limits
+The tumbler became a cup. Hard to argue it was entirely wrong..
 
-The two runs also revealed the conditions under which it fails.
+#### What Does Not Work
 
-- **Far end of the map**: AMCL loses its position at the far end of the map, around x = 7 m. For now, that end is left out of the patrol route.
-- **Fake cups**: Similar objects were saved as cups, so 5 of 6 cup memories were fake. Repeated sightings, however, raised only the real cup's probability from 0.06 to 0.5, making it the top candidate, while the fakes stayed at 0.07 to 0.20.
-- **Monitors caught as laptops**: Most of the 19 laptop memories were monitors. We now also query "computer monitor" and discard boxes caught as monitors.
-- **Observing while turning**: Images blur during turns, so nothing is remembered then. We kept objects close to the aisles.
+Two runs also showed what does not work.
 
-The fake-cup case is also an instance of the probabilistic memory working as intended. One or two false detections stay at low probability, and only objects observed repeatedly rise and get visited first. The false detections themselves remain, though. With a single detection threshold for all objects, lowering it to 0.08 for hard-to-detect objects increased false detections on the cup side.
+- **Far end of the map**: Around x = 7 m, AMCL loses its position. For now that end is left out of the patrol route.
+- **Fake cups**: Similar objects were saved as cups, so 5 of 6 cup memories were fake. Still, repeated sightings lifted only the real cup from 0.06 to 0.5, making it the top candidate, while the fakes stayed between 0.07 and 0.20.
+- **Monitors turned laptops**: Most of the 19 laptop memories were monitors. Now we also query "computer monitor" and throw out anything caught as one.
+- **Observing while turning**: Images blur during turns, so nothing is remembered then. We kept objects near the aisles.
+
+The fake cups are a failure and a success at once. **One or two misreads stay at low probability, and only what is seen again and again rises to the top.** The probabilistic memory did exactly the job it was built for.
+
+The misreads themselves remain, though. With one detection threshold for every object, lowering it to 0.08 to catch the banana brought more phantom cups. Gain one, lose one.
 
 </div>
 

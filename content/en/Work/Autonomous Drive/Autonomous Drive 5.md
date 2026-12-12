@@ -13,17 +13,21 @@ Under construction.
 
 <div class="en-body" lang="en">
 
-#### From Start to Finish
+#### Start to Finish
 
-We got a robot that goes to a remembered spot and checks when asked aloud working from start to finish in a real lab. We used existing recognition models and built the probabilistic memory, aisle map, aisle mover, and autonomous patrol ourselves.
+A robot that goes to a remembered spot and checks when you ask it aloud. In a real lab, it ran from start to finish.
 
-The core idea, existence probability, proved its worth in real runs. Fake memories from false detections stayed at low probability, and real objects observed repeatedly rose to the top. We logged 39 problems during implementation, and for the five core ones, mapping, localization, motion, memory, and compute memory, we measured before and after with the same method to confirm each fix.
+The recognition models were borrowed. The probabilistic memory, aisle map, aisle mover, and autonomous patrol we built ourselves.
+
+The core idea, existence probability, really worked. Fake memories from misreads stayed at low probability, and real objects seen many times rose to the top.
+
+We logged 39 problems along the way. Mapping, localization, motion, memory, compute. The five biggest we measured before and after with the same method.
 
 #### What Remains
 
-- **Per-object detection thresholds**: Give each object its own threshold to reduce false detections themselves.
-- **Localization at the far end of the map**: Stabilize the stretch where AMCL loses its position to widen the patrol range.
-- **Observing while turning**: Let the robot remember objects even while turning, removing constraints on where objects can be placed.
+- **Per-object detection thresholds**: Give each object its own threshold to cut misreads at the source.
+- **Localization at the far end of the map**: Fix the stretch where AMCL gets lost, and widen the patrol range.
+- **Observing while turning**: Let it remember while turning, so objects can go anywhere.
 
 #### Sources
 

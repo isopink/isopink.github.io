@@ -15,35 +15,41 @@ Under construction.
 
 #### A Three-Tier Robot
 
-The robot is built from TurtleBot3 plates stacked in three tiers. We fixed the heights of the two sensors first and fitted everything else around them.
+We stacked TurtleBot3 plates three tiers high. The order was backwards: sensor heights first, everything else fitted around them.
 
-The LiDAR sits on the middle tier, 0.35 m above the base plate. The intent was to have its scan plane pass through the height of the desk undersides so that desks appear as walls, which cut out a lot of complicated desk-handling code. The D455f depth camera could not see the desktops from its default height, so we raised it on columns between tiers to 0.815 m above the floor. The wheels, OpenCR, and battery sit on the first tier, and the Jetson Xavier NX fits in the space between the first and second tiers.
+The LiDAR sits on the middle tier, 0.35 m above the base plate, deliberately level with the desk undersides. To the robot, **a desk simply looks like a wall.** There was no need to work out how to handle the gaps between desk legs, and a good deal of code disappeared with it.
+
+The camera was the problem. Mounted at the default height, the D455f depth camera cannot see the desktops, and a robot that looks for cups but cannot see desktops is not much use. We put columns between the tiers and raised it to 0.815 m above the floor.
+
+Everything else went low. The wheels, OpenCR, and battery are on the first tier, and the Jetson Xavier NX is tucked into the gap between the first and second tiers.
 
 ![[ad-fig1-robot.jpg]]
 
-From left: an exploded view of the robot, before adding the columns, and after.
+From left: exploded view, before the columns, after.
 
 #### Patrol, Listen, Go Find
 
-Operation splits into a patrol phase before a question and a search phase after it. We used existing recognition models and mapping tools, and built the probabilistic memory, aisle map, autonomous patrol, and aisle mover ourselves.
+The robot's job splits in two: patrol before a question, search after one.
+
+We borrowed the recognition models and mapping tools. The probabilistic memory, aisle map, autonomous patrol, and aisle mover we built ourselves.
 
 ![[ad-fig2-system.png]]
 
-Solid boxes are parts we implemented; dashed boxes are existing models and tools.
+Solid lines are what we built; dashed lines are what we borrowed.
 
-1. **Remember while patrolling**: Moving along the aisles, the robot recognizes objects with NanoOWL and CLIP, locates them using D455f depth, and stores them in the probabilistic memory.
-2. **Voice question**: faster-whisper on a laptop turns speech into text and sends it to the robot.
-3. **Rank candidates**: Candidates are ranked by semantic similarity times existence probability, and the top three are chosen.
-4. **Move**: The robot localizes with AMCL on a map built with Cartographer and drives to each candidate using the aisle map and aisle mover.
-5. **Re-check**: On arrival it recognizes again. If it finds the object it reports; if not, it moves on to the next candidate.
+1. **Remember while patrolling**: Moving along the aisles, it recognizes objects with NanoOWL and CLIP, locates them with D455f depth, and stores them in memory.
+2. **Voice question**: faster-whisper on a laptop turns speech into text and hands it to the robot.
+3. **Rank candidates**: Semantic similarity times existence probability sets the order, and the top three are chosen.
+4. **Move**: It localizes with AMCL on a map built with Cartographer and drives to each candidate with the aisle mover.
+5. **Re-check**: On arrival it looks again. Found, it reports; not found, it moves on.
 
-The platform is Ubuntu 20.04, JetPack 5.1.5, ROS 2 Foxy, and Fast DDS. For recognition we ran NanoOWL, based on OWL-ViT B/32, and OpenCLIP ViT-B-32 with TensorRT. Sensors were handled with librealsense and the LDS-02 driver, mapping and localization with Cartographer and AMCL from Nav2. Speech recognition with faster-whisper ran on a laptop, and we also used PyTorch, NumPy, and OpenCV.
+Underneath are Ubuntu 20.04, JetPack 5.1.5, ROS 2 Foxy, and Fast DDS. Recognition runs NanoOWL, based on OWL-ViT B/32, and OpenCLIP ViT-B-32 on TensorRT. Sensors use librealsense and the LDS-02 driver; mapping and localization use Cartographer and AMCL from Nav2. faster-whisper runs on a laptop, and the rest is PyTorch, NumPy, and OpenCV.
 
-#### Turning a Sighting into a Point on the Map
+#### From a Sighting to a Point
 
-When the camera detects an object, the pixel coordinates u, v of the detection box and the depth Z become a single point on the map. The inverse of the camera intrinsic matrix K gives camera coordinates, the camera mounting pose B gives robot coordinates, and the robot pose A estimated by AMCL gives map coordinates, in that order.
+When the camera catches an object, the pixel coordinates u, v of the detection box and the depth Z become one point on the map. The inverse of the camera intrinsic matrix K gives camera coordinates, the camera mounting pose B gives robot coordinates, and the AMCL pose A gives map coordinates. Three hops and it is done.
 
-Each memory created this way stores three things.
+Each memory holds three things.
 
 | Item | Stored value | Update |
 | --- | --- | --- |
@@ -53,15 +59,19 @@ Each memory created this way stores three things.
 
 #### +2.08 and −1.50
 
-The update values come from the detection model. We set the probability of detecting an object that is present to 0.8 and of detecting one that is absent to 0.1. Each sighting then raises the log-odds by the natural log of 0.8/0.1, or +2.08. When the object is in view but not seen, the log-odds fall by the natural log of 0.2/0.9, or −1.50.
+The numbers come from the detection model.
 
-When a question arrives, each memory is ranked by its semantic similarity to the question multiplied by its existence probability, and the top three are visited in order. A spot that has not been seen recently drops in rank even with high similarity, so the robot is less likely to visit the old spot of an object that has been moved.
+We set the chance of catching an object that is there to 0.8, and of catching one that is not to 0.1. Each sighting then raises the log-odds by the natural log of 0.8/0.1, which is +2.08. Missing it where it should be visible lowers them by the natural log of 0.2/0.9, which is −1.50.
+
+When a question arrives, each memory is ranked by its semantic similarity to the question times this probability, and the robot visits the top three.
+
+The point is this: **a spot that has not been seen lately drops back, however similar it looks.** If someone has moved the cup, the robot is less likely to waste a trip to the empty old spot.
 
 ![[ad-fig3-memory.jpg]]
 
-On the left, object detection on the depth camera feed; on the right, the memory map from the November 28 run. Each memory shows its existence probability p, and the orange line is the path made by the aisle mover.
+On the left, the depth camera catching objects; on the right, the memory map from the November 28 run. Each point carries its existence probability p, and the orange line is the path drawn by the aisle mover.
 
-That was the design. Once it went onto the real robot, 39 problems came up. The next part is the record of them.
+That was the design. Once it went onto the real robot, 39 problems poured out.
 
 #### Sources
 

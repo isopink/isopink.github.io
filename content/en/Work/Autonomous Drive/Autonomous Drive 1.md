@@ -13,29 +13,35 @@ Under construction.
 
 #### Where Did I Put the Cup
 
-Forgetting where you left a cup or a laptop happens to everyone. As the final project for the Intelligent Robotics course in the fall 2026 semester, the two of us built a robot to solve exactly that. It wanders the lab remembering what it sees, and when you ask aloud, "Where is the cup?", it drives back to that spot, checks again, and reports whether it found it.
+Everyone forgets where they left a cup or a laptop. I wish someone would just find my stuff for me.
+
+So for a final project, we built a robot that remembers for you. Intelligent Robotics, fall 2026, a team of two. It wanders the lab remembering what it sees, and when you ask "Where is the cup?", it goes back to that spot, checks again, and tells you whether it found it.
 
 ![[ad-drive.gif]]
 
-The December 2 test, sped up 2x. On the left is the lab; on the right is the robot's memory map and the path it drove.
+The December 2 test, at 2x. On the left is the lab; on the right is the inside of the robot's head.
 
-We chose two targets, a cup and a laptop, and added a banana for the December 2 test. In the first full run on November 28, the robot found the object for all three questions. On December 2, it handled the full flow of taking a question during autonomous patrol and going to find the object. Along the way, the map's start-point error dropped from 8.8 m to 0.14 m, and the localization error from 1.8 m to 3 cm.
+The targets were a cup and a laptop. On December 2 we added a banana.
+
+Results first. In the first full run on November 28, it found the object for all three questions. On December 2, it took a question in the middle of patrol and went to find the object. Along the way, the map's start-point error fell from 8.8 m to 0.14 m, and the position error from 1.8 m to 3 cm.
 
 #### Three Constraints
 
-The lab and the robot imposed three constraints, and nearly every later design and implementation choice came from them.
+The lab and the robot came with three constraints. Nearly every design choice that follows came from them.
 
-- **Narrow aisles**: The aisles between desks are narrow, so instead of the default navigation we built our own aisle mover.
-- **Sensor height**: A 2D LiDAR sees only a knee-high slice. We placed the LiDAR at a height where desk undersides register as walls, and recognized objects on the desks with a camera raised on a column.
-- **Compute**: The recognition models and the driving stack had to share a single 8 GB Jetson, so we managed memory use ourselves.
+- **Narrow aisles**: The gaps between desks are tight. The default navigation could not cope, so we built our own aisle mover.
+- **Sensor height**: A 2D LiDAR sees only a knee-high slice. We set the LiDAR where desk undersides read as walls, and left the desktops to a camera raised on a column.
+- **Compute**: The recognition models and the driving stack had to share a single 8 GB Jetson. We had no choice but to manage memory ourselves.
 
-Sensor height is covered in Part 2; the aisle mover and memory in Part 3.
+Sensor height comes in Part 2; the aisle mover and memory in Part 3.
 
-#### The Probability It Is Still There
+#### The Chance It Is Still There
 
-People move things, and recognition models make mistakes. So rather than trusting the last place an object was seen, the robot remembers, for each object, the probability that it is still there. That probability rises each time the object is seen again and falls when it should be in view but is not.
+People move things. Recognition models get things wrong.
 
-This one probability is the heart of the project. The next part describes how we built the robot's body and system to carry the idea.
+So the last place you saw something cannot simply be trusted. Instead, the robot remembers, for each object, **the probability that it is still there.** Seeing it again raises the number; not seeing it where it should be lowers it.
+
+In the end, this whole project runs on that one probability.
 
 </div>
 

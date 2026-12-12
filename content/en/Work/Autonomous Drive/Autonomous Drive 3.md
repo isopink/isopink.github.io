@@ -13,17 +13,23 @@ Under construction.
 
 <div class="en-body" lang="en">
 
-#### A Record of 39
+#### 39
 
-From November 20, when we put everything on the real robot, we logged every problem we hit. By November 28, when the full flow first succeeded end to end, the count had reached 39.
+On November 20 the code went onto the real robot for the first time. From that day we wrote down every problem that came up. By November 28, when it first ran end to end, there were 39.
 
-More than half, 21, were software problems: rotations missing from the odometry log, the same cup saved several times, recognition workers dying from lack of memory. Seven were network and tooling issues such as the lab Wi-Fi certificate and SSH access to the Jetson. Six were hardware, including a LiDAR mounted backwards, battery drain, and camera intrinsics. Five were middleware, such as ROS nodes failing to find each other and the Jetson clock going out of sync.
+More than half, 21, were software. Rotations missing from the odometry log, the same cup saved over and over, recognition workers dying for lack of memory. Seven were network and tooling: the lab Wi-Fi certificate, SSH into the Jetson. Six were hardware: a LiDAR mounted backwards, a drained battery, wrong camera intrinsics. Five were middleware: ROS nodes unable to find each other, the Jetson clock going out of sync.
 
-By date, November 27, the day before the first full success, had the most, at 11. Below are the five that most affected the result.
+The worst day was November 27, the day before success, with 11.
+
+Here are the five that changed the outcome most.
 
 #### A Map with Overlapping Walls
 
-The map is built once with Cartographer, a Graph SLAM method, and during driving the robot localizes on it with AMCL, a particle filter. The first map had walls overlapping at several angles, and after one loop the start-point error was 8.8 m. There were four causes, fixed one by one.
+The map is built once with Cartographer, and while driving the robot finds itself on it with AMCL.
+
+The first map had walls overlapping at several angles. After one loop, the robot came back 8.8 m off its starting point. A map that drifts 8.8 m over one lap of a lab is hard to call a map.
+
+There were four culprits.
 
 | Cause | Symptom | Fix |
 | --- | --- | --- |
@@ -32,43 +38,53 @@ The map is built once with Cartographer, a Graph SLAM method, and during driving
 | Beam count varies per scan | SLAM discards over 60% of scans | Fix the beam count at 240 |
 | Overshooting turns in manual control | Turns overshoot when a person drives | Use only four commands: straight, left 90°, right 90°, stop |
 
+**The LiDAR was mounted backwards.** Things straight ahead showed up at 185°. The wheels turned, yet the log said 0° of rotation. It would have been stranger if the map had not come out tangled.
+
 ![[ad-slam.gif]]
 
-The mapping run after the fixes, sped up 4x.
+The mapping run after the fixes, at 4x.
 
-After the fixes, the walls ran straight and the start-point error dropped to 0.14 m. With the doubled walls gone, the map's extent also shrank from 14.6 × 15.5 m to 13.9 × 7.8 m.
+With all four fixed, the walls ran straight. Start-point error: 0.14 m. The doubled walls vanished and the map shrank from 14.6 × 15.5 m to 13.9 × 7.8 m. That was the lab's real size all along.
 
 ![[ad-fig4-slam.png]]
 
-On the left, the initial map with walls overlapping at several angles; on the right, the map after the fixes.
+Left, the first map; right, the fixed one.
 
-#### Two Maps Instead of One
+#### Two Maps
 
-Localization uses the original map, and path planning uses an aisle map. Planning on the original map treated unobserved gray areas as free space, so paths ran outside the map. We therefore built a separate aisle map that keeps only the area within 0.5 m of where the robot actually drove.
+Planning on the original map treats unseen gray areas as open space, and paths shot off the edge of the map. So we made a separate aisle map that keeps only the area within 0.5 m of where the robot had actually driven.
 
-Using the aisle map for localization fails the other way: everything outside the aisles is marked as wall, so the scan seems to fit almost anywhere. In that setup the position was off by 1.8 m. Switching localization to the original map brought the position error to 3 cm and the heading error to 2°, and the share of scans matching walls rose from 38% to 86%.
+Then why not use the aisle map for everything? We tried.
+
+With everything outside the aisles turned into wall, the robot thought its scan fit wherever it stood. Its position was off by 1.8 m.
+
+In the end, **position from the original map, paths from the aisle map.** Position error 3 cm, heading error 2°. The share of scans matching walls rose from 38% to 86%.
 
 ![[ad-fig5-maps.png]]
 
-On the left, the original map used for localization; on the right, the aisle map used for path planning.
+Left, the original map for localization; right, the aisle map for planning.
 
-In case the robot loses its position entirely, we also built a tool that re-finds it by matching the scan against the whole map. One search takes 9 seconds.
+In case it ever loses itself entirely, we also built a tool that finds the robot again by matching the scan against the whole map. Nine seconds a search.
 
 #### The Aisle Mover
 
-Nav2, the default navigation in ROS 2, either failed to plan paths in the aisles between desks or gave up 0.31 m short of the goal. So we built an aisle mover that reaches the goal using only straight moves and 90° turns.
+Nav2, the default navigation in ROS 2, could not plan in the aisles between desks. When it did, it gave up 0.31 m short of the goal. A robot that stops 31 cm from the cup..
 
-1. **Find a path**: On the aisle map, A\* searches for paths made only of straight segments and 90° turns, preferring fewer turns.
-2. **Turn and drive, repeat**: Watching the AMCL pose, the robot turns to an axis direction and drives straight to the next corner.
-3. **Look around on arrival**: It looks ±15° left and right three times to confirm the object is really there.
+So we built our own: an aisle mover that only drives straight and turns 90°.
 
-Turns are limited to 90° because every turn introduces heading error, and distance traveled amplifies it. Fewer turns mean fewer chances for error to accumulate.
+1. **Find a path**: On the aisle map, A\* looks for paths made only of straight runs and 90° turns, and picks the one with fewer turns.
+2. **Turn and drive, repeat**: Watching the AMCL pose, it turns to an axis and drives straight to the next corner.
+3. **Look around on arrival**: It looks ±15° left and right three times to make sure the object is really there.
 
-#### One Object, Many Memories
+Why only 90°? Every turn adds heading error, and distance makes it grow. **Fewer turns means less error.**
 
-Seeing the same object again from a different angle saved it as a new object. In the November 28 memory file, one laptop was split across several memories, and one cup had been observed 223 times and stored with existence probability 0.9999 and a position standard deviation of 3 mm.
+#### The Cup Multiplied
 
-The cause was an overconfident filter. Nearly identical images arriving at five per second were counted as independent evidence, so the uncertainty became far smaller than it really was. As a result, even a slightly offset sighting was judged to be a different object.
+See the same object from a new angle, and it was saved as a new object.
+
+The November 28 memory file had one laptop split into several. One cup had been seen 223 times and stored with existence probability 0.9999 and a position standard deviation of 3 mm. Three millimeters. The robot trusted its own eyes far too much.
+
+The cause was an overconfident filter. Images arriving five per second are nearly identical, yet the filter counted each one as fresh evidence. Uncertainty shrank far below reality, and anything slightly off was judged a different object.
 
 | What we fixed | Change |
 | --- | --- |
@@ -77,19 +93,25 @@ The cause was an overconfident filter. Nearly identical images arriving at five 
 | Uncertainty floor | Position standard deviation is kept from going below 3 cm |
 | Realistic observation noise | Bearing 0.03 → 0.06 rad, range 0.02 → 0.05 m |
 
-In the December 2 test, two bananas were stored as four memories before the fix and as two after it. The key was to count independent pieces of evidence, not the number of images.
+On December 2 we compared with two bananas. Four memories before the fix, two after.
+
+**Count independent evidence, not images.** In the end, that one line was the whole problem.
 
 ![[ad-fig6-dup.png]]
 
-On the left, one laptop stored as several memories before the fix on November 28; on the right, two bananas stored as two memories after the fix on December 2.
+Left, before the fix: one laptop split into several memories on November 28. Right, after: two bananas, two memories, on December 2.
 
-#### Within 8 GB
+#### The 8 GB Trap
 
-The recognition worker failed to allocate GPU memory three times out of four. One worker uses about 4.65 GB; the free command showed 2.0 GB remaining, but the GPU could actually use only 0.15 GB.
+Three times out of four, the recognition worker died without getting its GPU memory.
 
-The cause was the file cache, which was taking about 2.4 GB at the time. On the Jetson, the CPU and GPU share memory, and the GPU cannot reclaim file cache. So we made the loader keep dropping a model file's cache while reading it. After that, the worker succeeded four times in a row and could be restarted without a reboot.
+One worker uses about 4.65 GB. The free command said 2.0 GB was left. The GPU could actually use 0.15 GB.
 
-The next part reports measurements of how much these fixes actually helped.
+The culprit was the file cache, sitting on about 2.4 GB. On the Jetson the CPU and GPU share memory, and the GPU cannot clear file cache to take it.
+
+So we made the loader keep dropping a model file's cache while reading it. Four successes in a row after that, and the worker could be restarted without a reboot.
+
+Next: measuring whether these fixes really worked.
 
 #### Sources
 
