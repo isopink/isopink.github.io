@@ -65,6 +65,12 @@ The world through the wrist camera: blocks beyond the open jaws.
 
 The arms are connected, the follower copies the leader, and two cameras watch the same scene. Handing the arm to Dream-1 for the first time is a story for event day.
 
+#### Behind the Scenes
+
+The truth is, event day is also the day of my physics final. It is supposed to be the subject of how all things work, yet this week I only studied how a robot arm works..
+
+I am going in after a night of cramming.
+
 </div>
 
 <p class="back-link"><a href="/en/Work/Ralphthon/">Ralphthon</a></p>
