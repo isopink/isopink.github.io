@@ -37,13 +37,15 @@ I was curious about the joint values, so I opened a monitor window too. All twel
 
 Calibration tells the robot where the middle and both ends of each joint are. It felt tedious, so I tried skipping it. The follower still held values from an earlier calibration, and the leader had no end values, so I borrowed the follower's. The program said it was done, but **when I moved it, it was not even close.**
 
+![[ralph-teleop-2.gif]]
+
+Lift the black arm, and the purple arm moves somewhere else entirely.
+
 In the end I redid both arms from scratch. Turning each joint slowly from one end to the other takes about a minute, and trying to save that minute cost more time.
 
 Once I redid it, it worked right away. Grab the black arm and move it, and the purple arm follows exactly.
 
 ![[ralph-teleop.gif]]
-
-![[ralph-teleop-2.gif]]
 
 #### Skipping the Training
 
