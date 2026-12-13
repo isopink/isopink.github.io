@@ -11,67 +11,71 @@ Under construction.
 
 <div class="en-body" lang="en">
 
-#### Ralphthon
+#### The Event and the Track
 
-On December 15, I am competing in Ralphthon Physical. It is a hackathon where people only decide what to build, and coding agents do the building.
+On December 15, we are competing in Ralphthon Physical, a hackathon where people decide what to build and coding agents handle the implementation.
 
-We are in Track 1. The task is to move a real robot arm with Dream Labs' robot model, Dream-1. The track is called **Zero Shot Robots**, which means putting a robot to work without teaching it anything first. I wondered whether that could really work.
+Our team is in Track 1, Zero Shot Robots. The track uses Dream Labs' robot model, Dream-1, to move a real robot arm. The key point is putting the robot to work without training it for each robot first.
 
-Two days before the event, the team met for a pre-meeting.
+Two days before the event, we held a pre-meeting to check the hardware. This part is a record of that session.
 
 ![[ralph-setup.jpg]]
 
-The purple arm does the work. The black arm in front is the one a person holds and steers.
+The pre-meeting workbench. The purple arm is the follower that performs the task; the black arm in front is the leader a person steers.
 
-#### A Webcam Is Not an Arm
+#### Connecting the Hardware
 
-I plugged two SO-101 arms into the laptop, and only one showed up. The cable I had plugged in as the second arm was a webcam cable.. Only after I used the cable coming out of the board did it show up.
+We connected two SO-101 arms to a laptop. Each arm consists of one USB serial board and six servos, and all twelve servos responded at 1 Mbps. At first only one arm was detected; the second cable we had connected belonged to a webcam, not the arm.
 
-Robot arms come in pairs: a leader that a person moves, and a follower that copies it. They look alike, so I read the servo voltages. One side ran at 5 V, the other at 12 V. The side doing the heavy lifting should be 12 V, so that one is the follower.
+We told the leader and follower apart by servo voltage. One side ran at 5 V and the other at 12 V; the follower, which carries the load, is the 12 V side.
 
-I was curious about the joint values, so I opened a monitor window too. All twelve joints across both arms update more than a hundred times a second.
+To watch the arms' state in real time, we built a separate monitor window. It updates the position, load, temperature, and voltage of all twelve joints at about 110 Hz.
 
 ![[ralph-monitor.png]]
 
 #### Calibration
 
-Calibration tells the robot where the middle and both ends of each joint are. It felt tedious, so I tried skipping it. The follower still held values from an earlier calibration, and the leader had no end values, so I borrowed the follower's. The program said it was done, but **when I moved it, it was not even close.**
+Calibration records each joint's reference point and range of motion. We first tried skipping it. We reused the values left in the follower's servos, and copied the follower's ranges to the leader, which had none.
+
+The software treated the arms as calibrated, but the actual motion did not match.
 
 ![[ralph-teleop-2.gif]]
 
-Lift the black arm, and the purple arm moves somewhere else entirely.
+With the leader's ranges wrong, the follower takes the wrong pose.
 
-In the end I redid both arms from scratch. Turning each joint slowly from one end to the other takes about a minute, and trying to save that minute cost more time.
-
-Once I redid it, it worked right away. Grab the black arm and move it, and the purple arm follows exactly.
+We recalibrated both arms from scratch. Moving each joint slowly to both ends to record its range took a little over a minute per arm. After that, teleoperation worked correctly right away.
 
 ![[ralph-teleop.gif]]
 
-#### Skipping the Training
+#### Dream-1 Instead of Training
 
-Normally you record a person steering the arm dozens of times and train a model on it before the robot can move on its own. But this laptop has no GPU. Training alone would take days.
+The usual sequence is to record dozens of human-steered demonstrations, train a policy on them, and then run it autonomously. The laptop we use has no GPU, so training alone would take days.
 
-Dream-1 skips that step. Send it camera images, the joint state, and a sentence like "pick up the red block," and it returns the next motion. It is said to work even on tasks it has never seen, but I do not know yet whether it really does.
+Dream-1 skips that step. Given camera images, the joint state, and a natural-language task, it returns the next joint targets. The model is designed to work even on tasks and scenes it has not seen before.
 
-#### Ubuntu Inside Windows
+#### Runtime Environment
 
-Reading the docs, I found that the tool that runs the robot works only on Ubuntu. This laptop runs Windows. Luckily, Ubuntu was already installed in WSL, so I used a tool that hands USB devices over and moved the arm and cameras to the Ubuntu side. Right after the handover, one gripper servo did not answer and gave me a scare, but when I asked again it was fine.
+Dream Labs' robot runtime requires Ubuntu and Python 3.12. Since the laptop runs Windows, we chose Ubuntu on WSL2 and used usbipd to pass the arm and cameras into WSL. The arm appeared as a serial device, and both cameras at 1280×720 and about 27 frames per second. Right after the connection, the gripper servo missed one reply, but on retry all six responded normally.
 
-With a single arm, you need two cameras. One goes on the gripper to watch the fingertips, and the other looks down on the table. I lost count of how many times I remounted the wrist camera. The jaw tips need to sit at the bottom center of the frame for it to grasp objects properly.
+#### Camera Placement
+
+When running a single arm, Dream-1 requires two cameras: a wrist camera on the gripper that watches the fingertips, and a table camera that looks down on the whole workspace.
+
+The wrist camera must be aimed so that both jaw tips are in frame when the gripper is open, with the fixed jaw at the bottom center. If a jaw leaves the frame, the model grasps beside the object or pushes it away. After several adjustments, we got the view below.
 
 ![[ralph-wrist.jpg]]
 
-The world through the wrist camera: blocks beyond the open jaws.
+The wrist camera view: target blocks beyond the open jaws.
 
 ![[ralph-table.jpg]]
 
-The arms are connected, the follower copies the leader, and two cameras watch the same scene. Handing the arm to Dream-1 for the first time is a story for event day.
+#### Next Steps
+
+Hardware connection, calibration, teleoperation, and camera placement are done. What remains is the Dream-1 setup, a dry run that does not move the arm, and the first autonomous motion. We will do this on event day.
 
 #### Behind the Scenes
 
-The truth is, event day is also the day of my physics final. It is supposed to be the subject of how all things work, yet this week I only studied how a robot arm works..
-
-I am going in after a night of cramming.
+Event day overlaps with my physics final. I will head to the venue right after the exam.
 
 </div>
 
