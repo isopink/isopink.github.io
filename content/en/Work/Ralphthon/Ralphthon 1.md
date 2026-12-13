@@ -75,7 +75,7 @@ Hardware connection, calibration, teleoperation, and camera placement are done. 
 
 #### Behind the Scenes
 
-Event day overlaps with my physics final. I will head to the venue right after the exam.
+Event day overlaps with my physics final. I will head to the exam room right after the event.
 
 </div>
 

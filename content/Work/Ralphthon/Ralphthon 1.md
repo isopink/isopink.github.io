@@ -73,6 +73,6 @@ Dream Labs의 로봇 실행 도구는 Ubuntu와 Python 3.12를 요구한다. 노
 
 #### 비하인드
 
-대회 당일은 물리학 기말고사와 겹친다. 시험을 치르고 바로 대회장으로 향한다.
+대회 당일은 물리학 기말고사와 겹친다. 대회를 치르고 바로 시험장으로 향한다.
 
 <p class="back-link"><a href="/Work/Ralphthon/">Ralphthon</a></p>
