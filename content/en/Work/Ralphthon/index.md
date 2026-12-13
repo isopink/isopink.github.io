@@ -13,16 +13,6 @@ Under construction.
 
 </div></div>
 
-<div class="section-intro">
-
-<div class="en-body" lang="en">
-
-Getting ready for a hackathon where a coding agent takes over a real robot arm. - Ralphthon Physical Track 1
-
-</div>
-
-</div>
-
 <div class="post-list">
 
 - [[en/Work/Ralphthon/Ralphthon 1|Ralphthon 1 : Connecting Two Arms]]

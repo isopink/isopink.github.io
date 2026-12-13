@@ -13,12 +13,6 @@ description: "W"
 
 </div></div>
 
-<div class="section-intro">
-
-코딩 에이전트에게 실제 로봇 팔을 맡겨 보는 해커톤 준비기. - Ralphthon Physical Track 1
-
-</div>
-
 <div class="post-list">
 
 - [[Work/Ralphthon/Ralphthon 1|Ralphthon 1 : 팔 두 개를 잇다]]
