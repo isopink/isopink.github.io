@@ -1,5 +1,5 @@
 ---
-title: "Ralphthon 1 : Connecting Two Arms"
+title: "Ralphthon 1 : Setup"
 ---
 <div class="lang-toggle"><a href="/Work/Ralphthon/Ralphthon-1">KR</a></div>
 

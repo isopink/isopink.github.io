@@ -15,7 +15,7 @@ Under construction.
 
 <div class="post-list">
 
-- [[en/Work/Ralphthon/Ralphthon 1|Ralphthon 1 : Connecting Two Arms]]
+- [[en/Work/Ralphthon/Ralphthon 1|Ralphthon 1 : Setup]]
 
 </div>
 

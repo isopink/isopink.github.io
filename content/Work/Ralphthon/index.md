@@ -15,7 +15,7 @@ description: "W"
 
 <div class="post-list">
 
-- [[Work/Ralphthon/Ralphthon 1|Ralphthon 1 : 팔 두 개를 잇다]]
+- [[Work/Ralphthon/Ralphthon 1|Ralphthon 1 : 준비]]
 
 </div>
 

@@ -1,5 +1,5 @@
 ---
-title: "Ralphthon 1 : 팔 두 개를 잇다"
+title: "Ralphthon 1 : 준비"
 ---
 <div class="lang-toggle"><a href="/en/Work/Ralphthon/Ralphthon-1">EN</a></div>
 
