@@ -13,16 +13,6 @@ Under construction.
 
 </div></div>
 
-<div class="section-intro">
-
-<div class="en-body" lang="en">
-
-A global publishing agent designed to let a single manuscript reverberate across languages and platforms. - Planned for use in a startup.
-
-</div>
-
-</div>
-
 <div class="post-list">
 
 - [[en/Work/Echo/Echo 1|Echo 1 : Frictionless Static Publishing]]

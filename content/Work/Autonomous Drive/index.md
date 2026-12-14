@@ -13,12 +13,6 @@ description: "W"
 
 </div></div>
 
-<div class="section-intro">
-
-말로 물으면 기억해 둔 자리로 찾아가 물건을 다시 확인하는 실습실 로봇. - 지능형로봇 기말 프로젝트
-
-</div>
-
 <div class="post-list">
 
 - [[Work/Autonomous Drive/Autonomous Drive 1|Autonomous Drive 1 : 개요]]

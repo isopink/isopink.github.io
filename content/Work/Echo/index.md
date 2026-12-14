@@ -13,12 +13,6 @@ description: "W"
 
 </div></div>
 
-<div class="section-intro">
-
-글 한 편이 언어와 플랫폼의 경계를 넘어 퍼져 나가도록 설계한 글로벌 퍼블리싱 에이전트. - 스타트업에 사용할 예정
-
-</div>
-
 <div class="post-list">
 
 - [[Work/Echo/Echo 1|Echo 1 : 마찰 없는 정적 출판]]

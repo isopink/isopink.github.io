@@ -13,16 +13,6 @@ Under construction.
 
 </div></div>
 
-<div class="section-intro">
-
-<div class="en-body" lang="en">
-
-A lab robot that, when asked aloud, returns to where it last saw an object and checks again. - Intelligent Robotics final project
-
-</div>
-
-</div>
-
 <div class="post-list">
 
 - [[en/Work/Autonomous Drive/Autonomous Drive 1|Autonomous Drive 1 : Overview]]
