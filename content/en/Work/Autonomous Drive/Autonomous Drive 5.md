@@ -13,25 +13,31 @@ Under construction.
 
 <div class="en-body" lang="en">
 
-#### Start to Finish
+#### Summary
 
-A robot that responds to spoken queries by returning to remembered locations and verifying objects ran end to end in a real lab environment.
+- **Scope**: Voice question, candidate ranking, motion, and re-check run end to end in the lab.
+- **Implemented in-house**: Probabilistic memory, aisle map, aisle mover, autonomous patrol. Existing recognition models and mapping tools.
+- **Existence probability**: False memories at p 0.07 to 0.20; repeatedly observed real objects ranked first.
+- **Issue log**: 39 issues. Five, in mapping, localization, motion, memory, and compute memory, measured before and after with the same method.
 
-We built on existing open-source tools for perception and mapping, and implemented the probabilistic memory, corridor map, corridor navigator, and autonomous patrol ourselves.
+| Key figure | Before | After |
+| --- | --- | --- |
+| SLAM start-point error | 8.8 m | 0.14 m |
+| AMCL position error | 1.8 m | 3 cm |
+| Memories for 2 bananas | 4 | 2 |
+| Recognition worker launch | 1 of 4 succeeded | 4 consecutive successes |
 
-The presence probability at the center of the design worked in practice. False memories created by misdetections remained at low probability, while real objects seen across multiple passes rose to first place.
+#### Remaining Work
 
-Over the course of development, we logged 39 issues across mapping, localization, navigation, memory, and GPU allocation. For the five largest, we measured before and after under identical conditions to confirm the improvements.
+| Item | Goal |
+| --- | --- |
+| Per-object detection thresholds | Replace the shared 0.08 threshold to reduce false detections |
+| Localization at the map edge | Stabilize AMCL near x = 7 m, widen the patrol range |
+| Observation while turning | Allow memory updates while turning, remove object placement constraints |
 
-#### What Remains
+#### Sources
 
-- **Per-class detection thresholds**: Setting separate thresholds per object class to reduce false positives at the source.
-- **Localization at the map boundary**: Addressing the region where AMCL loses its pose to expand patrol coverage.
-- **Observations during rotation**: Enabling reliable updates while turning so object placement is no longer constrained to the aisles.
-
-#### References
-
-Sources referenced across the series.
+References for the whole series.
 
 - S. Thrun, W. Burgard, and D. Fox, Probabilistic Robotics. MIT Press, 2005.
 - A. Radford et al., "Learning transferable visual models from natural language supervision," in Proc. ICML, 2021.
@@ -39,7 +45,7 @@ Sources referenced across the series.
 - W. Hess, D. Kohler, H. Rapp, and D. Andor, "Real-time loop closure in 2D LIDAR SLAM," in Proc. ICRA, 2016.
 - S. Macenski, F. Martín, R. White, and J. Ginés Clavero, "The Marathon 2: A navigation system," in Proc. IROS, 2020.
 - A. Radford et al., "Robust speech recognition via large-scale weak supervision," in Proc. ICML, 2023.
-- Intelligent Robotics Lecture Notes, University of Seoul, Fall 2026.
+- Intelligent Robotics lecture notes, University of Seoul, fall 2026.
 - J. M. Correia Marques, A. Zhai, S. Wang, and K. Hauser, "On the overconfidence problem in semantic 3D mapping," in Proc. ICRA, 2024.
 
 </div>

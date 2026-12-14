@@ -13,67 +13,74 @@ Under construction.
 
 <div class="en-body" lang="en">
 
-#### A Three-Tier Robot
+#### Hardware
 
-We stacked three TurtleBot3 plates to build the chassis. Rather than assembling the frame first and attaching sensors afterward, we fixed the sensor heights first and arranged everything else around them.
+Three tiers of TurtleBot3 plates. Sensor heights were fixed first and the rest of the layout followed.
 
-The LiDAR sits in the center of the second tier, 0.35 m above the base plate, aligned with the lower panels of the lab desks. From the robot's perspective, each desk reads as a clean wall. Eliminating the need to reason about spaces between desk legs simplified the navigation code considerably.
+| Tier | Parts | Height and placement |
+| --- | --- | --- |
+| 3 | D455f depth camera | 0.815 m above the floor, sees desktops |
+| 2 | LDS-02 2D LiDAR | 0.35 m above the base plate, desk-underside height, 360° scan |
+| 1 | Wheels, OpenCR, battery, Jetson Xavier NX | Jetson between tiers 1 and 2 |
 
-The camera was the harder problem. Mounted at the default height, the D455f depth camera cannot see onto the desks. A robot meant to find cups has to see tabletops, so we added standoffs between tiers to raise the camera to 0.815 m above the floor.
-
-Everything else went below. The wheels, OpenCR, and battery sit on the first tier, while the Jetson Xavier NX fits in the space between the first and second tiers.
+- **LiDAR height**: The scan plane passes through the desk undersides, so desks register as walls. No desk-leg handling code is needed.
+- **Camera height**: At the default height the camera cannot see desktops; columns raise it to 0.815 m.
 
 ![[ad-fig1-robot.jpg]]
 
-From left to right: exploded view, before adding the standoffs, and after raising the camera.
+From left: exploded view, before the columns, after the columns.
 
-#### Patrol, Listen, and Search
-
-The robot's operation divides into two phases: patrolling before a query arrives, and searching once one is received.
-
-We relied on existing open-source tools for perception and mapping, and built the probabilistic memory, corridor map, autonomous patrol, and corridor navigator ourselves.
+#### System Flow
 
 ![[ad-fig2-system.png]]
 
-Solid lines indicate modules we built; dashed lines indicate off-the-shelf components.
+Solid boxes are modules we implemented; dashed boxes are existing models and tools.
 
-1. **Patrol and remember**: While patrolling the aisles, NanoOWL and CLIP identify objects, and depth from the D455f places them into memory.
-2. **Voice query**: faster-whisper on a laptop transcribes the spoken question and sends it to the robot.
-3. **Candidate ranking**: Each memory is scored by multiplying its semantic similarity by its presence probability, and the top three candidates are selected.
-4. **Navigation**: Using AMCL to localize on a Cartographer map, the corridor navigator drives to each candidate location.
-5. **Re-verification**: Upon arrival, the robot inspects the spot again, reporting back if the object is found or moving on to the next candidate if not.
+1. **Patrol and remember**: Recognize objects with NanoOWL and CLIP, locate them with D455f depth, store in probabilistic memory.
+2. **Voice question**: faster-whisper on a laptop converts speech to text and sends it to the robot.
+3. **Rank candidates**: Sort by semantic similarity × existence probability, take the top 3.
+4. **Move**: Localize with AMCL on the Cartographer map, drive to the candidate with the aisle map and aisle mover.
+5. **Re-check**: Re-recognize on arrival. Report if found, otherwise move to the next candidate.
 
-The stack runs on Ubuntu 20.04, JetPack 5.1.5, ROS 2 Foxy, and Fast DDS. For perception, OWL-ViT B/32-based NanoOWL and OpenCLIP ViT-B-32 run under TensorRT. Sensors use librealsense and the LDS-02 driver; mapping and localization use Cartographer and Nav2's AMCL. faster-whisper runs on the laptop, with the remaining logic written in PyTorch, NumPy, and OpenCV.
+| Area | Technology |
+| --- | --- |
+| Platform | Ubuntu 20.04, JetPack 5.1.5, ROS 2 Foxy, Fast DDS |
+| Recognition | NanoOWL, based on OWL-ViT B/32 / OpenCLIP ViT-B-32, TensorRT |
+| Sensors | librealsense, LDS-02 driver |
+| Mapping and localization | Cartographer, Nav2 AMCL |
+| Speech | faster-whisper, on a laptop |
+| Other | PyTorch, NumPy, OpenCV |
+| Implemented in-house | Probabilistic memory, aisle map, autonomous patrol, aisle mover |
 
-#### From Detection to a Single Point
+#### Coordinate Transform
 
-When the camera detects an object, the bounding-box pixel coordinates u and v together with depth Z are projected onto a single point on the map. The inverse camera intrinsics K map the pixel into camera coordinates, the mounting transform B moves it into the robot frame, and the robot pose A estimated by AMCL places it on the map.
+Pixel coordinates u, v of the detection box and depth Z become one point in map coordinates.
 
-Each memory entry stores three fields.
+1. Inverse of the camera intrinsic matrix K → camera coordinates
+2. Camera mounting pose B → robot coordinates
+3. AMCL robot pose A → map coordinates
 
-| Field | Stored Value | Update Rule |
+#### Probabilistic Memory
+
+| Item | Stored value | Update |
 | --- | --- | --- |
-| What | CLIP image embedding, 512-dimensional vector | Compared directly against the query text embedding |
-| Where | Position μ and uncertainty Σ | Merged via a Kalman filter on each observation; Σ shrinks with repeated views |
-| Confidence | Presence probability p, stored as log-odds | Bayes filter: +2.08 when seen, −1.50 when absent in view |
+| What | CLIP image feature, 512-dimensional vector | Compared with the question text feature |
+| Where | Position μ, uncertainty Σ | Kalman filter at each observation; Σ shrinks with repeated observation |
+| How sure | Existence probability p, stored as log-odds | Bayes filter. Observed +2.08, in view but missed −1.50 |
 
-#### +2.08 and −1.50
+The update values come from the detector model.
 
-Those two numbers come directly from the detector's assumed accuracy.
+- Detection probability 0.8 when present, 0.1 when absent.
+- Observed: ln 0.8/0.1 = +2.08.
+- In view but missed: ln 0.2/0.9 = −1.50.
 
-We set the true-positive detection rate to 0.8 and the false-positive rate to 0.1. Each positive observation therefore adds the natural log of 0.8/0.1, or +2.08, to the log-odds. When an expected object is missing from view, the log-odds drop by the natural log of 0.2/0.9, or −1.50.
-
-When a query arrives, each memory is ranked by the product of its semantic similarity and this presence probability, and the robot visits the top three in order.
-
-The key effect is that even a visually plausible match naturally falls down the list if it has not been seen recently. When someone moves a cup elsewhere, the robot is far less likely to waste a trip checking an empty old spot first.
+Locations not observed recently drop in rank even with high similarity. Fewer visits to the former location of a moved object.
 
 ![[ad-fig3-memory.jpg]]
 
-Left: depth-camera detection view. Right: memory map accumulated during the November 28 run. Each point carries its presence probability p, and the orange line traces the path planned by the corridor navigator.
+Left: depth camera detections. Right: memory map from the November 28 run. Each point shows existence probability p; the orange line is the aisle mover path.
 
-That was the design on paper. Deploying it onto the physical robot surfaced 39 issues in turn.
-
-#### References
+#### Sources
 
 - S. Thrun, W. Burgard, and D. Fox, Probabilistic Robotics. MIT Press, 2005.
 - A. Radford et al., "Learning transferable visual models from natural language supervision," in Proc. ICML, 2021.
@@ -81,7 +88,7 @@ That was the design on paper. Deploying it onto the physical robot surfaced 39 i
 - W. Hess, D. Kohler, H. Rapp, and D. Andor, "Real-time loop closure in 2D LIDAR SLAM," in Proc. ICRA, 2016.
 - S. Macenski, F. Martín, R. White, and J. Ginés Clavero, "The Marathon 2: A navigation system," in Proc. IROS, 2020.
 - A. Radford et al., "Robust speech recognition via large-scale weak supervision," in Proc. ICML, 2023.
-- Intelligent Robotics Lecture Notes, University of Seoul, Fall 2026.
+- Intelligent Robotics lecture notes, University of Seoul, fall 2026.
 
 </div>
 

@@ -13,107 +13,97 @@ Under construction.
 
 <div class="en-body" lang="en">
 
-#### 39
+#### Issue Log
 
-From November 20, the day we first deployed code onto the physical robot, we logged every problem that appeared. By November 28, when the first end-to-end run succeeded, the log had grown to 39 entries.
+Period: from deployment on the robot, November 20, to the first full run, November 28. 39 issues in total.
 
-More than half, 21 in total, were software issues: odometry failing to record rotation, a single cup duplicated across multiple memory entries, and the perception worker crashing out of memory. Seven involved networking and tooling, such as lab Wi-Fi certificates and Jetson SSH access. Six were hardware issues, including an inverted LiDAR, depleted batteries, and incorrect camera intrinsics. The remaining five came from middleware, such as ROS nodes failing to discover one another and a drifted Jetson system clock.
+| Category | Count | Examples |
+| --- | --- | --- |
+| Software | 21 | Rotation missing from odometry, duplicate object entries, recognition worker out of memory |
+| Network and tooling | 7 | Lab Wi-Fi certificate, Jetson SSH access |
+| Hardware | 6 | LiDAR mounted backwards, battery drain, camera intrinsics |
+| Middleware | 5 | ROS nodes failing to discover each other, Jetson clock errors |
 
-The busiest day was November 27, the day before the first successful run, with 11 issues logged in a single day.
+Peak day: November 27, 11 issues. Below are the 5 with the largest effect on results.
 
-Below are the five that mattered most to the outcome.
+#### SLAM Map
 
-#### Overlapping Walls
-
-We build the map once with Cartographer, and localize against it with AMCL during operation.
-
-When we opened the first generated map, walls overlapped at multiple angles. After driving one full loop back to the starting point, the closure error stood at 8.8 m, far too distorted to use as a map.
-
-Four causes were responsible.
+The initial map had walls overlapping at several angles; start-point error after one loop was 8.8 m.
 
 | Cause | Symptom | Fix |
 | --- | --- | --- |
-| LiDAR mounted backward | Objects directly ahead appeared at 185° | Rotated scans by 180° in software |
-| Odometry dropped rotation | Wheels turned while logged yaw stayed at 0° | Computed yaw directly from wheel angles |
-| Variable beam count per scan | SLAM discarded over 60% of scans | Fixed scan beam count at 240 |
-| Excessive manual turning | Teleoperation introduced large yaw spikes | Restricted commands to forward, left 90°, right 90°, and stop |
-
-With the LiDAR rotated 180° backward, obstacles ahead registered at 185°, while odometry reported zero rotation even as the wheels turned. Under those conditions, a coherent map was impossible.
+| LiDAR mounted backwards | Objects ahead observed at 185° | Rotate scan by 180° |
+| Rotation missing from odometry | Wheels turn, logged rotation 0° | Compute rotation from wheel angles |
+| Beam count varies per scan | SLAM discards over 60% of scans | Fix beam count at 240 |
+| Manual turns overshoot | Turn overshoot | Use only 4 commands: straight, left 90°, right 90°, stop |
 
 ![[ad-slam.gif]]
 
-Mapping run after resolving all four causes, at 4x speed.
+Mapping run after the fixes, 4x speed.
 
-Once all four were fixed, the walls lined up cleanly and the loop-closure error dropped to 0.14 m. Without the ghost walls, the map dimensions shrank from 14.6 × 15.5 m to 13.9 × 7.8 m, matching the actual lab.
+- Start-point error: 8.8 m → 0.14 m
+- Map extent: 14.6 × 15.5 m → 13.9 × 7.8 m, duplicate walls removed
 
 ![[ad-fig4-slam.png]]
 
-Left: the initial map. Right: the rebuilt map after the fixes.
+Left: initial map. Right: map after the fixes.
 
-#### Two Maps
+#### Map Split
 
-Planning directly on the raw map treated unobserved gray space as traversable, sending paths outside the room. To prevent that, we built a separate corridor map retaining only the area within 0.5 m of the robot's recorded trajectory.
+- **Cause**: Planning on the original map treats unobserved gray areas as free space; paths leave the map.
+- **Fix 1**: Aisle map for planning, keeping only the area within 0.5 m of the driven trajectory.
+- **Side effect**: Localizing on the aisle map makes everything outside the aisles a wall, so the scan matches anywhere. Position error 1.8 m.
+- **Fix 2**: Localize on the original map, plan on the aisle map.
 
-At first, we tried using the corridor map for localization as well.
-
-Because everything outside the corridor became a solid wall, AMCL believed its scan matched the walls almost anywhere, producing 1.8 m of localization drift.
-
-In the end, we split the roles: the raw map for localization, and the corridor map for path planning. Position error settled to 3 cm and heading error to 2°, while scan-to-wall match rose from 38% to 86%.
+| Item | Before | After |
+| --- | --- | --- |
+| Position error | 1.8 m | 3 cm, heading 2° |
+| Scan match rate | 38% | 86% |
 
 ![[ad-fig5-maps.png]]
 
-Left: raw map used for localization. Right: corridor map used for path planning.
+Left: original map for localization. Right: aisle map for planning.
 
-In case the robot ever loses its pose completely, we also built a global recovery routine that matches the current scan across the entire map. Each run takes about 9 seconds.
+A global scan-matching recovery tool handles complete loss of position. 9 seconds per run.
 
-#### Corridor Navigator
+#### Aisle Mover
 
-Nav2, the default ROS 2 navigation stack, either failed to find paths through the narrow desk aisles or stalled 0.31 m short of the goal.
+- **Cause**: Nav2 fails to plan in the aisles between desks or stops 0.31 m short of the goal.
+- **Fix**: Aisle mover using only straight moves and 90° turns.
 
-We replaced it with a custom corridor navigator restricted to straight segments and 90° turns.
+1. **Path search**: A\* on the aisle map over straight segments and 90° turns, minimum-turn path selected.
+2. **Drive**: Turn to the axis direction using the AMCL pose, drive straight to the next corner, repeat.
+3. **Arrival check**: Re-observe 3 times at ±15° left and right.
 
-1. **Path search**: Run A\* on the corridor map over axis-aligned straight segments and 90° corners, preferring fewer turns.
-2. **Turn and drive**: Use AMCL to align with the corridor axis, then drive straight to the next corner.
-3. **Inspect on arrival**: Sweep ±15° three times to verify whether the target object is present.
+Each turn adds heading error, which accumulates with distance. Minimum turns means minimum error.
 
-Limiting motion to 90° turns had a straightforward reason: every turn introduces heading error that accumulates over distance. Minimizing the number of turns directly limited drift.
+#### Duplicate Objects
 
-#### Duplicated Cups
+- **Symptom**: The same object seen from a new angle is stored as a new memory. In the November 28 memory file one laptop was split across several memories. One cup: 223 observations, existence probability 0.9999, position standard deviation 3 mm.
+- **Cause**: Filter overconfidence. Near-identical frames at 5 per second counted as independent evidence, underestimating uncertainty. Small position differences judged as different objects.
 
-Viewing the same object from a slightly different angle caused it to be saved as a separate entry.
-
-Inspecting the November 28 memory file revealed a single laptop split into several records. One cup had been observed 223 times, reaching a presence probability of 0.9999 and a positional standard deviation of 3 mm. The robot trusted its own observations far too much.
-
-The root cause was filter overconfidence. Five frames per second show nearly identical views, yet the filter counted every frame as fresh independent evidence. Uncertainty collapsed far below reality, so even a slight offset looked like a brand-new object.
-
-| Change | Detail |
+| Fix | Detail |
 | --- | --- |
-| Same-object merging | Merge entries sharing a label within 0.6 m |
-| Evidence gating | Update presence probability at most once per 20 cm of travel |
-| Uncertainty floor | Clamp positional standard deviation at no less than 3 cm |
-| Realistic sensor noise | Bearing 0.03 → 0.06 rad, range 0.02 → 0.05 m |
+| Same-object test | Merge memories with the same name within 0.6 m |
+| Evidence count | One probability update per 20 cm of robot motion |
+| Uncertainty floor | Position standard deviation at least 3 cm |
+| Observation noise | Bearing 0.03 → 0.06 rad, range 0.02 → 0.05 m |
 
-On December 2, testing with two bananas showed four duplicated entries before the fix and exactly two afterward.
-
-The principle at the core of this issue was simple: count independent observations, not raw frames.
+- **Result**: 2 bananas on December 2, memories 4 → 2.
 
 ![[ad-fig6-dup.png]]
 
-Left: before the fix on November 28, with one laptop fragmented into multiple memories. Right: after the fix on December 2, with two bananas cleanly stored as two entries.
+Left: before, November 28, one laptop split into several memories. Right: after, December 2, two bananas as two memories.
 
-#### The 8 GB Trap
+#### Memory
 
-Three times out of four, the perception worker crashed unable to allocate GPU memory.
+- **Symptom**: Recognition worker failed GPU memory allocation 3 of 4 times.
+- **Figures**: One worker uses about 4.65 GB. `free` shows 2.0 GB available; the GPU can use 0.15 GB.
+- **Cause**: File cache holding about 2.4 GB. The Jetson CPU and GPU share memory, but the GPU cannot reclaim file cache.
+- **Fix**: Continuously drop the file cache of the model file during loading.
+- **Result**: 4 consecutive successes; worker restarts without a reboot.
 
-A single worker needed roughly 4.65 GB. Running `free` showed 2.0 GB available, yet the GPU could claim only 0.15 GB.
-
-The culprit was about 2.4 GB of Linux page cache. Although CPU and GPU share physical memory on Jetson, the GPU allocator cannot evict file cache on its own.
-
-We modified the loader to drop the file cache continuously while reading model weights. Afterward, the worker launched four times in a row without failure and could be restarted cleanly without rebooting.
-
-Part 4 examines how these fixes held up in measured lab trials.
-
-#### References
+#### Sources
 
 - W. Hess, D. Kohler, H. Rapp, and D. Andor, "Real-time loop closure in 2D LIDAR SLAM," in Proc. ICRA, 2016.
 - S. Macenski, F. Martín, R. White, and J. Ginés Clavero, "The Marathon 2: A navigation system," in Proc. IROS, 2020.
