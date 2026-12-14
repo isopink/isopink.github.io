@@ -1,7 +1,7 @@
 ---
-title: "Robot Arm Manipulation 1 : 준비"
+title: "Manipulation 1 : 준비"
 ---
-<div class="lang-toggle"><a href="/en/Work/Robot-Arm-Manipulation/Robot-Arm-Manipulation-1">EN</a></div>
+<div class="lang-toggle"><a href="/en/Work/Manipulation/Manipulation-1">EN</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -75,4 +75,4 @@ Dream Labs의 로봇 실행 도구는 Ubuntu와 Python 3.12 환경이 필요하�
 
 대회 당일은 물리학 기말고사와 겹친다. 대회를 마치고 바로 시험장으로 이동할 예정이다.
 
-<p class="back-link"><a href="/Work/Robot-Arm-Manipulation/">Robot Arm Manipulation</a></p>
+<p class="back-link"><a href="/Work/Manipulation/">Manipulation</a></p>

@@ -1,7 +1,7 @@
 ---
-title: "Robot Arm Manipulation 1 : Setup"
+title: "Manipulation 1 : Setup"
 ---
-<div class="lang-toggle"><a href="/Work/Robot-Arm-Manipulation/Robot-Arm-Manipulation-1">KR</a></div>
+<div class="lang-toggle"><a href="/Work/Manipulation/Manipulation-1">KR</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -79,4 +79,4 @@ The hackathon falls on the same day as my physics final exam. I will finish the 
 
 </div>
 
-<p class="back-link"><a href="/en/Work/Robot-Arm-Manipulation/">Robot Arm Manipulation</a></p>
+<p class="back-link"><a href="/en/Work/Manipulation/">Manipulation</a></p>

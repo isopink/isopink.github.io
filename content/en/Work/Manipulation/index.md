@@ -1,11 +1,11 @@
 ---
-title: "Robot Arm Manipulation"
+title: "Manipulation"
 description: "W"
 ---
 
 <!-- posts:start -->
 
-<div class="lang-toggle"><a href="/Work/Robot-Arm-Manipulation/">KR</a></div>
+<div class="lang-toggle"><a href="/Work/Manipulation/">KR</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -15,7 +15,7 @@ Under construction.
 
 <div class="post-list">
 
-- [[en/Work/Robot Arm Manipulation/Robot Arm Manipulation 1|Robot Arm Manipulation 1 : Setup]]
+- [[en/Work/Manipulation/Manipulation 1|Manipulation 1 : Setup]]
 
 </div>
 

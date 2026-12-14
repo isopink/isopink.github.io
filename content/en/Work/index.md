@@ -27,7 +27,7 @@ Sharing projects I enjoyed, in an enjoyable way.
 
 - <a href="/en/Work/Autonomous-Drive/">Autonomous Drive</a>
 
-- <a href="/en/Work/Robot-Arm-Manipulation/">Robot Arm Manipulation</a>
+- <a href="/en/Work/Manipulation/">Manipulation</a>
 
 - <a href="/en/Work/Echo/">Echo</a>
 
