@@ -39,8 +39,6 @@ Sharing projects I enjoyed, in an enjoyable way.
 
 - <a href="/en/Work/Sigma-Engine/">Sigma Engine</a>
 
-- <a href="/en/Work/Architectural-Design/">Architectural Design</a>
-
 - <a href="/en/Work/Ralphthon/">Ralphthon</a>
 
 </div>

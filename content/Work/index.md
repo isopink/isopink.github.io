@@ -35,8 +35,6 @@ description: "W"
 
 - <a href="/Work/Sigma-Engine/">Sigma Engine</a>
 
-- <a href="/Work/Architectural-Design/">Architectural Design</a>
-
 - <a href="/Work/Ralphthon/">Ralphthon</a>
 
 </div>

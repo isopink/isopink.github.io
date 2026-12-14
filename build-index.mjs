@@ -552,7 +552,6 @@ const WORK_ORDER = [
   "A2A Protocol",
   "Echo",
   "Sigma Engine",
-  "Architectural Design",
 ].map((s) => s.toLowerCase());
 
 function byWorkOrder(a, b) {

@@ -15,65 +15,65 @@ Under construction.
 
 #### A Three-Tier Robot
 
-We stacked TurtleBot3 plates three tiers high. The order was backwards: sensor heights first, everything else fitted around them.
+We stacked three TurtleBot3 plates to build the chassis. Rather than assembling the frame first and attaching sensors afterward, we fixed the sensor heights first and arranged everything else around them.
 
-The LiDAR sits on the middle tier, 0.35 m above the base plate, deliberately level with the desk undersides. To the robot, **a desk simply looks like a wall.** There was no need to work out how to handle the gaps between desk legs, and a good deal of code disappeared with it.
+The LiDAR sits in the center of the second tier, 0.35 m above the base plate, aligned with the lower panels of the lab desks. From the robot's perspective, each desk reads as a clean wall. Eliminating the need to reason about spaces between desk legs simplified the navigation code considerably.
 
-The camera was the problem. Mounted at the default height, the D455f depth camera cannot see the desktops, and a robot that looks for cups but cannot see desktops is not much use. We put columns between the tiers and raised it to 0.815 m above the floor.
+The camera was the harder problem. Mounted at the default height, the D455f depth camera cannot see onto the desks. A robot meant to find cups has to see tabletops, so we added standoffs between tiers to raise the camera to 0.815 m above the floor.
 
-Everything else went low. The wheels, OpenCR, and battery are on the first tier, and the Jetson Xavier NX is tucked into the gap between the first and second tiers.
+Everything else went below. The wheels, OpenCR, and battery sit on the first tier, while the Jetson Xavier NX fits in the space between the first and second tiers.
 
 ![[ad-fig1-robot.jpg]]
 
-From left: exploded view, before the columns, after.
+From left to right: exploded view, before adding the standoffs, and after raising the camera.
 
-#### Patrol, Listen, Go Find
+#### Patrol, Listen, and Search
 
-The robot's job splits in two: patrol before a question, search after one.
+The robot's operation divides into two phases: patrolling before a query arrives, and searching once one is received.
 
-We borrowed the recognition models and mapping tools. The probabilistic memory, aisle map, autonomous patrol, and aisle mover we built ourselves.
+We relied on existing open-source tools for perception and mapping, and built the probabilistic memory, corridor map, autonomous patrol, and corridor navigator ourselves.
 
 ![[ad-fig2-system.png]]
 
-Solid lines are what we built; dashed lines are what we borrowed.
+Solid lines indicate modules we built; dashed lines indicate off-the-shelf components.
 
-1. **Remember while patrolling**: Moving along the aisles, it recognizes objects with NanoOWL and CLIP, locates them with D455f depth, and stores them in memory.
-2. **Voice question**: faster-whisper on a laptop turns speech into text and hands it to the robot.
-3. **Rank candidates**: Semantic similarity times existence probability sets the order, and the top three are chosen.
-4. **Move**: It localizes with AMCL on a map built with Cartographer and drives to each candidate with the aisle mover.
-5. **Re-check**: On arrival it looks again. Found, it reports; not found, it moves on.
+1. **Patrol and remember**: While patrolling the aisles, NanoOWL and CLIP identify objects, and depth from the D455f places them into memory.
+2. **Voice query**: faster-whisper on a laptop transcribes the spoken question and sends it to the robot.
+3. **Candidate ranking**: Each memory is scored by multiplying its semantic similarity by its presence probability, and the top three candidates are selected.
+4. **Navigation**: Using AMCL to localize on a Cartographer map, the corridor navigator drives to each candidate location.
+5. **Re-verification**: Upon arrival, the robot inspects the spot again, reporting back if the object is found or moving on to the next candidate if not.
 
-Underneath are Ubuntu 20.04, JetPack 5.1.5, ROS 2 Foxy, and Fast DDS. Recognition runs NanoOWL, based on OWL-ViT B/32, and OpenCLIP ViT-B-32 on TensorRT. Sensors use librealsense and the LDS-02 driver; mapping and localization use Cartographer and AMCL from Nav2. faster-whisper runs on a laptop, and the rest is PyTorch, NumPy, and OpenCV.
+The stack runs on Ubuntu 20.04, JetPack 5.1.5, ROS 2 Foxy, and Fast DDS. For perception, OWL-ViT B/32-based NanoOWL and OpenCLIP ViT-B-32 run under TensorRT. Sensors use librealsense and the LDS-02 driver; mapping and localization use Cartographer and Nav2's AMCL. faster-whisper runs on the laptop, with the remaining logic written in PyTorch, NumPy, and OpenCV.
 
-#### From a Sighting to a Point
+#### From Detection to a Single Point
 
-When the camera catches an object, the pixel coordinates u, v of the detection box and the depth Z become one point on the map. The inverse of the camera intrinsic matrix K gives camera coordinates, the camera mounting pose B gives robot coordinates, and the AMCL pose A gives map coordinates. Three hops and it is done.
+When the camera detects an object, the bounding-box pixel coordinates u and v together with depth Z are projected onto a single point on the map. The inverse camera intrinsics K map the pixel into camera coordinates, the mounting transform B moves it into the robot frame, and the robot pose A estimated by AMCL places it on the map.
 
-Each memory holds three things.
+Each memory entry stores three fields.
 
-| Item | Stored value | Update |
+| Field | Stored Value | Update Rule |
 | --- | --- | --- |
-| What | CLIP image feature, a 512-dimensional vector | Compared directly with the question text's feature |
-| Where | Position μ and uncertainty Σ | Merged with a Kalman filter at each sighting. Σ shrinks with more sightings |
-| How sure | Existence probability p, stored as log-odds | Bayes filter. +2.08 when seen, −1.50 when in view but not seen |
+| What | CLIP image embedding, 512-dimensional vector | Compared directly against the query text embedding |
+| Where | Position μ and uncertainty Σ | Merged via a Kalman filter on each observation; Σ shrinks with repeated views |
+| Confidence | Presence probability p, stored as log-odds | Bayes filter: +2.08 when seen, −1.50 when absent in view |
 
 #### +2.08 and −1.50
 
-The numbers come from the detection model.
+Those two numbers come directly from the detector's assumed accuracy.
 
-We set the chance of catching an object that is there to 0.8, and of catching one that is not to 0.1. Each sighting then raises the log-odds by the natural log of 0.8/0.1, which is +2.08. Missing it where it should be visible lowers them by the natural log of 0.2/0.9, which is −1.50.
+We set the true-positive detection rate to 0.8 and the false-positive rate to 0.1. Each positive observation therefore adds the natural log of 0.8/0.1, or +2.08, to the log-odds. When an expected object is missing from view, the log-odds drop by the natural log of 0.2/0.9, or −1.50.
 
-When a question arrives, each memory is ranked by its semantic similarity to the question times this probability, and the robot visits the top three.
+When a query arrives, each memory is ranked by the product of its semantic similarity and this presence probability, and the robot visits the top three in order.
 
-The point is this: **a spot that has not been seen lately drops back, however similar it looks.** If someone has moved the cup, the robot is less likely to waste a trip to the empty old spot.
+The key effect is that even a visually plausible match naturally falls down the list if it has not been seen recently. When someone moves a cup elsewhere, the robot is far less likely to waste a trip checking an empty old spot first.
 
 ![[ad-fig3-memory.jpg]]
 
-On the left, the depth camera catching objects; on the right, the memory map from the November 28 run. Each point carries its existence probability p, and the orange line is the path drawn by the aisle mover.
+Left: depth-camera detection view. Right: memory map accumulated during the November 28 run. Each point carries its presence probability p, and the orange line traces the path planned by the corridor navigator.
 
-That was the design. Once it went onto the real robot, 39 problems poured out.
+That was the design on paper. Deploying it onto the physical robot surfaced 39 issues in turn.
 
-#### Sources
+#### References
 
 - S. Thrun, W. Burgard, and D. Fox, Probabilistic Robotics. MIT Press, 2005.
 - A. Radford et al., "Learning transferable visual models from natural language supervision," in Proc. ICML, 2021.
@@ -81,7 +81,7 @@ That was the design. Once it went onto the real robot, 39 problems poured out.
 - W. Hess, D. Kohler, H. Rapp, and D. Andor, "Real-time loop closure in 2D LIDAR SLAM," in Proc. ICRA, 2016.
 - S. Macenski, F. Martín, R. White, and J. Ginés Clavero, "The Marathon 2: A navigation system," in Proc. IROS, 2020.
 - A. Radford et al., "Robust speech recognition via large-scale weak supervision," in Proc. ICML, 2023.
-- Intelligent Robotics lecture notes, University of Seoul, fall 2026.
+- Intelligent Robotics Lecture Notes, University of Seoul, Fall 2026.
 
 </div>
 

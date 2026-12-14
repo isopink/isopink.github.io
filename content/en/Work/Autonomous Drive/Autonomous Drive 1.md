@@ -13,35 +13,33 @@ Under construction.
 
 #### Where Did I Put the Cup
 
-Everyone forgets where they left a cup or a laptop. I wish someone would just find my stuff for me.
-
-So for a final project, we built a robot that remembers for you. Intelligent Robotics, fall 2026, a team of two. It wanders the lab remembering what it sees, and when you ask "Where is the cup?", it goes back to that spot, checks again, and tells you whether it found it.
+Forgetting where you left a cup or a laptop is common enough. For the Intelligent Robotics final project in the fall semester of 2026, two of us built a lab robot to remember those locations on our behalf. It patrols the lab while recording the objects it sees; when asked, "Where is the cup?", it navigates back to that spot, checks again, and reports whether the object is still there.
 
 ![[ad-drive.gif]]
 
-The December 2 test, at 2x. On the left is the lab; on the right is the inside of the robot's head.
+Test footage from December 2 at 2x speed. The left shows the lab, and the right shows the robot's internal state.
 
-The targets were a cup and a laptop. On December 2 we added a banana.
+We chose cups and laptops as the initial targets, and added a banana for the December 2 test.
 
-Results first. In the first full run on November 28, it found the object for all three questions. On December 2, it took a question in the middle of patrol and went to find the object. Along the way, the map's start-point error fell from 8.8 m to 0.14 m, and the position error from 1.8 m to 3 cm.
+In the first full run on November 28, the robot located every requested object across three queries. By December 2, it was able to receive a spoken query mid-patrol, break off, and find the target. Over that period, the loop-closure error in the map dropped from 8.8 m to 0.14 m, and localization error fell from 1.8 m to 3 cm.
 
 #### Three Constraints
 
-The lab and the robot came with three constraints. Nearly every design choice that follows came from them.
+The lab environment and robot hardware imposed three constraints, and most of the design decisions that follow grew directly out of them.
 
-- **Narrow aisles**: The gaps between desks are tight. The default navigation could not cope, so we built our own aisle mover.
-- **Sensor height**: A 2D LiDAR sees only a knee-high slice. We set the LiDAR where desk undersides read as walls, and left the desktops to a camera raised on a column.
-- **Compute**: The recognition models and the driving stack had to share a single 8 GB Jetson. We had no choice but to manage memory ourselves.
+- **Narrow aisles**: The gaps between desks were too tight for the default navigation stack, so we wrote a dedicated corridor navigator.
+- **Sensor height**: A 2D LiDAR only sees at knee level. We mounted the LiDAR at desk-apron height so desks register as solid walls, and raised the camera on standoffs to observe tabletops.
+- **Compute budget**: Both the perception models and the navigation stack had to share a single 8 GB Jetson, which meant managing memory directly.
 
-Sensor height comes in Part 2; the aisle mover and memory in Part 3.
+Hardware design around sensor height is covered in Part 2; the corridor navigator and memory management follow in Part 3.
 
-#### The Chance It Is Still There
+#### The Probability It Is Still There
 
-People move things. Recognition models get things wrong.
+People move objects, and perception models make mistakes.
 
-So the last place you saw something cannot simply be trusted. Instead, the robot remembers, for each object, **the probability that it is still there.** Seeing it again raises the number; not seeing it where it should be lowers it.
+For that reason, the last observed location cannot be trusted at face value. Alongside each object, the robot stores the probability that it is still there. Seeing the object again raises that probability; failing to see it when the location is in view lowers it.
 
-In the end, this whole project runs on that one probability.
+The entire project ultimately runs on this single presence probability.
 
 </div>
 
