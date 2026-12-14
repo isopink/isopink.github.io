@@ -1,5 +1,5 @@
 ---
-title: "Echo 1 : 마찰 없는 정적 출판"
+title: "Echo 1 : 출판"
 ---
 <div class="lang-toggle"><a href="/en/Work/Echo/Echo-1">EN</a></div>
 

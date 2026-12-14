@@ -1,5 +1,5 @@
 ---
-title: "Echo 4 : Graph RAG 자기 개선 루프"
+title: "Echo 4 : 개선"
 ---
 <div class="lang-toggle"><a href="/en/Work/Echo/Echo-4">EN</a></div>
 

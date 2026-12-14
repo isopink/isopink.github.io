@@ -1,5 +1,5 @@
 ---
-title: "Echo 2 : 하이브리드 분류와 현지화"
+title: "Echo 2 : 확산"
 ---
 <div class="lang-toggle"><a href="/en/Work/Echo/Echo-2">EN</a></div>
 

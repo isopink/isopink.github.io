@@ -1,5 +1,5 @@
 ---
-title: "Echo 3 : Consistency Gates and Attribution"
+title: "Echo 3 : Measurement"
 ---
 <div class="lang-toggle"><a href="/Work/Echo/Echo-3">KR</a></div>
 

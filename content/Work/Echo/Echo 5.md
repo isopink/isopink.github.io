@@ -1,5 +1,5 @@
 ---
-title: "Echo 5 : 글로벌 마케팅 엔진"
+title: "Echo 5 : 구조"
 ---
 <div class="lang-toggle"><a href="/en/Work/Echo/Echo-5">EN</a></div>
 

@@ -1,5 +1,5 @@
 ---
-title: "Echo 3 : 배포 정합성과 유입 측정"
+title: "Echo 3 : 측정"
 ---
 <div class="lang-toggle"><a href="/en/Work/Echo/Echo-3">EN</a></div>
 

@@ -1,5 +1,5 @@
 ---
-title: "Echo 2 : Hybrid Routing and Localization"
+title: "Echo 2 : Distribution"
 ---
 <div class="lang-toggle"><a href="/Work/Echo/Echo-2">KR</a></div>
 

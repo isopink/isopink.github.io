@@ -1,5 +1,5 @@
 ---
-title: "Echo 1 : Frictionless Static Publishing"
+title: "Echo 1 : Publishing"
 ---
 <div class="lang-toggle"><a href="/Work/Echo/Echo-1">KR</a></div>
 

@@ -15,15 +15,15 @@ Under construction.
 
 <div class="post-list">
 
-- [[en/Work/Echo/Echo 1|Echo 1 : Frictionless Static Publishing]]
+- [[en/Work/Echo/Echo 1|Echo 1 : Publishing]]
 
-- [[en/Work/Echo/Echo 2|Echo 2 : Hybrid Routing and Localization]]
+- [[en/Work/Echo/Echo 2|Echo 2 : Distribution]]
 
-- [[en/Work/Echo/Echo 3|Echo 3 : Consistency Gates and Attribution]]
+- [[en/Work/Echo/Echo 3|Echo 3 : Measurement]]
 
-- [[en/Work/Echo/Echo 4|Echo 4 : Self-Improving Loop with Graph RAG]]
+- [[en/Work/Echo/Echo 4|Echo 4 : Improvement]]
 
-- [[en/Work/Echo/Echo 5|Echo 5 : Global Marketing Engine]]
+- [[en/Work/Echo/Echo 5|Echo 5 : Architecture]]
 
 </div>
 

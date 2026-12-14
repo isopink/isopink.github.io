@@ -1,5 +1,5 @@
 ---
-title: "Echo 4 : Self-Improving Loop with Graph RAG"
+title: "Echo 4 : Improvement"
 ---
 <div class="lang-toggle"><a href="/Work/Echo/Echo-4">KR</a></div>
 

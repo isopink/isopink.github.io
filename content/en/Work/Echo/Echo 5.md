@@ -1,5 +1,5 @@
 ---
-title: "Echo 5 : Global Marketing Engine"
+title: "Echo 5 : Architecture"
 ---
 <div class="lang-toggle"><a href="/Work/Echo/Echo-5">KR</a></div>
 
