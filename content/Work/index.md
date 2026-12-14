@@ -23,17 +23,7 @@ description: "W"
 
 - <a href="/Work/Autonomous-Drive/">Autonomous Drive</a>
 
-- <a href="/Work/Autonomous-Flight/">Autonomous Flight</a>
-
-- <a href="/Work/Sim-to-Real/">Sim-to-Real</a>
-
-- <a href="/Work/Physical-Ontology/">Physical Ontology</a>
-
-- <a href="/Work/A2A-Protocol/">A2A Protocol</a>
-
 - <a href="/Work/Echo/">Echo</a>
-
-- <a href="/Work/Sigma-Engine/">Sigma Engine</a>
 
 - <a href="/Work/Ralphthon/">Ralphthon</a>
 

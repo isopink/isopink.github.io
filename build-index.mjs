@@ -547,7 +547,7 @@ for (const sf of subFolderMap.values()) {
 const WORK_ORDER = [
   "Autonomous Drive",
   "Autonomous Flight",
-  "Sim-to-Real",
+  "Sim2Real",
   "Physical Ontology",
   "A2A Protocol",
   "Echo",

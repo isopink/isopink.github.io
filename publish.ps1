@@ -66,11 +66,15 @@ foreach ($sec in @('Who', 'Work', 'Writing')) {
             }
         }
         # Project/topic subfolders inside Done/ (e.g., Work/Done/Echo/*.md -> content/Work/Echo/*.md)
+        # Skip empty folders that have no articles yet (only <SubName>.md or no .md files)
         foreach ($sub in (Get-ChildItem -LiteralPath $doneDir -Directory)) {
+            $subFiles = @(Get-ChildItem -LiteralPath $sub.FullName -Filter *.md -File)
+            $subArticles = @($subFiles | Where-Object { $_.Name -ine "$($sub.Name).md" })
+            if ($subArticles.Count -eq 0) { continue }
             $koSubDest = Join-Path $koDest $sub.Name
             $enSubDest = Join-Path $enDest $sub.Name
             New-Item -ItemType Directory -Path $koSubDest, $enSubDest -Force | Out-Null
-            foreach ($f in (Get-ChildItem -LiteralPath $sub.FullName -Filter *.md -File)) {
+            foreach ($f in $subFiles) {
                 Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $koSubDest $f.Name) -Force
                 $enCands = @(
                     (Join-Path (Join-Path $enDoneDir $sub.Name) $f.Name),
