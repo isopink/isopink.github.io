@@ -1,5 +1,5 @@
 ---
-title: "Autonomous Drive 3 : 39건의 문제"
+title: "Autonomous Drive 3 : 문제"
 ---
 <div class="lang-toggle"><a href="/en/Work/Autonomous-Drive/Autonomous-Drive-3">EN</a></div>
 

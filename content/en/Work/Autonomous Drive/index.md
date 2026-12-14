@@ -25,15 +25,15 @@ A lab robot that, when asked aloud, returns to where it last saw an object and c
 
 <div class="post-list">
 
-- [[en/Work/Autonomous Drive/Autonomous Drive 1|Autonomous Drive 1 : Where Did I Put It?]]
+- [[en/Work/Autonomous Drive/Autonomous Drive 1|Autonomous Drive 1 : Overview]]
 
-- [[en/Work/Autonomous Drive/Autonomous Drive 2|Autonomous Drive 2 : A Design That Starts from Sensor Height]]
+- [[en/Work/Autonomous Drive/Autonomous Drive 2|Autonomous Drive 2 : Design]]
 
-- [[en/Work/Autonomous Drive/Autonomous Drive 3|Autonomous Drive 3 : 39 Problems]]
+- [[en/Work/Autonomous Drive/Autonomous Drive 3|Autonomous Drive 3 : Issues]]
 
-- [[en/Work/Autonomous Drive/Autonomous Drive 4|Autonomous Drive 4 : Running It in the Lab]]
+- [[en/Work/Autonomous Drive/Autonomous Drive 4|Autonomous Drive 4 : Experiments]]
 
-- [[en/Work/Autonomous Drive/Autonomous Drive 5|Autonomous Drive 5 : What Remains]]
+- [[en/Work/Autonomous Drive/Autonomous Drive 5|Autonomous Drive 5 : Limits]]
 
 </div>
 

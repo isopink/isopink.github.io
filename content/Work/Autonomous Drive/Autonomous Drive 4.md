@@ -1,5 +1,5 @@
 ---
-title: "Autonomous Drive 4 : 실습실에서 돌려 보니"
+title: "Autonomous Drive 4 : 실험"
 ---
 <div class="lang-toggle"><a href="/en/Work/Autonomous-Drive/Autonomous-Drive-4">EN</a></div>
 

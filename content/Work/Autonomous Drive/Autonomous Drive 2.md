@@ -1,5 +1,5 @@
 ---
-title: "Autonomous Drive 2 : 센서 높이에서 시작한 설계"
+title: "Autonomous Drive 2 : 설계"
 ---
 <div class="lang-toggle"><a href="/en/Work/Autonomous-Drive/Autonomous-Drive-2">EN</a></div>
 

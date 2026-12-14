@@ -1,5 +1,5 @@
 ---
-title: "Autonomous Drive 2 : A Design That Starts from Sensor Height"
+title: "Autonomous Drive 2 : Design"
 ---
 <div class="lang-toggle"><a href="/Work/Autonomous-Drive/Autonomous-Drive-2">KR</a></div>
 
