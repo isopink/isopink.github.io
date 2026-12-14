@@ -1,11 +1,11 @@
 ---
-title: "Ralphthon"
+title: "Robot Arm Manipulation"
 description: "W"
 ---
 
 <!-- posts:start -->
 
-<div class="lang-toggle"><a href="/Work/Ralphthon/">KR</a></div>
+<div class="lang-toggle"><a href="/Work/Robot-Arm-Manipulation/">KR</a></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -15,7 +15,7 @@ Under construction.
 
 <div class="post-list">
 
-- [[en/Work/Ralphthon/Ralphthon 1|Ralphthon 1 : Setup]]
+- [[en/Work/Robot Arm Manipulation/Robot Arm Manipulation 1|Robot Arm Manipulation 1 : Setup]]
 
 </div>
 
