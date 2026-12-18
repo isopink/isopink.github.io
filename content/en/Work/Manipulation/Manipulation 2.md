@@ -15,7 +15,7 @@ Under construction.
 
 #### Overview
 
-Log from the event day, December 15. The arm provided on site was a Seeed reBot B601-RS, not the SO-101 used at the pre-event meeting. This log covers CAN bring-up, joint tests, motor 4 overheating, Dream-1 API integration, a control dashboard, and the final demo.
+Event day log, December 15. The arm used was a Seeed reBot B601-RS, not the SO-101 from the pre-event meeting. This log covers CAN bring-up, joint tests, motor 4 overheating, Dream-1 API integration, the control dashboard, and the final demo.
 
 #### Hardware
 
@@ -34,7 +34,7 @@ reBot B601-RS during wiring. USB hub on the left, control laptop at bottom right
 
 #### Cameras
 
-The standard reBot setup uses RealSense cameras. The RealSense was not brought on the event day, so the two USB cameras used with the LeRobot SO-101 were substituted.
+The standard reBot configuration uses RealSense cameras. Two SO-101 USB cameras were used instead.
 
 | Parameter | Detail |
 | --- | --- |
@@ -43,22 +43,22 @@ The standard reBot setup uses RealSense cameras. The RealSense was not brought o
 | Placement | One on the wrist, one above the workspace |
 | Dream-1 input | 320×176, 16:9 center crop |
 
-After the cameras were connected, Windows device indices changed, so the wrist and overhead camera indices were reassigned.
+Windows device indices changed after the cameras were added, so the wrist and overhead camera indices were reassigned.
 
 #### CAN Bring-up
 
-The official guide targets Mac with MotorBridge 0.6.1 and PCBUSB 0.13. The WSL2 environment from the pre-event meeting was built around the SO-101's serial devices, so the CAN adapter was connected directly to Windows.
+The official guide targets Mac with MotorBridge 0.6.1 and PCBUSB 0.13. The WSL2 environment from the pre-event meeting was built for the SO-101 serial devices, so the CAN adapter was connected directly to Windows.
 
-1. **Adapter detection**: UTC-T01 enumerated as `XCAN-USB`, VID `0C72`, PID `000C`, with no driver bound and the device in an error state.
-2. **Driver**: Confirmed that the Windows build of MotorBridge opens `can0` through `PCANBasic.dll`, then installed the PEAK driver. The device name changed to `PCAN-USB` and its state became normal.
-3. **Scan with power off**: No response from IDs 1 to 7 and no bus error. This isolated the PC and adapter segment from the wiring and confirmed it was working.
-4. **Scan with 48 V applied**: `7 motor(s) found`, each of IDs 1 to 7 responding once.
+1. **Adapter detection**: UTC-T01 enumerated as `XCAN-USB`, VID `0C72`, PID `000C`. With no driver installed, the device was in an error state.
+2. **Driver**: The Windows build of MotorBridge opens `can0` through `PCANBasic.dll`. After installing the PEAK driver, the device name changed to `PCAN-USB` and its state became normal.
+3. **Scan with power off**: No response from IDs 1 to 7, no bus error. PC and adapter segment confirmed working.
+4. **Scan with 48 V applied**: `7 motor(s) found`, IDs 1 to 7 each responding once.
 
-After the cameras were connected, the adapter disappeared from the device list. Reconnecting the adapter to the laptop restored detection.
+After the cameras were connected, the adapter disappeared from the device list. Reconnecting the adapter restored detection.
 
 #### Gripper
 
-Moved ID 7 from 0 rad in 14 steps of 0.2 rad, checking the wrist camera at each step.
+Moved ID 7 from 0 rad in 14 steps of 0.2 rad.
 
 | Parameter | Result |
 | --- | --- |
@@ -67,7 +67,7 @@ Moved ID 7 from 0 rad in 14 steps of 0.2 rad, checking the wrist camera at each 
 | Position error | ≤ 0.001 rad |
 | Peak torque | 0.40 |
 
-3.0 rad is a test cap. No end-stop contact was detected.
+3.0 rad is the test cap. No end-stop contact was detected.
 
 ![[ralph-rebot-grip.jpg]]
 
@@ -75,7 +75,7 @@ Wrist camera view. Left: 0 rad, closed. Right: 3.0 rad, open.
 
 #### Wrist Collision
 
-Commanded one full turn on ID 6, split into 90° segments.
+Commanded a 360° rotation on ID 6 in 90° segments.
 
 | Target | Reached | Peak torque |
 | --- | --- | --- |
@@ -84,14 +84,14 @@ Commanded one full turn on ID 6, split into 90° segments.
 | 4.758 rad | 4.757 rad | 0.66 |
 | 6.328 rad | 6.184 rad | 14.00, aborted |
 
-- **Symptom**: Torque reached its measurement ceiling at 6.184 rad. At the 270° point the wrist camera faced the ceiling.
-- **Cause**: A 360° command was sent before each ID's joint role and travel range were confirmed.
-- **Side effect**: Right after the collision the position reading jumped from 6.18 rad to 3.50 rad. The return move used that reading, so the reference may no longer match the physical pose.
-- **Action**: All further motion runs only after joint roles and ranges are documented.
+- **Symptom**: Torque reached its measurement ceiling at 6.184 rad.
+- **Cause**: 360° rotation commanded before the travel range of ID 6 was confirmed.
+- **Side effect**: Position reading right after the collision: 6.18 rad → 3.50 rad. The return used this reading, so the reference may no longer match the physical pose.
+- **Action**: Procedure changed so that each joint's role and travel range are confirmed before motion.
 
 #### Simultaneous Motion
 
-Applied the same offset to IDs 1 to 5 at once and returned them to the start pose: 3 s out, 1 s hold, 3 s back. Motion stopped automatically above torque 8 or position error 0.08 rad.
+Applied the same offset to IDs 1 to 5 at once and returned them to the start pose: 3 s out, 1 s hold, 3 s back. Stop conditions: torque above 8 or position error above 0.08 rad.
 
 | ID | Peak torque at +0.1 rad | Peak torque at +0.3 rad |
 | --- | --- | --- |
@@ -101,35 +101,33 @@ Applied the same offset to IDs 1 to 5 at once and returned them to the start pos
 | 4 | 2.56 | 2.88 |
 | 5 | 0.55 | 0.64 |
 
-Neither test hit a stop condition, and position error stayed within 0.01 rad. After returning, ID 3 held 2.0 torque and ID 4 held 1.6. These joints carry the arm's weight.
+No stop condition triggered in either test; position error stayed within 0.01 rad. Holding torque after return: 2.0 on ID 3, 1.6 on ID 4. These two joints carry the arm's weight.
 
 #### Motor 4 Overheating
 
-The largest problem during the event.
-
-- **Symptom**: During joint range measurement, ID 4 reported a motor temperature of 92 °C. Torque was on and the arm was holding its pose.
-- **Related measurement**: ID 4 held 1.6 torque even while stationary. With torque on, it carries the arm's weight continuously, even at rest.
-- **Action**: Stopped range measurement and prioritized the overheating response. Because cutting torque could drop the arm, people were cleared from the area and the stop procedure was followed. Releasing the hold and restarting were prohibited.
-- **Root cause**: At the time of overheating, the dashboard's automatic hold conditions were torque and position error only. Temperature was not monitored.
+- **Symptom**: ID 4 motor temperature of 92 °C during joint range measurement, with torque on and the pose held.
+- **Related values**: ID 4 holds 1.6 torque even when stationary. While torque is on, it carries the arm's weight continuously.
+- **Action**: Range measurement stopped. Because cutting torque could drop the arm, releasing the hold and restarting were prohibited.
+- **Root cause**: The dashboard's automatic hold conditions at the time were torque and position error only. Temperature was not monitored.
 
 ![[ralph-rebot-j4-heat.jpg]]
 
-Agent screen at the time of overheating, reporting J4 at 92 °C with torque on.
+Overheating warning screen. J4 motor at 92 °C, torque on.
 
-After the overheating, a per-joint temperature display was added to the dashboard, with a 60 °C caution and a 70 °C high-temperature warning. Motor temperatures measured afterward were 31 to 33 °C.
+After the overheating, a per-joint temperature display was added to the dashboard, with thresholds of 60 °C caution and 70 °C high-temperature warning. Motor temperatures afterward were 31 to 33 °C.
 
 #### Dream-1 Integration
 
-The Dream Labs library ships a reBot B601-DM configuration, `seeed_faas`. With it, the client runs inverse kinematics to convert tool poses into joint angles.
+The Dream Labs library includes a reBot B601-DM configuration, `seeed_faas`. With it, the client computes inverse kinematics to convert tool poses into joint angles.
 
 | Issue | Action |
 | --- | --- |
-| Base model assumes a bimanual YAM | Sent the single arm as the right arm; filled the left with its rest pose and a black frame |
+| Base model assumes a bimanual YAM | Single arm sent as the right arm; left filled with its rest pose and a black frame |
 | Missing `embodiment` error | Passed the library's reBot configuration |
-| Gripper key rejected | Used `state.right_grip` instead of `state.right_gripper`, 0 closed to 1 open |
+| Gripper key rejected | `state.right_grip` instead of `state.right_gripper`, 0 closed to 1 open |
 | Intermittent SSL disconnects | Automatic retry, up to 3 times |
 
-SSL disconnects occurred twice. The server closes a session after about 10 s without requests, and the client reused the closed connection, so the first request afterward failed.
+SSL disconnects occurred twice. The server closes a session after about 10 s without requests. The client reused the closed connection, so the first request afterward failed.
 
 | Parameter | Value |
 | --- | --- |
@@ -138,11 +136,11 @@ SSL disconnects occurred twice. The server closes a session after about 10 s wit
 | Policy startup | 40.6 to 75 s, IK compilation |
 | Single request | 7.0 to 8.5 s |
 
-The first preview took 83 s from click to result: 75 s of policy startup and 8.5 s for the request. The first row of the preview matched the measured pose at the time, confirming the state conversion.
+The first preview took 83 s: 75 s policy startup and 8.5 s request. Its first row matched the measured pose, validating the state conversion.
 
 #### Joint Directions
 
-`seeed_faas` is defined for the DM model, and joint directions may differ on the RS model.
+`seeed_faas` is defined for the DM model. Joint directions may differ on the RS model.
 
 | Joint | DM range | RS test result | Sign |
 | --- | --- | --- | --- |
@@ -150,11 +148,11 @@ The first preview took 83 s from click to result: 75 s of policy startup and 8.5
 | 3 | -3.14 to 0 rad | Moved +0.3 rad normally | -1 |
 | 1, 4, 5, 6 | | Unverified | Undetermined |
 
-On the DM model, the positive direction of IDs 2 and 3 should be blocked. On the RS model both moved positive normally, so their signs are inverted.
+On the DM model, the positive direction of IDs 2 and 3 should be blocked. On the RS model both moved positive normally, so their signs were inverted.
 
 #### Dashboard
 
-Wrote `station.py` for manual control and Dream-1 execution from a browser. A single process owns the CAN bus, the cameras, and the Dream-1 client.
+Wrote `station.py`, a browser dashboard for manual control and Dream-1 execution. A single process manages the CAN bus, the cameras, and the Dream-1 client.
 
 | Feature | Detail |
 | --- | --- |
@@ -164,18 +162,17 @@ Wrote `station.py` for manual control and Dream-1 execution from a browser. A si
 | Dream-1 motion bound | ±0.6 rad from the pose at run start |
 | Run lock | Disabled until joint directions are verified, torque is on, and the overhead camera is connected |
 | Pose view | Side and top views from URDF forward kinematics |
-
-The Space key is an emergency stop.
+| Emergency stop | Space key |
 
 ![[ralph-rebot-desk.jpg]]
 
-Workstation during the event. The screen shows the agent's working terminal.
+Control laptop and reBot workspace.
 
 ![[ralph-rebot-ubuntu.jpg]]
 
-Ubuntu laptop in the afternoon. Claude Code on the left, Codex in the middle, the reBot control dashboard on the right. The per-joint temperature panel sits at the top of the dashboard.
+Ubuntu control laptop screen. From left: Claude Code, Codex, reBot control dashboard. The per-joint temperature panel sits at the top of the dashboard.
 
-During a Dream-1 run, the inverse kinematics step raised `SVD did not converge`, and the dashboard switched to holding its pose.
+During a Dream-1 run, the inverse kinematics step raised `SVD did not converge`. The dashboard switched to holding its pose.
 
 #### Final Demo
 
@@ -183,14 +180,14 @@ During a Dream-1 run, the inverse kinematics step raised `SVD did not converge`,
 
 Final demo, 4× speed.
 
-- **Result**: Failed. The arm unfolded upward from its folded pose, moving away from the blue block on the table, and did not grasp it.
-- **Cause**: Unconfirmed. The directions of joints 1, 4, 5, and 6 had not been verified.
+- **Result**: Failed. The arm unfolded upward from its folded pose and moved away from the blue block on the table. Grasp failed.
+- **Cause**: Unconfirmed. Directions of joints 1, 4, 5, and 6 were unverified.
 
 #### Next Steps
 
 1. Verify that temperature warnings trigger the automatic hold.
-2. Verify the directions of joints 1, 4, 5, and 6, and inspect ID 6.
-3. Because the official `dreamcli` tool is Linux-only, move the environment to WSL2 Ubuntu 22.04 and start again from `dreamcli setup`.
+2. Verify the directions of joints 1, 4, 5, and 6; inspect ID 6.
+3. `dreamcli` is Linux-only: move the environment to WSL2 Ubuntu 22.04 and restart from `dreamcli setup`.
 
 #### References
 
