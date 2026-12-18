@@ -189,7 +189,7 @@ Final demo, 4× speed.
 
 ![[ralph-rebot-ubuntu.jpg]]
 
-It was a Codex hackathon. Performance fell short of expectations, so Claude Code was opened briefly, then closed.
+Secretly logged into Claude Code during a Codex hackathon.
 
 #### References
 

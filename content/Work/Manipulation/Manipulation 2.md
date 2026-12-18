@@ -187,7 +187,7 @@ Dream-1 실행 중 역기구학 계산에서 `SVD did not converge` 오류가 �
 
 ![[ralph-rebot-ubuntu.jpg]]
 
-Codex 대회였다. 성능이 기대만큼 나오지 않아 Claude Code를 잠깐 켰다가 껐다.
+Codex 대회 중 몰래 Claude Code에 접속함.
 
 #### 출처
 
