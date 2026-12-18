@@ -30,7 +30,20 @@ Log from the event day, December 15. The arm provided on site was a Seeed reBot 
 
 ![[ralph-rebot-wiring.jpg]]
 
-reBot B601-RS during wiring. USB hub on the left, control laptop at bottom right.
+reBot B601-RS during wiring. USB hub on the left, control laptop at bottom right. The purple parts on the table are 3D-printed camera mounts.
+
+#### Cameras
+
+The standard reBot setup uses RealSense cameras. The RealSense was not brought on the event day, so the two USB cameras used with the LeRobot SO-101 were substituted.
+
+| Parameter | Detail |
+| --- | --- |
+| Cameras | Two SO-101 USB cameras, same model, VID `0C45` |
+| Mounts | 3D-printed on site |
+| Placement | One on the wrist, one above the workspace |
+| Dream-1 input | 320×176, 16:9 center crop |
+
+After the cameras were connected, Windows device indices changed, so the wrist and overhead camera indices were reassigned.
 
 #### CAN Bring-up
 
