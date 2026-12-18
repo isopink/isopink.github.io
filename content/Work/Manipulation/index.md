@@ -17,6 +17,8 @@ description: "W"
 
 - [[Work/Manipulation/Manipulation 1|Manipulation 1 : 준비]]
 
+- [[Work/Manipulation/Manipulation 2|Manipulation 2 : 연결]]
+
 </div>
 
 <p class="back-link"><a href="/Work/">Work</a></p>

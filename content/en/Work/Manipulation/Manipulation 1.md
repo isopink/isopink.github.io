@@ -96,4 +96,4 @@ Hardware connection, calibration, teleoperation, WSL2 passthrough, and camera pl
 
 </div>
 
-<p class="back-link"><a href="/en/Work/Manipulation/">Manipulation</a></p>
+<div class="back-link back-link-row"><a href="/en/Work/Manipulation/">Manipulation</a><a class="series-next" href="/en/Work/Manipulation/Manipulation-2">Next</a></div>

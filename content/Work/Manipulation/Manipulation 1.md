@@ -92,4 +92,4 @@ Dream Labs 실행 도구는 Ubuntu와 Python 3.12를 요구한다. Windows 호�
 
 하드웨어 연결, 캘리브레이션, 텔레오퍼레이션, WSL2 패스스루, 카메라 배치를 완료했다. Dream-1 설정, 무동작 시험 실행, 첫 자율 동작은 12월 15일 대회 당일에 진행한다.
 
-<p class="back-link"><a href="/Work/Manipulation/">Manipulation</a></p>
+<div class="back-link back-link-row"><a href="/Work/Manipulation/">Manipulation</a><a class="series-next" href="/Work/Manipulation/Manipulation-2">다음 편</a></div>

@@ -17,6 +17,8 @@ Under construction.
 
 - [[en/Work/Manipulation/Manipulation 1|Manipulation 1 : Setup]]
 
+- [[en/Work/Manipulation/Manipulation 2|Manipulation 2 : Connection]]
+
 </div>
 
 <p class="back-link"><a href="/en/Work/">Work</a></p>
