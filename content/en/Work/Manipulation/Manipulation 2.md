@@ -110,11 +110,13 @@ The largest problem during the event.
 - **Symptom**: During joint range measurement, ID 4 reported a motor temperature of 92 °C. Torque was on and the arm was holding its pose.
 - **Related measurement**: ID 4 held 1.6 torque even while stationary. With torque on, it carries the arm's weight continuously, even at rest.
 - **Action**: Stopped range measurement and prioritized the overheating response. Because cutting torque could drop the arm, people were cleared from the area and the stop procedure was followed. Releasing the hold and restarting were prohibited.
-- **Root cause**: The dashboard's automatic hold conditions were torque and position error only. Temperature was not monitored.
+- **Root cause**: At the time of overheating, the dashboard's automatic hold conditions were torque and position error only. Temperature was not monitored.
 
 ![[ralph-rebot-j4-heat.jpg]]
 
 Agent screen at the time of overheating, reporting J4 at 92 °C with torque on.
+
+After the overheating, a per-joint temperature display was added to the dashboard, with a 60 °C caution and a 70 °C high-temperature warning. Motor temperatures measured afterward were 31 to 33 °C.
 
 #### Dream-1 Integration
 
@@ -169,6 +171,12 @@ The Space key is an emergency stop.
 
 Workstation during the event. The screen shows the agent's working terminal.
 
+![[ralph-rebot-ubuntu.jpg]]
+
+Ubuntu laptop in the afternoon. Claude Code on the left, Codex in the middle, the reBot control dashboard on the right. The per-joint temperature panel sits at the top of the dashboard.
+
+During a Dream-1 run, the inverse kinematics step raised `SVD did not converge`, and the dashboard switched to holding its pose.
+
 #### Final Demo
 
 ![[ralph-rebot-final.gif]]
@@ -180,7 +188,7 @@ Final demo, 4× speed.
 
 #### Next Steps
 
-1. Add motor temperature to the automatic hold conditions.
+1. Verify that temperature warnings trigger the automatic hold.
 2. Verify the directions of joints 1, 4, 5, and 6, and inspect ID 6.
 3. Because the official `dreamcli` tool is Linux-only, move the environment to WSL2 Ubuntu 22.04 and start again from `dreamcli setup`.
 
