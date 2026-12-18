@@ -166,10 +166,6 @@ DM 기준으로는 ID 2와 3의 + 방향이 막혀 있어야 한다. RS에서는
 
 제어 노트북과 reBot 작업 환경.
 
-![[ralph-rebot-ubuntu.jpg]]
-
-Ubuntu 제어 노트북 화면. 왼쪽부터 Claude Code, Codex, reBot 제어 대시보드. 대시보드 상단에 관절별 온도 패널이 있다.
-
 Dream-1 실행 중 역기구학 계산에서 `SVD did not converge` 오류가 발생했다. 대시보드는 자세 유지로 전환됐다.
 
 #### 최종 시연
@@ -186,6 +182,12 @@ Dream-1 실행 중 역기구학 계산에서 `SVD did not converge` 오류가 �
 1. 온도 경고와 자동 정지 연동 검증.
 2. 관절 1, 4, 5, 6 방향 확인, ID 6 점검.
 3. `dreamcli`가 Linux 전용이므로 WSL2 Ubuntu 22.04로 환경 이전 후 `dreamcli setup`부터 재진행.
+
+#### 비하인드
+
+![[ralph-rebot-ubuntu.jpg]]
+
+Codex 대회였다. 성능이 기대만큼 나오지 않아 Claude Code를 잠깐 켰다가 껐다.
 
 #### 출처
 

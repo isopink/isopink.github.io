@@ -168,10 +168,6 @@ Wrote `station.py`, a browser dashboard for manual control and Dream-1 execution
 
 Control laptop and reBot workspace.
 
-![[ralph-rebot-ubuntu.jpg]]
-
-Ubuntu control laptop screen. From left: Claude Code, Codex, reBot control dashboard. The per-joint temperature panel sits at the top of the dashboard.
-
 During a Dream-1 run, the inverse kinematics step raised `SVD did not converge`. The dashboard switched to holding its pose.
 
 #### Final Demo
@@ -188,6 +184,12 @@ Final demo, 4× speed.
 1. Verify that temperature warnings trigger the automatic hold.
 2. Verify the directions of joints 1, 4, 5, and 6; inspect ID 6.
 3. `dreamcli` is Linux-only: move the environment to WSL2 Ubuntu 22.04 and restart from `dreamcli setup`.
+
+#### Behind the Scenes
+
+![[ralph-rebot-ubuntu.jpg]]
+
+It was a Codex hackathon. Performance fell short of expectations, so Claude Code was opened briefly, then closed.
 
 #### References
 
