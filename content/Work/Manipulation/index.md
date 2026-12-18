@@ -15,9 +15,9 @@ description: "W"
 
 <div class="post-list">
 
-- [[Work/Manipulation/Manipulation 1|Manipulation 1 : 준비]]
+- [[Work/Manipulation/Manipulation 1|Manipulation 1 : SO-101]]
 
-- [[Work/Manipulation/Manipulation 2|Manipulation 2 : 연결]]
+- [[Work/Manipulation/Manipulation 2|Manipulation 2 : reBot B601-RS]]
 
 </div>
 

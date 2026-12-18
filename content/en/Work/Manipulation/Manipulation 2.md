@@ -1,5 +1,5 @@
 ---
-title: "Manipulation 2 : Connection"
+title: "Manipulation 2 : reBot B601-RS"
 ---
 <div class="lang-toggle"><a href="/Work/Manipulation/Manipulation-2">KR</a></div>
 

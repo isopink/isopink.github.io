@@ -1,5 +1,5 @@
 ---
-title: "Manipulation 1 : Setup"
+title: "Manipulation 1 : SO-101"
 ---
 <div class="lang-toggle"><a href="/Work/Manipulation/Manipulation-1">KR</a></div>
 

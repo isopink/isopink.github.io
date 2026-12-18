@@ -15,9 +15,9 @@ Under construction.
 
 <div class="post-list">
 
-- [[en/Work/Manipulation/Manipulation 1|Manipulation 1 : Setup]]
+- [[en/Work/Manipulation/Manipulation 1|Manipulation 1 : SO-101]]
 
-- [[en/Work/Manipulation/Manipulation 2|Manipulation 2 : Connection]]
+- [[en/Work/Manipulation/Manipulation 2|Manipulation 2 : reBot B601-RS]]
 
 </div>
 
