@@ -105,9 +105,8 @@ function ymd(d) {
 }
 
 
-// 글 순서 기준 날짜: frontmatter의 date → post-dates.json에 영구 기록된 최초 공개 시각 → 지금(새로 공개/draft 해제)
-// 한 번 공개되어 기록되면 내용을 수정해도 순서가 바뀌지 않으며, draft: true인 글은 기록을 비워두어
-// 나중에 draft를 해제하고 배포하는 순서대로 최신 글로 올라감. 영어 글은 한글 원본 날짜를 그대로 따름.
+// 글 순서 기준 날짜: frontmatter의 date → post-dates.json에 영구 기록된 최초 공개 시각 → 지금(새로 공개)
+// 한 번 공개되어 기록되면 내용을 수정해도 순서가 바뀌지 않음. 영어 글은 한글 원본 날짜를 그대로 따름.
 const repoDir = path.dirname(path.resolve(root));
 const datesPath = path.join(repoDir, "post-dates.json");
 let savedDates = {};
@@ -232,7 +231,7 @@ const koRelMap = new Map(); // lower -> actual rel
 const enRelMap = new Map(); // lower (without en/) -> actual rel (with en/)
 
 // 한국어 파일을 영어(en/)보다 먼저 순회하고, 같은 언어 내에서는 수정 시각(mtime) 오름차순으로 순회해
-// 한 번에 여러 글의 draft를 해제해도 해제(수정)한 순서대로 최신 시각이 기록되게 함
+// 한 번에 여러 글을 공개해도 수정한 순서대로 최신 시각이 기록되게 함
 const allFiles = walk(root).sort((a, b) => {
   const relA = path.relative(root, a).split(path.sep).join("/");
   const relB = path.relative(root, b).split(path.sep).join("/");
@@ -252,13 +251,6 @@ for (const file of allFiles) {
   if (!isWhoRel(sub) && !isWorkRel(sub) && !isWritingRel(sub)) continue;
 
   const { fm, body } = splitFrontmatter(fs.readFileSync(file, "utf8"));
-  if (/^draft[ \t]*:[ \t]*true\b/mi.test(fm)) {
-    if (!en && savedDates[sub.toLowerCase()]) {
-      delete savedDates[sub.toLowerCase()];
-      datesDirty = true;
-    }
-    continue;
-  }
   const title = (fmValue(fm, "title") || path.basename(rel)).replace(/\|/g, "/");
   const desc = plain(fmValue(fm, "description"));
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);

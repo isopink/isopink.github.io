@@ -1,131 +1,143 @@
-﻿# Publish: copy published notes (Who/Who.md + Who/Done + Work/Done + Writing/Done) into content/, commit, push.
-# GitHub Actions then builds and deploys the site.
+﻿# Publish: only notes in Who/Done, Work/Done, Writing/Done go public.
+# Exceptions: Now.md and the section intros (<Section>/<Section>.md).
+# Media is copied only when a published note embeds it. Everything else stays private.
+# Usage: publish.ps1            check, copy, commit, push (GitHub Actions deploys)
+#        publish.ps1 -DryRun    build into a temp folder and list what would go public
+param([switch]$DryRun)
 $ErrorActionPreference = 'Continue'
 
-$vault = 'C:\Users\W11\Desktop\S.Lee'
-$repo  = $PSScriptRoot
+$vault    = 'C:\Users\W11\Desktop\S.Lee'
+$repo     = $PSScriptRoot
+$sections = @('Who', 'Work', 'Writing')
 
 # Source folder = the vault folder whose name starts with "60 " (survives renames)
-$src = Get-ChildItem -LiteralPath $vault -Directory | Where-Object { $_.Name -like '60 *' } | Select-Object -First 1
-if (-not $src) { Write-Host 'ERROR: no "60 *" folder found in the vault.'; exit 1 }
-if (-not (Get-ChildItem -LiteralPath $src.FullName -Filter *.md -Recurse | Select-Object -First 1)) {
-    Write-Host 'ERROR: source folder has no .md files; refusing to wipe content/.'; exit 1
+$srcDir = Get-ChildItem -LiteralPath $vault -Directory | Where-Object { $_.Name -like '60 *' } | Select-Object -First 1
+if (-not $srcDir) { Write-Host 'ERROR: no "60 *" folder found in the vault.'; exit 1 }
+$src   = $srcDir.FullName
+$enSrc = Join-Path $src 'en'
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Host 'ERROR: node not found in PATH.'; exit 1 }
+
+function Get-NoteBody([string]$path) {
+    $raw = [System.IO.File]::ReadAllText($path)
+    return ($raw -replace '(?s)\A---[ \t]*\r?\n.*?\r?\n---[ \t]*(\r?\n|\z)', '').Trim()
 }
 
-Set-Location -LiteralPath $repo
-
-if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
-    git init -b main
-    git remote add origin https://github.com/isopink/isopink.github.io.git
+# 1. Collect what goes public: Ko = source note, En = its translation (or $null), Dest = path under content/
+$notes = New-Object System.Collections.Generic.List[object]
+function Add-Note([string]$ko, [string[]]$enCandidates, [string]$dest, [bool]$isIntro) {
+    if (-not (Test-Path -LiteralPath $ko)) { return }
+    $en = $enCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    $notes.Add([pscustomobject]@{ Ko = $ko; En = $en; Dest = $dest; IsIntro = $isIntro })
 }
 
-# English notes in "60 사이트/en/" are maintained directly by the agent (OpenAI translate.mjs disabled).
-$contentDir = Join-Path $repo 'content'
+Add-Note (Join-Path $src 'Now.md') @((Join-Path $enSrc 'Now.md')) 'Now.md' $true
+$doneCount = 0
+foreach ($sec in $sections) {
+    $enSec = Join-Path $enSrc $sec
+    Add-Note (Join-Path $src "$sec\$sec.md") @((Join-Path $enSec "$sec.md")) "$sec\$sec.md" $true
 
-# 1. Mirror Image and root files (exclude Who/Work/Writing so drafts never enter the public repo)
-$excludeDirs = @(
-    '.obsidian',
-    '_private',
-    (Join-Path $src.FullName 'Who'),
-    (Join-Path $src.FullName 'Writing'),
-    (Join-Path $src.FullName 'Work'),
-    (Join-Path $src.FullName 'en\Who'),
-    (Join-Path $src.FullName 'en\Writing'),
-    (Join-Path $src.FullName 'en\Work')
-)
-robocopy $src.FullName $contentDir /MIR /XD $excludeDirs /XF *.bat AGENTS.md 확장계획.md /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { Write-Host "ERROR: robocopy failed ($LASTEXITCODE)"; exit 1 }
-
-# 2. Publish Who/Work/Writing Done notes (flattened to content/<Section>/) + <Section>.md intro toggle
-foreach ($sec in @('Who', 'Work', 'Writing')) {
-    $koDest = Join-Path $contentDir $sec
-    $enDest = Join-Path (Join-Path $contentDir 'en') $sec
-    if (Test-Path -LiteralPath $koDest) { Remove-Item -LiteralPath $koDest -Recurse -Force }
-    if (Test-Path -LiteralPath $enDest) { Remove-Item -LiteralPath $enDest -Recurse -Force }
-    New-Item -ItemType Directory -Path $koDest, $enDest -Force | Out-Null
-
-    $introName = "$sec.md"
-    $koIntro = Join-Path (Join-Path $src.FullName $sec) $introName
-    $enIntro = Join-Path (Join-Path (Join-Path $src.FullName 'en') $sec) $introName
-    if (Test-Path -LiteralPath $koIntro) { Copy-Item -LiteralPath $koIntro -Destination (Join-Path $koDest $introName) -Force }
-    if (Test-Path -LiteralPath $enIntro) { Copy-Item -LiteralPath $enIntro -Destination (Join-Path $enDest $introName) -Force }
-
-    $doneDir = Join-Path (Join-Path $src.FullName $sec) 'Done'
-    if (Test-Path -LiteralPath $doneDir) {
-        $enSecDir = Join-Path (Join-Path $src.FullName 'en') $sec
-        $enDoneDir = Join-Path $enSecDir 'Done'
-        foreach ($f in (Get-ChildItem -LiteralPath $doneDir -Filter *.md -File)) {
-            if ($f.Name -ieq $introName) { continue }
-            Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $koDest $f.Name) -Force
-            $enCand1 = Join-Path $enDoneDir $f.Name
-            $enCand2 = Join-Path $enSecDir $f.Name
-            if (Test-Path -LiteralPath $enCand1) {
-                Copy-Item -LiteralPath $enCand1 -Destination (Join-Path $enDest $f.Name) -Force
-            } elseif (Test-Path -LiteralPath $enCand2) {
-                Copy-Item -LiteralPath $enCand2 -Destination (Join-Path $enDest $f.Name) -Force
-            }
-        }
-        # Project/topic subfolders inside Done/ (e.g., Work/Done/Echo/*.md -> content/Work/Echo/*.md)
-        # Skip empty folders that have no articles yet (only <SubName>.md or no .md files)
-        foreach ($sub in (Get-ChildItem -LiteralPath $doneDir -Directory)) {
-            $subFiles = @(Get-ChildItem -LiteralPath $sub.FullName -Filter *.md -File)
-            $subArticles = @($subFiles | Where-Object { $_.Name -ine "$($sub.Name).md" })
-            if ($subArticles.Count -eq 0) { continue }
-            $koSubDest = Join-Path $koDest $sub.Name
-            $enSubDest = Join-Path $enDest $sub.Name
-            New-Item -ItemType Directory -Path $koSubDest, $enSubDest -Force | Out-Null
-            foreach ($f in $subFiles) {
-                Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $koSubDest $f.Name) -Force
-                $enCands = @(
-                    (Join-Path (Join-Path $enDoneDir $sub.Name) $f.Name),
-                    (Join-Path (Join-Path $enSecDir $sub.Name) $f.Name),
-                    (Join-Path $enSecDir $f.Name)
-                )
-                foreach ($cand in $enCands) {
-                    if (Test-Path -LiteralPath $cand) {
-                        Copy-Item -LiteralPath $cand -Destination (Join-Path $enSubDest $f.Name) -Force
-                        break
-                    }
-                }
-            }
+    $done = Join-Path $src "$sec\Done"
+    if (-not (Test-Path -LiteralPath $done)) { continue }
+    foreach ($f in (Get-ChildItem -LiteralPath $done -Filter *.md -File)) {
+        if ($f.Name -ieq "$sec.md") { continue }
+        Add-Note $f.FullName @((Join-Path $enSec "Done\$($f.Name)"), (Join-Path $enSec $f.Name)) "$sec\$($f.Name)" $false
+        $doneCount++
+    }
+    # Project folders: Work/Done/Echo/*.md -> content/Work/Echo/*.md (skipped while they hold no articles)
+    foreach ($sub in (Get-ChildItem -LiteralPath $done -Directory)) {
+        $files = @(Get-ChildItem -LiteralPath $sub.FullName -Filter *.md -File)
+        if (@($files | Where-Object { $_.Name -ine "$($sub.Name).md" }).Count -eq 0) { continue }
+        foreach ($f in $files) {
+            $rel = "$($sub.Name)\$($f.Name)"
+            $isIntro = $f.Name -ieq "$($sub.Name).md"
+            Add-Note $f.FullName @((Join-Path $enSec "Done\$rel"), (Join-Path $enSec $rel), (Join-Path $enSec $f.Name)) "$sec\$rel" $isIntro
+            $doneCount++
         }
     }
 }
+if ($doneCount -eq 0) { Write-Host 'ERROR: no notes found in Done folders; refusing to wipe content/.'; exit 1 }
 
-# 3. Auto-collect embedded images referenced by published notes from anywhere in the vault
-$contentImgDir = Join-Path $contentDir 'Image'
-if (-not (Test-Path -LiteralPath $contentImgDir)) { New-Item -ItemType Directory -Path $contentImgDir -Force | Out-Null }
-$mediaExts = '\.(png|jpe?g|gif|webp|svg|avif|mp4|webm|mov)$'
+# 2. Every public note needs an English version (blank intros are exempt; TBD does not count once the original has a body)
+$missing = @($notes | Where-Object {
+    $koBody = Get-NoteBody $_.Ko
+    if ($_.IsIntro -and -not $koBody) { return $false }
+    if (-not $_.En) { return $true }
+    $enBody = Get-NoteBody $_.En
+    return ($koBody -and $koBody -ne 'TBD' -and (-not $enBody -or $enBody -eq 'TBD'))
+})
+if ($missing.Count -gt 0) {
+    Write-Host '영어판이 없는 글:'
+    foreach ($n in $missing) { Write-Host "  - $($n.Dest)" }
+    if (-not $DryRun) { Write-Host '배포를 멈췄습니다. 사이트는 바뀌지 않았습니다.'; exit 1 }
+}
+
+# 3. Rebuild content/ from scratch (in a temp folder for -DryRun)
+$ErrorActionPreference = 'Stop'
+$outRoot = $repo
+if ($DryRun) {
+    $outRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("publish-dryrun-" + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $outRoot -Force | Out-Null
+    foreach ($name in @('post-dates.json', 'quartz.config.yaml')) {
+        $p = Join-Path $repo $name
+        if (Test-Path -LiteralPath $p) { Copy-Item -LiteralPath $p -Destination $outRoot }
+    }
+}
+$contentDir = Join-Path $outRoot 'content'
+if (Test-Path -LiteralPath $contentDir) { Get-ChildItem -LiteralPath $contentDir -Force | Remove-Item -Recurse -Force }
+$imgDir = Join-Path $contentDir 'Image'
+New-Item -ItemType Directory -Path $imgDir -Force | Out-Null
+foreach ($sec in $sections) {
+    New-Item -ItemType Directory -Path (Join-Path $contentDir $sec), (Join-Path $contentDir "en\$sec") -Force | Out-Null
+}
+function Copy-Note([string]$from, [string]$to) {
+    New-Item -ItemType Directory -Path (Split-Path -Parent $to) -Force | Out-Null
+    Copy-Item -LiteralPath $from -Destination $to -Force
+}
+foreach ($n in $notes) {
+    Copy-Note $n.Ko (Join-Path $contentDir $n.Dest)
+    if ($n.En) { Copy-Note $n.En (Join-Path $contentDir "en\$($n.Dest)") }
+}
+
+# 4. Copy only the media that published notes embed, plus the -dark pair (60 .../Image first, then the whole vault)
+$mediaExts = '\.(png|jpe?g|gif|webp|svg|avif|mp4|webm|mov|mp3|m4a|wav|pdf)$'
 $referenced = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 foreach ($md in (Get-ChildItem -LiteralPath $contentDir -Filter *.md -Recurse -File)) {
-    $raw = Get-Content -LiteralPath $md.FullName -Raw -Encoding UTF8
-    if (-not $raw) { continue }
-    foreach ($m in [regex]::Matches($raw, '!\[\[([^\]|#]+?)(?:[|#][^\]]*)?\]\]')) {
-        $fname = [System.IO.Path]::GetFileName($m.Groups[1].Value.Trim())
+    $raw = [System.IO.File]::ReadAllText($md.FullName)
+    $targets = @([regex]::Matches($raw, '!\[\[([^\]|#]+)') | ForEach-Object { $_.Groups[1].Value })
+    $targets += @([regex]::Matches($raw, '!\[[^\]]*\]\((?!https?:)<?([^)>]+)>?\)') | ForEach-Object { [uri]::UnescapeDataString($_.Groups[1].Value) })
+    foreach ($t in $targets) {
+        $fname = ($t.Trim() -split '[\\/]')[-1]
         if ($fname -match $mediaExts) { [void]$referenced.Add($fname) }
     }
 }
+$srcImg = Join-Path $src 'Image'
 foreach ($fname in $referenced) {
-    $baseName = [System.IO.Path]::GetFileNameWithoutExtension($fname)
-    $ext = [System.IO.Path]::GetExtension($fname)
-    $candidates = @($fname, "$baseName-dark$ext")
-    foreach ($cand in $candidates) {
-        $dest = Join-Path $contentImgDir $cand
-        if (-not (Test-Path -LiteralPath $dest)) {
-            $found = Get-ChildItem -LiteralPath $vault -Filter $cand -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($found) {
-                Copy-Item -LiteralPath $found.FullName -Destination $dest -Force
-                Write-Host "Collected media: $cand"
-            }
+    $dark = [System.IO.Path]::GetFileNameWithoutExtension($fname) + '-dark' + [System.IO.Path]::GetExtension($fname)
+    foreach ($cand in @($fname, $dark)) {
+        $found = $null
+        foreach ($place in @($srcImg, $vault)) {
+            if (-not (Test-Path -LiteralPath $place)) { continue }
+            $found = Get-ChildItem -LiteralPath $place -Filter $cand -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { break }
         }
+        if ($found) { Copy-Item -LiteralPath $found.FullName -Destination (Join-Path $imgDir $cand) -Force }
+        elseif ($cand -eq $fname) { Write-Host "WARNING: media not found: $fname" }
     }
 }
 
-# 4. Generate section indexes, language toggles, and post-dates.json
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Host 'ERROR: node not found in PATH.'; exit 1 }
+# 5. Generate section indexes, language toggles, and post-dates.json
+$ErrorActionPreference = 'Continue'
 node (Join-Path $repo 'build-index.mjs') $contentDir
 if ($LASTEXITCODE -ne 0) { Write-Host 'ERROR: build-index.mjs failed.'; exit 1 }
 
+if ($DryRun) {
+    Write-Host "DRY RUN: nothing was published. Output: $contentDir"
+    Get-ChildItem -LiteralPath $contentDir -Recurse -File | ForEach-Object { $_.FullName.Substring($contentDir.Length + 1) }
+    exit 0
+}
+
+# 6. Commit and push
+Set-Location -LiteralPath $repo
 git add -A
 git diff --cached --quiet
 if ($LASTEXITCODE -eq 0) { Write-Host 'Nothing changed. Nothing to publish.'; exit 0 }

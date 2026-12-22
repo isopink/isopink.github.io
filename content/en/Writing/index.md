@@ -25,6 +25,8 @@ I share my thoughts here.
 
 <div class="post-list">
 
+- [[en/Writing/Unknown Unknowns|Unknown Unknowns]]
+
 - [[en/Writing/LLMorphism|LLMorphism]]
 
 - [[en/Writing/안전지대 트랩 1|The Comfort Zone Trap #1]]
