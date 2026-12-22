@@ -6,9 +6,11 @@ configuration:
   analytics: null
   enablePopovers: false
   theme:
+    # Pretendard는 Google Fonts에 없어서 custom.scss 맨 아래의 @font-face로 직접 불러옴
+    fontOrigin: local
     typography:
-      header: Noto Serif KR
-      body: Noto Serif KR
+      header: Pretendard Variable
+      body: Pretendard Variable
       code: IBM Plex Mono
     colors:
       lightMode:
