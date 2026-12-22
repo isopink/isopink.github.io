@@ -13,16 +13,6 @@ Under construction.
 
 </div></div>
 
-<div class="section-intro">
-
-<div class="en-body" lang="en">
-
-A collection of my tastes.
-
-</div>
-
-</div>
-
 <div class="post-list">
 
 - [[en/Who/How To Build The Future|How To Build The Future]]

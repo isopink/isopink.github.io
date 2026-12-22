@@ -122,17 +122,19 @@ foreach ($md in (Get-ChildItem -LiteralPath $contentDir -Filter *.md -Recurse -F
         if ($fname -match $mediaExts) { [void]$referenced.Add($fname) }
     }
 }
-$srcImg = Join-Path $src 'Image'
+# Scan each place once; the first file with a name wins
+$mediaIndex = @{}
+foreach ($place in @((Join-Path $src 'Image'), $vault)) {
+    if (-not (Test-Path -LiteralPath $place)) { continue }
+    foreach ($file in (Get-ChildItem -LiteralPath $place -Recurse -File -ErrorAction SilentlyContinue)) {
+        if ($file.Name -match $mediaExts -and -not $mediaIndex.ContainsKey($file.Name)) { $mediaIndex[$file.Name] = $file.FullName }
+    }
+}
 foreach ($fname in $referenced) {
     $dark = [System.IO.Path]::GetFileNameWithoutExtension($fname) + '-dark' + [System.IO.Path]::GetExtension($fname)
     foreach ($cand in @($fname, $dark)) {
-        $found = $null
-        foreach ($place in @($srcImg, $vault)) {
-            if (-not (Test-Path -LiteralPath $place)) { continue }
-            $found = Get-ChildItem -LiteralPath $place -Filter $cand -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($found) { break }
-        }
-        if ($found) { Copy-Item -LiteralPath $found.FullName -Destination (Join-Path $imgDir $cand) -Force }
+        $found = $mediaIndex[$cand]
+        if ($found) { Copy-Item -LiteralPath $found -Destination (Join-Path $imgDir $cand) -Force }
         elseif ($cand -eq $fname) { Write-Host "WARNING: media not found: $fname" }
     }
 }

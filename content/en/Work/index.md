@@ -13,16 +13,6 @@ Under construction.
 
 </div></div>
 
-<div class="section-intro">
-
-<div class="en-body" lang="en">
-
-Sharing projects I enjoyed, in an enjoyable way.
-
-</div>
-
-</div>
-
 <div class="post-list">
 
 - <a href="/en/Work/Autonomous-Drive/">Autonomous Drive</a>

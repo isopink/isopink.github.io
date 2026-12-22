@@ -13,12 +13,6 @@ description: "W"
 
 </div></div>
 
-<div class="section-intro">
-
-재밌게 보세여
-
-</div>
-
 <div class="post-list">
 
 - [[Writing/Unknown Unknowns|Unknown Unknowns]]

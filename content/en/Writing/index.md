@@ -13,16 +13,6 @@ Under construction.
 
 </div></div>
 
-<div class="section-intro">
-
-<div class="en-body" lang="en">
-
-I share my thoughts here.
-
-</div>
-
-</div>
-
 <div class="post-list">
 
 - [[en/Writing/Unknown Unknowns|Unknown Unknowns]]

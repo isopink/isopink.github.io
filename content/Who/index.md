@@ -13,12 +13,6 @@ description: "W"
 
 </div></div>
 
-<div class="section-intro">
-
-취향을 모아염
-
-</div>
-
 <div class="post-list">
 
 - [[Who/How To Build The Future|How To Build The Future]]

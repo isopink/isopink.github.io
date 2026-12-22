@@ -13,12 +13,6 @@ description: "W"
 
 </div></div>
 
-<div class="section-intro">
-
-재밌었던 프로젝트들을 재미있게 공유합니다.
-
-</div>
-
 <div class="post-list">
 
 - <a href="/Work/Autonomous-Drive/">Autonomous Drive</a>
