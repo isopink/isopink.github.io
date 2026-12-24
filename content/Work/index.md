@@ -19,8 +19,6 @@ description: "W"
 
 - <a href="/Work/Manipulation/">Manipulation</a>
 
-- <a href="/Work/Echo/">Echo</a>
-
 </div>
 
 <p class="back-link"><a href="/">Home</a></p>

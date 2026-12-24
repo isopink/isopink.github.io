@@ -19,8 +19,6 @@ Under construction.
 
 - <a href="/en/Work/Manipulation/">Manipulation</a>
 
-- <a href="/en/Work/Echo/">Echo</a>
-
 </div>
 
 <p class="back-link"><a href="/en/">Home</a></p>
