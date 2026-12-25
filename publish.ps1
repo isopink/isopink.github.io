@@ -60,6 +60,17 @@ foreach ($sec in $sections) {
 }
 if ($publicCount -eq 0) { Write-Host 'ERROR: no note has publish: true; refusing to wipe content/.'; exit 1 }
 
+# Fix spelling in new or changed public notes, then translate them into en/ (style rules: AGENTS.md). -DryRun never calls the API.
+if (-not $DryRun) {
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    node (Join-Path $repo 'translate.mjs') $src @($notes | ForEach-Object { $_.Dest })
+    if ($LASTEXITCODE -ne 0) { Write-Host '맞춤법 검사나 번역에 실패해서 배포를 멈췄습니다. 사이트는 바뀌지 않았습니다.'; exit 1 }
+    foreach ($n in $notes) {
+        $en = Join-Path $enSrc $n.Dest
+        if (Test-Path -LiteralPath $en) { $n.En = $en }
+    }
+}
+
 # 2. Every public note needs an English version (blank intros are exempt; TBD does not count once the original has a body)
 $missing = @($notes | Where-Object {
     $koBody = Get-NoteBody $_.Ko

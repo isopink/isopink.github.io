@@ -3,3 +3,4 @@ Thumbs.db
 .quartz-cache/
 .env
 .translate-cache.json
+.proofread-log.txt

@@ -15,6 +15,8 @@ description: "W"
 
 <div class="post-list">
 
+- [[Writing/남은 인간의 일|남은 인간의 일]]
+
 - [[Writing/Unknown Unknowns|Unknown Unknowns]]
 
 - [[Writing/LLMorphism|LLMorphism]]
