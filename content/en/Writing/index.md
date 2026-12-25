@@ -15,7 +15,7 @@ Under construction.
 
 <div class="post-list">
 
-- [[en/Writing/남은 인간의 일|What Is Left for Humans to Do]]
+- [[en/Writing/남은 인간의 일|What Remains for Humans]]
 
 - [[en/Writing/Unknown Unknowns|Unknown Unknowns]]
 
