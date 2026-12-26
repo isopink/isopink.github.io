@@ -22,6 +22,31 @@ jobs:
         with:
           fetch-depth: 0 # full history, for created and modified dates
       - uses: quartz-community/action@v1
+        with:
+          output: _site
+          upload-pages-artifact: "false"
+      - name: Attach bayes-lab delegate script
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const tag = "<script src=\"/static/bayes-lab.js\" defer></script>";
+            function walk(dir) {
+              for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+                const p = path.join(dir, e.name);
+                if (e.isDirectory()) walk(p);
+                else if (e.name.endsWith(".html")) {
+                  const s = fs.readFileSync(p, "utf8");
+                  if (!s.includes("bayes-lab.js") && s.includes("</body>")) {
+                    fs.writeFileSync(p, s.replace("</body>", tag + "</body>"), "utf8");
+                  }
+                }
+              }
+            }
+            walk("_site");
+          '
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
 
   deploy:
     needs: build

@@ -374,15 +374,12 @@ function buildBayesLab(en) {
   const obsBtn = en ? "Observe +2.08" : "관측 +2.08";
   const missBtn = en ? "Missed −1.50" : "시야 안 미관측 −1.50";
   const resetBtn = en ? "Reset" : "초기화";
-  const update = (delta) =>
-    `var r=this.closest('.bayes-lab'),l=parseFloat(r.dataset.l)+(${delta}),n=parseInt(r.dataset.n,10)+1,p=1/(1+Math.exp(-l)),h=(r.dataset.hist+' → '+p.toFixed(2)).split(' → ').slice(-6).join(' → ');r.dataset.l=l.toFixed(4);r.dataset.n=n;r.dataset.hist=h;r.querySelector('[data-out=l]').textContent=(l>=0?'+':'')+l.toFixed(2);r.querySelector('[data-out=p]').textContent=p.toFixed(3);r.querySelector('[data-out=n]').textContent=n;r.querySelector('.bayes-lab-fill').style.width=(p*100).toFixed(1)+'%';r.querySelector('[data-out=h]').textContent=h;`;
-  const reset = `var r=this.closest('.bayes-lab');r.dataset.l='0';r.dataset.n='0';r.dataset.hist='0.50';r.querySelector('[data-out=l]').textContent='0.00';r.querySelector('[data-out=p]').textContent='0.500';r.querySelector('[data-out=n]').textContent='0';r.querySelector('.bayes-lab-fill').style.width='50%';r.querySelector('[data-out=h]').textContent='0.50';`;
   return [
     '<div class="bayes-lab" data-l="0" data-n="0" data-hist="0.50">',
     `<div class="bayes-lab-head"><span class="bayes-lab-title">${title}</span></div>`,
     `<div class="bayes-lab-readout"><div class="bayes-lab-stat"><span>${lLabel}</span><strong data-out="l">0.00</strong></div><div class="bayes-lab-stat"><span>${pLabel}</span><strong data-out="p">0.500</strong></div><div class="bayes-lab-stat"><span>${nLabel}</span><strong data-out="n">0</strong></div></div>`,
     '<div class="bayes-lab-bar" aria-hidden="true"><div class="bayes-lab-fill" style="width:50%"></div></div>',
-    `<div class="bayes-lab-actions"><button type="button" onclick="${update(2.08)}">${obsBtn}</button><button type="button" onclick="${update(-1.5)}">${missBtn}</button><button type="button" class="is-reset" onclick="${reset}">${resetBtn}</button></div>`,
+    `<div class="bayes-lab-actions"><button type="button" data-bayes="obs">${obsBtn}</button><button type="button" data-bayes="miss">${missBtn}</button><button type="button" class="is-reset" data-bayes="reset">${resetBtn}</button></div>`,
     '<div class="bayes-lab-trail" data-out="h">0.50</div>',
     "</div>",
   ].join("");
