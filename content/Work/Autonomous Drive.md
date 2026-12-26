@@ -10,6 +10,12 @@ date: 2026-12-12
 
 </div></div>
 
+<nav class="work-toc" aria-label="목차"><div class="work-toc-title">목차</div><ul><li class="toc-h3"><a href="#%EA%B0%9C%EC%9A%94">개요</a></li><li class="toc-h4"><a href="#%EB%AA%A9%ED%91%9C">목표</a></li><li class="toc-h4"><a href="#%EA%B2%B0%EA%B3%BC-%EC%9A%94%EC%95%BD">결과 요약</a></li><li class="toc-h4"><a href="#%EC%A0%9C%EC%95%BD">제약</a></li><li class="toc-h4"><a href="#%EC%A1%B4%EC%9E%AC-%ED%99%95%EB%A5%A0">존재 확률</a></li><li class="toc-h3"><a href="#%EC%84%A4%EA%B3%84">설계</a></li><li class="toc-h4"><a href="#%ED%95%98%EB%93%9C%EC%9B%A8%EC%96%B4">하드웨어</a></li><li class="toc-h4"><a href="#%EC%8B%9C%EC%8A%A4%ED%85%9C-%ED%9D%90%EB%A6%84">시스템 흐름</a></li><li class="toc-h4"><a href="#%EC%A2%8C%ED%91%9C-%EB%B3%80%ED%99%98">좌표 변환</a></li><li class="toc-h4"><a href="#%ED%99%95%EB%A5%A0-%EA%B8%B0%EC%96%B5">확률 기억</a></li><li class="toc-h3"><a href="#%EB%AC%B8%EC%A0%9C">문제</a></li><li class="toc-h4"><a href="#%EB%AC%B8%EC%A0%9C-%EA%B8%B0%EB%A1%9D">문제 기록</a></li><li class="toc-h4"><a href="#slam-%EC%A7%80%EB%8F%84">SLAM 지도</a></li><li class="toc-h4"><a href="#%EC%A7%80%EB%8F%84-%EB%B6%84%EB%A6%AC">지도 분리</a></li><li class="toc-h4"><a href="#%ED%86%B5%EB%A1%9C-%EC%9D%B4%EB%8F%99%EA%B8%B0">통로 이동기</a></li><li class="toc-h4"><a href="#%EB%AC%BC%EC%B2%B4-%EC%A4%91%EB%B3%B5-%EC%A0%80%EC%9E%A5">물체 중복 저장</a></li><li class="toc-h4"><a href="#%EB%A9%94%EB%AA%A8%EB%A6%AC">메모리</a></li><li class="toc-h3"><a href="#%EC%8B%A4%ED%97%98">실험</a></li><li class="toc-h4"><a href="#%EC%88%98%EC%A0%95-%EC%A0%84%ED%9B%84-%EB%B9%84%EA%B5%90">수정 전후 비교</a></li><li class="toc-h4"><a href="#11%EC%9B%94-28%EC%9D%BC-%EC%A3%BC%ED%96%89">11월 28일 주행</a></li><li class="toc-h4"><a href="#12%EC%9B%94-2%EC%9D%BC-%EC%A3%BC%ED%96%89">12월 2일 주행</a></li><li class="toc-h4"><a href="#%ED%95%9C%EA%B3%84">한계</a></li><li class="toc-h3"><a href="#%EC%A0%95%EB%A6%AC">정리</a></li><li class="toc-h4"><a href="#%EC%A0%95%EB%A6%AC-1">정리</a></li><li class="toc-h4"><a href="#%EB%82%A8%EC%9D%80-%EA%B3%BC%EC%A0%9C">남은 과제</a></li><li class="toc-h4"><a href="#%EC%B6%9C%EC%B2%98">출처</a></li></ul></nav>
+
+<details class="work-toc-inline"><summary>목차</summary><ul><li class="toc-h3"><a href="#%EA%B0%9C%EC%9A%94">개요</a></li><li class="toc-h4"><a href="#%EB%AA%A9%ED%91%9C">목표</a></li><li class="toc-h4"><a href="#%EA%B2%B0%EA%B3%BC-%EC%9A%94%EC%95%BD">결과 요약</a></li><li class="toc-h4"><a href="#%EC%A0%9C%EC%95%BD">제약</a></li><li class="toc-h4"><a href="#%EC%A1%B4%EC%9E%AC-%ED%99%95%EB%A5%A0">존재 확률</a></li><li class="toc-h3"><a href="#%EC%84%A4%EA%B3%84">설계</a></li><li class="toc-h4"><a href="#%ED%95%98%EB%93%9C%EC%9B%A8%EC%96%B4">하드웨어</a></li><li class="toc-h4"><a href="#%EC%8B%9C%EC%8A%A4%ED%85%9C-%ED%9D%90%EB%A6%84">시스템 흐름</a></li><li class="toc-h4"><a href="#%EC%A2%8C%ED%91%9C-%EB%B3%80%ED%99%98">좌표 변환</a></li><li class="toc-h4"><a href="#%ED%99%95%EB%A5%A0-%EA%B8%B0%EC%96%B5">확률 기억</a></li><li class="toc-h3"><a href="#%EB%AC%B8%EC%A0%9C">문제</a></li><li class="toc-h4"><a href="#%EB%AC%B8%EC%A0%9C-%EA%B8%B0%EB%A1%9D">문제 기록</a></li><li class="toc-h4"><a href="#slam-%EC%A7%80%EB%8F%84">SLAM 지도</a></li><li class="toc-h4"><a href="#%EC%A7%80%EB%8F%84-%EB%B6%84%EB%A6%AC">지도 분리</a></li><li class="toc-h4"><a href="#%ED%86%B5%EB%A1%9C-%EC%9D%B4%EB%8F%99%EA%B8%B0">통로 이동기</a></li><li class="toc-h4"><a href="#%EB%AC%BC%EC%B2%B4-%EC%A4%91%EB%B3%B5-%EC%A0%80%EC%9E%A5">물체 중복 저장</a></li><li class="toc-h4"><a href="#%EB%A9%94%EB%AA%A8%EB%A6%AC">메모리</a></li><li class="toc-h3"><a href="#%EC%8B%A4%ED%97%98">실험</a></li><li class="toc-h4"><a href="#%EC%88%98%EC%A0%95-%EC%A0%84%ED%9B%84-%EB%B9%84%EA%B5%90">수정 전후 비교</a></li><li class="toc-h4"><a href="#11%EC%9B%94-28%EC%9D%BC-%EC%A3%BC%ED%96%89">11월 28일 주행</a></li><li class="toc-h4"><a href="#12%EC%9B%94-2%EC%9D%BC-%EC%A3%BC%ED%96%89">12월 2일 주행</a></li><li class="toc-h4"><a href="#%ED%95%9C%EA%B3%84">한계</a></li><li class="toc-h3"><a href="#%EC%A0%95%EB%A6%AC">정리</a></li><li class="toc-h4"><a href="#%EC%A0%95%EB%A6%AC-1">정리</a></li><li class="toc-h4"><a href="#%EB%82%A8%EC%9D%80-%EA%B3%BC%EC%A0%9C">남은 과제</a></li><li class="toc-h4"><a href="#%EC%B6%9C%EC%B2%98">출처</a></li></ul></details>
+
+<div class="work-post">
+
 ### 개요
 
 #### 목표
@@ -73,12 +79,12 @@ TurtleBot3 플레이트 3층 구조다. 센서 높이를 먼저 정하고 나머
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig2-system-v2.png|자율주행 물체 기억 로봇 시스템 흐름도]]
+![[ad-fig2-system-motion.webp|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 애니메이션]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig2-system-v2-dark.png|자율주행 물체 기억 로봇 시스템 흐름도]]
+![[ad-fig2-system-motion-dark.webp|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 애니메이션]]
 
 </div>
 </div>
@@ -106,12 +112,12 @@ TurtleBot3 플레이트 3층 구조다. 센서 높이를 먼저 정하고 나머
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig-coord.png|검출 픽셀 좌표에서 카메라, 로봇, 지도 좌표로 이어지는 변환 과정 도식]]
+![[ad-fig-coord-motion.webp|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 애니메이션]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig-coord-dark.png|검출 픽셀 좌표에서 카메라, 로봇, 지도 좌표로 이어지는 변환 과정 도식]]
+![[ad-fig-coord-motion-dark.webp|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 애니메이션]]
 
 </div>
 </div>
@@ -325,5 +331,7 @@ TurtleBot3 플레이트 3층 구조다. 센서 높이를 먼저 정하고 나머
 - A. Radford et al., "Robust speech recognition via large-scale weak supervision," in Proc. ICML, 2023.
 - 지능형로봇 강의자료, 서울시립대학교, 2026년 2학기.
 - J. M. Correia Marques, A. Zhai, S. Wang, and K. Hauser, "On the overconfidence problem in semantic 3D mapping," in Proc. ICRA, 2024.
+
+</div>
 
 <p class="back-link"><a href="/Work/">Work</a></p>

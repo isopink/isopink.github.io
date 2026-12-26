@@ -10,7 +10,13 @@ Under construction.
 
 </div></div>
 
+<nav class="work-toc" aria-label="Contents"><div class="work-toc-title">Contents</div><ul><li class="toc-h3"><a href="#overview">Overview</a></li><li class="toc-h4"><a href="#goal">Goal</a></li><li class="toc-h4"><a href="#results">Results</a></li><li class="toc-h4"><a href="#constraints">Constraints</a></li><li class="toc-h4"><a href="#existence-probability">Existence Probability</a></li><li class="toc-h3"><a href="#design">Design</a></li><li class="toc-h4"><a href="#hardware">Hardware</a></li><li class="toc-h4"><a href="#system-flow">System Flow</a></li><li class="toc-h4"><a href="#coordinate-transform">Coordinate Transform</a></li><li class="toc-h4"><a href="#probabilistic-memory">Probabilistic Memory</a></li><li class="toc-h3"><a href="#issues">Issues</a></li><li class="toc-h4"><a href="#issue-log">Issue Log</a></li><li class="toc-h4"><a href="#slam-map">SLAM Map</a></li><li class="toc-h4"><a href="#map-split">Map Split</a></li><li class="toc-h4"><a href="#aisle-mover">Aisle Mover</a></li><li class="toc-h4"><a href="#duplicate-objects">Duplicate Objects</a></li><li class="toc-h4"><a href="#memory">Memory</a></li><li class="toc-h3"><a href="#experiments">Experiments</a></li><li class="toc-h4"><a href="#before-and-after">Before and After</a></li><li class="toc-h4"><a href="#november-28-run">November 28 Run</a></li><li class="toc-h4"><a href="#december-2-run">December 2 Run</a></li><li class="toc-h4"><a href="#limitations">Limitations</a></li><li class="toc-h3"><a href="#summary">Summary</a></li><li class="toc-h4"><a href="#summary-1">Summary</a></li><li class="toc-h4"><a href="#remaining-work">Remaining Work</a></li><li class="toc-h4"><a href="#sources">Sources</a></li></ul></nav>
+
+<details class="work-toc-inline"><summary>Contents</summary><ul><li class="toc-h3"><a href="#overview">Overview</a></li><li class="toc-h4"><a href="#goal">Goal</a></li><li class="toc-h4"><a href="#results">Results</a></li><li class="toc-h4"><a href="#constraints">Constraints</a></li><li class="toc-h4"><a href="#existence-probability">Existence Probability</a></li><li class="toc-h3"><a href="#design">Design</a></li><li class="toc-h4"><a href="#hardware">Hardware</a></li><li class="toc-h4"><a href="#system-flow">System Flow</a></li><li class="toc-h4"><a href="#coordinate-transform">Coordinate Transform</a></li><li class="toc-h4"><a href="#probabilistic-memory">Probabilistic Memory</a></li><li class="toc-h3"><a href="#issues">Issues</a></li><li class="toc-h4"><a href="#issue-log">Issue Log</a></li><li class="toc-h4"><a href="#slam-map">SLAM Map</a></li><li class="toc-h4"><a href="#map-split">Map Split</a></li><li class="toc-h4"><a href="#aisle-mover">Aisle Mover</a></li><li class="toc-h4"><a href="#duplicate-objects">Duplicate Objects</a></li><li class="toc-h4"><a href="#memory">Memory</a></li><li class="toc-h3"><a href="#experiments">Experiments</a></li><li class="toc-h4"><a href="#before-and-after">Before and After</a></li><li class="toc-h4"><a href="#november-28-run">November 28 Run</a></li><li class="toc-h4"><a href="#december-2-run">December 2 Run</a></li><li class="toc-h4"><a href="#limitations">Limitations</a></li><li class="toc-h3"><a href="#summary">Summary</a></li><li class="toc-h4"><a href="#summary-1">Summary</a></li><li class="toc-h4"><a href="#remaining-work">Remaining Work</a></li><li class="toc-h4"><a href="#sources">Sources</a></li></ul></details>
+
 <div class="en-body" lang="en">
+
+<div class="work-post">
 
 ### Overview
 
@@ -75,12 +81,12 @@ From left: exploded view, before the columns, after the columns.
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig2-system-v2-en.png|End-to-end system flow diagram for the autonomous object-memory robot]]
+![[ad-fig2-system-motion-en.webp|Animated system flow from patrol and memory, voice query, candidate ranking, movement, and re-check through a retry loop to finding report]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig2-system-v2-en-dark.png|End-to-end system flow diagram for the autonomous object-memory robot]]
+![[ad-fig2-system-motion-en-dark.webp|Animated system flow from patrol and memory, voice query, candidate ranking, movement, and re-check through a retry loop to finding report]]
 
 </div>
 </div>
@@ -108,12 +114,12 @@ Solid boxes are modules we implemented; dashed boxes are existing models and too
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig-coord-en.png|Coordinate transform from detected pixel coordinates through camera and robot frames to map coordinates]]
+![[ad-fig-coord-motion-en.webp|Animated coordinate transform from pixel coordinates u, v and depth Z through camera intrinsics inverse, mounting pose B, and robot pose A to map coordinates]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig-coord-en-dark.png|Coordinate transform from detected pixel coordinates through camera and robot frames to map coordinates]]
+![[ad-fig-coord-motion-en-dark.webp|Animated coordinate transform from pixel coordinates u, v and depth Z through camera intrinsics inverse, mounting pose B, and robot pose A to map coordinates]]
 
 </div>
 </div>
@@ -327,6 +333,8 @@ Memory map during autonomous patrol on December 2. The original 10x video at 4x 
 - A. Radford et al., "Robust speech recognition via large-scale weak supervision," in Proc. ICML, 2023.
 - Intelligent Robotics lecture notes, University of Seoul, fall 2026.
 - J. M. Correia Marques, A. Zhai, S. Wang, and K. Hauser, "On the overconfidence problem in semantic 3D mapping," in Proc. ICRA, 2024.
+
+</div>
 
 </div>
 

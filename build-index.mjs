@@ -341,7 +341,7 @@ function expandThemeFigures(mdBody) {
   return mdBody.replace(/!\[\[([^\]|#]+?)([|#][^\]]*)?\]\]/g, (full, target, suffix = "") => {
     const trimmed = target.trim();
     const ext = path.extname(trimmed);
-    if (!/\.(png|jpe?g|webp|svg|avif)$/i.test(ext)) return full;
+    if (!/\.(png|jpe?g|gif|webp|svg|avif)$/i.test(ext)) return full;
     const base = path.basename(trimmed, ext);
     if (/-dark$/i.test(base)) return full;
     const darkActual = imgFilesLower.get(`${base}-dark${ext}`.toLowerCase());
@@ -363,6 +363,48 @@ function expandThemeFigures(mdBody) {
       "</div>",
     ].join("\n");
   });
+}
+
+function slugifyHeading(text) {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\s_-]+/gu, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+function buildWorkToc(mdBody, en) {
+  const lines = mdBody.split(/\r?\n/);
+  const items = [];
+  const seen = new Map();
+  let inCode = false;
+  for (const line of lines) {
+    if (/^\s*```/.test(line) || /^\s*~~~/.test(line)) {
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) continue;
+    const m = line.match(/^(#{3,4})\s+(.+?)\s*$/);
+    if (!m) continue;
+    const level = m[1].length;
+    const label = plain(m[2]);
+    if (!label) continue;
+    const base = slugifyHeading(label);
+    if (!base) continue;
+    const count = seen.get(base) || 0;
+    seen.set(base, count + 1);
+    const id = count === 0 ? base : `${base}-${count}`;
+    items.push({ level, label, id });
+  }
+  if (items.length < 2) return { side: "", inline: "" };
+  const title = en ? "Contents" : "목차";
+  const listHtml = items
+    .map((it) => `<li class="toc-h${it.level}"><a href="#${escHtml(encodeURI(it.id))}">${escHtml(it.label)}</a></li>`)
+    .join("");
+  const side = `<nav class="work-toc" aria-label="${title}"><div class="work-toc-title">${title}</div><ul>${listHtml}</ul></nav>`;
+  const inline = `<details class="work-toc-inline"><summary>${title}</summary><ul>${listHtml}</ul></details>`;
+  return { side, inline };
 }
 
 function buildHomeNoticeBlock(content) {
@@ -405,10 +447,15 @@ for (const file of allFiles) {
     ? `<div class="back-link back-link-row"><a href="${parentHref}">${escHtml(parentLabel)}</a>${nextAnchor}</div>`
     : back;
   const cleanBody = expandThemeFigures(body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD");
-  const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${cleanBody}\n\n</div>` : cleanBody;
+  const isWorkPost = section === "Work";
+  const workToc = isWorkPost ? buildWorkToc(cleanBody, en) : { side: "", inline: "" };
+  const workBody = isWorkPost ? `<div class="work-post">\n\n${cleanBody}\n\n</div>` : cleanBody;
+  const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${workBody}\n\n</div>` : workBody;
   const notice = en ? enNoticeBlock : koNoticeBlock;
   const parts = [toggle];
   if (notice) parts.push(notice);
+  if (workToc.side) parts.push(workToc.side);
+  if (workToc.inline) parts.push(workToc.inline);
   if (prevLink) parts.push(prevLink);
   parts.push(wrappedBody);
   parts.push(bottomNav);
