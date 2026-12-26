@@ -293,21 +293,12 @@ article {
     text-align: center;
   }
 
-  // 미디어 위아래 여백과 figcaption 스타일 (본문 일반 문단 오인 방지)
+  // 미디어 위아래 여백 (본문 일반 문단을 캡션으로 오인하지 않도록 분리)
   p:has(> img),
   p:has(> video),
   p:has(> iframe),
   p:has(> picture) {
     margin: 1.75rem 0 0.75rem;
-  }
-
-  figcaption {
-    margin: 0 0 1.75rem;
-    font-size: 0.8125rem;
-    line-height: 1.55;
-    color: var(--gray);
-    text-align: center;
-    word-break: keep-all;
   }
 
   // 다크/라이트 모드별 전용 다이어그램 전환

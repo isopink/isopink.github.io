@@ -33,12 +33,12 @@ TurtleBot3 플레이트 3층 구조다. 센서 높이를 먼저 정하고 나머
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig2-system.png|자율주행 물체 기억 로봇 시스템 흐름도]]
+![[ad-fig2-system-v2.png|자율주행 물체 기억 로봇 시스템 흐름도]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig2-system-dark.png|자율주행 물체 기억 로봇 시스템 흐름도]]
+![[ad-fig2-system-v2-dark.png|자율주행 물체 기억 로봇 시스템 흐름도]]
 
 </div>
 </div>

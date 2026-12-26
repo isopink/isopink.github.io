@@ -35,12 +35,12 @@ From left: exploded view, before the columns, after the columns.
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig2-system-en.png|End-to-end system flow diagram for the autonomous object-memory robot]]
+![[ad-fig2-system-v2-en.png|End-to-end system flow diagram for the autonomous object-memory robot]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig2-system-en-dark.png|End-to-end system flow diagram for the autonomous object-memory robot]]
+![[ad-fig2-system-v2-en-dark.png|End-to-end system flow diagram for the autonomous object-memory robot]]
 
 </div>
 </div>
