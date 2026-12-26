@@ -10,9 +10,9 @@ Under construction.
 
 </div></div>
 
-<nav class="work-toc" aria-label="Contents"><div class="work-toc-title">Contents</div><ul><li class="toc-h3"><a href="#overview">Overview</a></li><li class="toc-h4"><a href="#goal">Goal</a></li><li class="toc-h4"><a href="#results">Results</a></li><li class="toc-h4"><a href="#constraints">Constraints</a></li><li class="toc-h4"><a href="#existence-probability">Existence Probability</a></li><li class="toc-h3"><a href="#design">Design</a></li><li class="toc-h4"><a href="#hardware">Hardware</a></li><li class="toc-h4"><a href="#system-flow">System Flow</a></li><li class="toc-h4"><a href="#coordinate-transform">Coordinate Transform</a></li><li class="toc-h4"><a href="#probabilistic-memory">Probabilistic Memory</a></li><li class="toc-h3"><a href="#issues">Issues</a></li><li class="toc-h4"><a href="#issue-log">Issue Log</a></li><li class="toc-h4"><a href="#slam-map">SLAM Map</a></li><li class="toc-h4"><a href="#map-split">Map Split</a></li><li class="toc-h4"><a href="#aisle-mover">Aisle Mover</a></li><li class="toc-h4"><a href="#duplicate-objects">Duplicate Objects</a></li><li class="toc-h4"><a href="#memory">Memory</a></li><li class="toc-h3"><a href="#experiments">Experiments</a></li><li class="toc-h4"><a href="#before-and-after">Before and After</a></li><li class="toc-h4"><a href="#november-28-run">November 28 Run</a></li><li class="toc-h4"><a href="#december-2-run">December 2 Run</a></li><li class="toc-h4"><a href="#limitations">Limitations</a></li><li class="toc-h3"><a href="#summary">Summary</a></li><li class="toc-h4"><a href="#summary-1">Summary</a></li><li class="toc-h4"><a href="#remaining-work">Remaining Work</a></li><li class="toc-h4"><a href="#sources">Sources</a></li></ul></nav>
+<nav class="work-toc" aria-label="Contents"><div class="work-toc-title">Contents</div><ul><li class="toc-h3"><a href="#overview">Overview</a></li><li class="toc-h4"><a href="#goal">Goal</a></li><li class="toc-h4"><a href="#results">Results</a></li><li class="toc-h4"><a href="#constraints">Constraints</a></li><li class="toc-h4"><a href="#existence-probability">Existence Probability</a></li><li class="toc-h3"><a href="#design">Design</a></li><li class="toc-h4"><a href="#hardware">Hardware</a></li><li class="toc-h4"><a href="#system-flow">System Flow</a></li><li class="toc-h4"><a href="#recognition-model">Recognition Model</a></li><li class="toc-h4"><a href="#coordinate-transform">Coordinate Transform</a></li><li class="toc-h4"><a href="#probabilistic-memory">Probabilistic Memory</a></li><li class="toc-h4"><a href="#graph-slam-and-particle-filter">Graph SLAM and Particle Filter</a></li><li class="toc-h3"><a href="#issues">Issues</a></li><li class="toc-h4"><a href="#issue-log">Issue Log</a></li><li class="toc-h4"><a href="#slam-map">SLAM Map</a></li><li class="toc-h4"><a href="#map-split">Map Split</a></li><li class="toc-h4"><a href="#aisle-mover">Aisle Mover</a></li><li class="toc-h4"><a href="#duplicate-objects">Duplicate Objects</a></li><li class="toc-h4"><a href="#memory">Memory</a></li><li class="toc-h3"><a href="#experiments">Experiments</a></li><li class="toc-h4"><a href="#before-and-after">Before and After</a></li><li class="toc-h4"><a href="#november-28-run">November 28 Run</a></li><li class="toc-h4"><a href="#december-2-run">December 2 Run</a></li><li class="toc-h4"><a href="#limitations">Limitations</a></li><li class="toc-h3"><a href="#summary">Summary</a></li><li class="toc-h4"><a href="#summary-1">Summary</a></li><li class="toc-h4"><a href="#remaining-work">Remaining Work</a></li><li class="toc-h4"><a href="#sources">Sources</a></li></ul></nav>
 
-<details class="work-toc-inline"><summary>Contents</summary><ul><li class="toc-h3"><a href="#overview">Overview</a></li><li class="toc-h4"><a href="#goal">Goal</a></li><li class="toc-h4"><a href="#results">Results</a></li><li class="toc-h4"><a href="#constraints">Constraints</a></li><li class="toc-h4"><a href="#existence-probability">Existence Probability</a></li><li class="toc-h3"><a href="#design">Design</a></li><li class="toc-h4"><a href="#hardware">Hardware</a></li><li class="toc-h4"><a href="#system-flow">System Flow</a></li><li class="toc-h4"><a href="#coordinate-transform">Coordinate Transform</a></li><li class="toc-h4"><a href="#probabilistic-memory">Probabilistic Memory</a></li><li class="toc-h3"><a href="#issues">Issues</a></li><li class="toc-h4"><a href="#issue-log">Issue Log</a></li><li class="toc-h4"><a href="#slam-map">SLAM Map</a></li><li class="toc-h4"><a href="#map-split">Map Split</a></li><li class="toc-h4"><a href="#aisle-mover">Aisle Mover</a></li><li class="toc-h4"><a href="#duplicate-objects">Duplicate Objects</a></li><li class="toc-h4"><a href="#memory">Memory</a></li><li class="toc-h3"><a href="#experiments">Experiments</a></li><li class="toc-h4"><a href="#before-and-after">Before and After</a></li><li class="toc-h4"><a href="#november-28-run">November 28 Run</a></li><li class="toc-h4"><a href="#december-2-run">December 2 Run</a></li><li class="toc-h4"><a href="#limitations">Limitations</a></li><li class="toc-h3"><a href="#summary">Summary</a></li><li class="toc-h4"><a href="#summary-1">Summary</a></li><li class="toc-h4"><a href="#remaining-work">Remaining Work</a></li><li class="toc-h4"><a href="#sources">Sources</a></li></ul></details>
+<details class="work-toc-inline"><summary>Contents</summary><ul><li class="toc-h3"><a href="#overview">Overview</a></li><li class="toc-h4"><a href="#goal">Goal</a></li><li class="toc-h4"><a href="#results">Results</a></li><li class="toc-h4"><a href="#constraints">Constraints</a></li><li class="toc-h4"><a href="#existence-probability">Existence Probability</a></li><li class="toc-h3"><a href="#design">Design</a></li><li class="toc-h4"><a href="#hardware">Hardware</a></li><li class="toc-h4"><a href="#system-flow">System Flow</a></li><li class="toc-h4"><a href="#recognition-model">Recognition Model</a></li><li class="toc-h4"><a href="#coordinate-transform">Coordinate Transform</a></li><li class="toc-h4"><a href="#probabilistic-memory">Probabilistic Memory</a></li><li class="toc-h4"><a href="#graph-slam-and-particle-filter">Graph SLAM and Particle Filter</a></li><li class="toc-h3"><a href="#issues">Issues</a></li><li class="toc-h4"><a href="#issue-log">Issue Log</a></li><li class="toc-h4"><a href="#slam-map">SLAM Map</a></li><li class="toc-h4"><a href="#map-split">Map Split</a></li><li class="toc-h4"><a href="#aisle-mover">Aisle Mover</a></li><li class="toc-h4"><a href="#duplicate-objects">Duplicate Objects</a></li><li class="toc-h4"><a href="#memory">Memory</a></li><li class="toc-h3"><a href="#experiments">Experiments</a></li><li class="toc-h4"><a href="#before-and-after">Before and After</a></li><li class="toc-h4"><a href="#november-28-run">November 28 Run</a></li><li class="toc-h4"><a href="#december-2-run">December 2 Run</a></li><li class="toc-h4"><a href="#limitations">Limitations</a></li><li class="toc-h3"><a href="#summary">Summary</a></li><li class="toc-h4"><a href="#summary-1">Summary</a></li><li class="toc-h4"><a href="#remaining-work">Remaining Work</a></li><li class="toc-h4"><a href="#sources">Sources</a></li></ul></details>
 
 <div class="en-body" lang="en">
 
@@ -109,6 +109,16 @@ Solid boxes are modules we implemented; dashed boxes are existing models and too
 | Other | PyTorch, NumPy, OpenCV |
 | Implemented in-house | Probabilistic memory, aisle map, autonomous patrol, aisle mover |
 
+#### Recognition Model
+
+Object detection uses NanoOWL, a ViT-based open-vocabulary detector with an OWL-ViT B/32 backbone optimized with TensorRT on Jetson Xavier NX. The image is split into fixed-size patch tokens, encoded with a Vision Transformer, and matched against text prompt embeddings to predict bounding boxes. Because classes are not fixed in advance, banana was added in the December 2 test without retraining.
+
+Each detected region is encoded into a 512-dimensional vector with OpenCLIP ViT-B-32 and stored in memory. On a voice question, visit priority multiplies the cosine similarity between the query text vector $q$ and the stored feature vector $f_k$ by the existence probability $p_k$.
+
+$$\text{score}_k = \frac{q \cdot f_k}{\|q\|\|f_k\|} \cdot p_k$$
+
+Recognition and feature extraction take 130 ms on average and 158 ms maximum.
+
 #### Coordinate Transform
 
 <div class="theme-figure">
@@ -134,21 +144,48 @@ Pixel coordinates u, v of the detection box and depth Z become one point in map 
 
 | Item | Stored value | Update |
 | --- | --- | --- |
-| What | CLIP image feature, 512-dimensional vector | Compared with the question text feature |
-| Where | Position μ, uncertainty Σ | Kalman filter at each observation; Σ shrinks with repeated observation |
-| How sure | Existence probability p, stored as log-odds | Bayes filter. Observed +2.08, in view but missed −1.50 |
+| What | CLIP image feature, 512-dimensional vector | Cosine similarity against the query text feature |
+| Where | Position $\mu$, uncertainty $\Sigma$ | Kalman filter at each observation; $\Sigma$ shrinks with repeated observation |
+| How sure | Existence probability $p$, stored as log-odds | Binary Bayes filter. Observed +2.08, in view but missed −1.50 |
 
-The update values come from the detector model.
+Position estimation uses the Kalman filter update for a stationary object. With the state transition matrix set to the identity, each new observation $z_t$ with measurement noise covariance $Q_t$ computes the Kalman gain $K_t$ to update the mean and covariance.
 
-- Detection probability 0.8 when present, 0.1 when absent.
-- Observed: ln 0.8/0.1 = +2.08.
-- In view but missed: ln 0.2/0.9 = −1.50.
+$$K_t = \Sigma_{t-1}(\Sigma_{t-1} + Q_t)^{-1}$$
+
+$$\mu_t = \mu_{t-1} + K_t(z_t - \mu_{t-1}), \qquad \Sigma_t = (I - K_t)\Sigma_{t-1}$$
+
+The initial version treated all 5 frames per second as independent observations, causing filter overconfidence with position standard deviation dropping to 3 mm. Switching to one update per 20 cm of robot motion, a 3 cm standard deviation floor, and observation noise of 0.06 rad bearing and 0.05 m range reduced duplicate memories for 2 bananas from 4 to 2.
+
+Existence probability $p$ is updated with a binary Bayes filter in log-odds form $l_t = \ln \frac{p_t}{1 - p_t}$.
+
+$$l_t = l_{t-1} + \ln \frac{P(z_t \mid m)}{P(z_t \mid \neg m)}, \qquad p_t = \frac{1}{1 + e^{-l_t}}$$
+
+The detector model assumes detection probability 0.8 when present and false-positive probability 0.1 when absent.
+
+- Observed update: $\ln \frac{0.8}{0.1} = +2.08$.
+- In view but missed update: $\ln \frac{0.2}{0.9} = -1.50$.
 
 Locations not observed recently drop in rank even with high similarity. Fewer visits to the former location of a moved object.
 
 ![[ad-fig3-memory.jpg|Depth camera detections on the left and November 28 memory map with aisle mover path on the right]]
 
 Left: depth camera detections. Right: memory map from the November 28 run. Each point shows existence probability p; the orange line is the aisle mover path.
+
+#### Graph SLAM and Particle Filter
+
+Offline mapping uses Cartographer, a 2D Graph SLAM system. The front end matches consecutive LiDAR scans into local submaps to form trajectory nodes, while the back end minimizes nonlinear least-squares pose-graph error over loop-closure constraints to correct accumulated drift.
+
+$$x^* = \arg\min_{x} \sum_{(i,j) \in \mathcal{C}} e_{ij}(x_i, x_j)^{\top} \Omega_{ij} e_{ij}(x_i, x_j)$$
+
+Here $x_i$ and $x_j$ are trajectory node poses, $\mathcal{C}$ is the set of constraint pairs, $e_{ij}$ is the registration error, and $\Omega_{ij}$ is the information matrix.
+
+Online localization uses AMCL, a particle filter over the known map $m$. The posterior over robot pose $x_t$ is approximated by $M$ weighted particles $\{x_t^{[i]}, w_t^{[i]}\}_{i=1}^{M}$.
+
+1. **Prediction**: Propagate each particle with the motion model $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$ given odometry $u_t$.
+2. **Weight update**: Score each particle by scan-to-map likelihood $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$ using the current LiDAR scan $z_t$.
+3. **Resampling**: Draw particles in proportion to their importance weights.
+
+After complete localization loss, MCL relocalization redistributes particles across the full map to recover pose in 9 seconds per run.
 
 ### Issues
 

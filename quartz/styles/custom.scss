@@ -276,6 +276,14 @@ article {
     overflow-x: auto;
   }
 
+  .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.4rem 0;
+    margin: 1.35rem 0;
+  }
+
   // 유튜브 등 영상 임베드는 모바일에서도 16:9 비율 유지
   iframe.youtube,
   iframe[src*="youtube"],

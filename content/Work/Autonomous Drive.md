@@ -10,9 +10,9 @@ date: 2026-12-12
 
 </div></div>
 
-<nav class="work-toc" aria-label="목차"><div class="work-toc-title">목차</div><ul><li class="toc-h3"><a href="#%EA%B0%9C%EC%9A%94">개요</a></li><li class="toc-h4"><a href="#%EB%AA%A9%ED%91%9C">목표</a></li><li class="toc-h4"><a href="#%EA%B2%B0%EA%B3%BC-%EC%9A%94%EC%95%BD">결과 요약</a></li><li class="toc-h4"><a href="#%EC%A0%9C%EC%95%BD">제약</a></li><li class="toc-h4"><a href="#%EC%A1%B4%EC%9E%AC-%ED%99%95%EB%A5%A0">존재 확률</a></li><li class="toc-h3"><a href="#%EC%84%A4%EA%B3%84">설계</a></li><li class="toc-h4"><a href="#%ED%95%98%EB%93%9C%EC%9B%A8%EC%96%B4">하드웨어</a></li><li class="toc-h4"><a href="#%EC%8B%9C%EC%8A%A4%ED%85%9C-%ED%9D%90%EB%A6%84">시스템 흐름</a></li><li class="toc-h4"><a href="#%EC%A2%8C%ED%91%9C-%EB%B3%80%ED%99%98">좌표 변환</a></li><li class="toc-h4"><a href="#%ED%99%95%EB%A5%A0-%EA%B8%B0%EC%96%B5">확률 기억</a></li><li class="toc-h3"><a href="#%EB%AC%B8%EC%A0%9C">문제</a></li><li class="toc-h4"><a href="#%EB%AC%B8%EC%A0%9C-%EA%B8%B0%EB%A1%9D">문제 기록</a></li><li class="toc-h4"><a href="#slam-%EC%A7%80%EB%8F%84">SLAM 지도</a></li><li class="toc-h4"><a href="#%EC%A7%80%EB%8F%84-%EB%B6%84%EB%A6%AC">지도 분리</a></li><li class="toc-h4"><a href="#%ED%86%B5%EB%A1%9C-%EC%9D%B4%EB%8F%99%EA%B8%B0">통로 이동기</a></li><li class="toc-h4"><a href="#%EB%AC%BC%EC%B2%B4-%EC%A4%91%EB%B3%B5-%EC%A0%80%EC%9E%A5">물체 중복 저장</a></li><li class="toc-h4"><a href="#%EB%A9%94%EB%AA%A8%EB%A6%AC">메모리</a></li><li class="toc-h3"><a href="#%EC%8B%A4%ED%97%98">실험</a></li><li class="toc-h4"><a href="#%EC%88%98%EC%A0%95-%EC%A0%84%ED%9B%84-%EB%B9%84%EA%B5%90">수정 전후 비교</a></li><li class="toc-h4"><a href="#11%EC%9B%94-28%EC%9D%BC-%EC%A3%BC%ED%96%89">11월 28일 주행</a></li><li class="toc-h4"><a href="#12%EC%9B%94-2%EC%9D%BC-%EC%A3%BC%ED%96%89">12월 2일 주행</a></li><li class="toc-h4"><a href="#%ED%95%9C%EA%B3%84">한계</a></li><li class="toc-h3"><a href="#%EC%A0%95%EB%A6%AC">정리</a></li><li class="toc-h4"><a href="#%EC%A0%95%EB%A6%AC-1">정리</a></li><li class="toc-h4"><a href="#%EB%82%A8%EC%9D%80-%EA%B3%BC%EC%A0%9C">남은 과제</a></li><li class="toc-h4"><a href="#%EC%B6%9C%EC%B2%98">출처</a></li></ul></nav>
+<nav class="work-toc" aria-label="목차"><div class="work-toc-title">목차</div><ul><li class="toc-h3"><a href="#%EA%B0%9C%EC%9A%94">개요</a></li><li class="toc-h4"><a href="#%EB%AA%A9%ED%91%9C">목표</a></li><li class="toc-h4"><a href="#%EA%B2%B0%EA%B3%BC-%EC%9A%94%EC%95%BD">결과 요약</a></li><li class="toc-h4"><a href="#%EC%A0%9C%EC%95%BD">제약</a></li><li class="toc-h4"><a href="#%EC%A1%B4%EC%9E%AC-%ED%99%95%EB%A5%A0">존재 확률</a></li><li class="toc-h3"><a href="#%EC%84%A4%EA%B3%84">설계</a></li><li class="toc-h4"><a href="#%ED%95%98%EB%93%9C%EC%9B%A8%EC%96%B4">하드웨어</a></li><li class="toc-h4"><a href="#%EC%8B%9C%EC%8A%A4%ED%85%9C-%ED%9D%90%EB%A6%84">시스템 흐름</a></li><li class="toc-h4"><a href="#%EC%9D%B8%EC%8B%9D-%EB%AA%A8%EB%8D%B8">인식 모델</a></li><li class="toc-h4"><a href="#%EC%A2%8C%ED%91%9C-%EB%B3%80%ED%99%98">좌표 변환</a></li><li class="toc-h4"><a href="#%ED%99%95%EB%A5%A0-%EA%B8%B0%EC%96%B5">확률 기억</a></li><li class="toc-h4"><a href="#slam%EA%B3%BC-%ED%8C%8C%ED%8B%B0%ED%81%B4-%ED%95%84%ED%84%B0">SLAM과 파티클 필터</a></li><li class="toc-h3"><a href="#%EB%AC%B8%EC%A0%9C">문제</a></li><li class="toc-h4"><a href="#%EB%AC%B8%EC%A0%9C-%EA%B8%B0%EB%A1%9D">문제 기록</a></li><li class="toc-h4"><a href="#slam-%EC%A7%80%EB%8F%84">SLAM 지도</a></li><li class="toc-h4"><a href="#%EC%A7%80%EB%8F%84-%EB%B6%84%EB%A6%AC">지도 분리</a></li><li class="toc-h4"><a href="#%ED%86%B5%EB%A1%9C-%EC%9D%B4%EB%8F%99%EA%B8%B0">통로 이동기</a></li><li class="toc-h4"><a href="#%EB%AC%BC%EC%B2%B4-%EC%A4%91%EB%B3%B5-%EC%A0%80%EC%9E%A5">물체 중복 저장</a></li><li class="toc-h4"><a href="#%EB%A9%94%EB%AA%A8%EB%A6%AC">메모리</a></li><li class="toc-h3"><a href="#%EC%8B%A4%ED%97%98">실험</a></li><li class="toc-h4"><a href="#%EC%88%98%EC%A0%95-%EC%A0%84%ED%9B%84-%EB%B9%84%EA%B5%90">수정 전후 비교</a></li><li class="toc-h4"><a href="#11%EC%9B%94-28%EC%9D%BC-%EC%A3%BC%ED%96%89">11월 28일 주행</a></li><li class="toc-h4"><a href="#12%EC%9B%94-2%EC%9D%BC-%EC%A3%BC%ED%96%89">12월 2일 주행</a></li><li class="toc-h4"><a href="#%ED%95%9C%EA%B3%84">한계</a></li><li class="toc-h3"><a href="#%EC%A0%95%EB%A6%AC">정리</a></li><li class="toc-h4"><a href="#%EC%A0%95%EB%A6%AC-1">정리</a></li><li class="toc-h4"><a href="#%EB%82%A8%EC%9D%80-%EA%B3%BC%EC%A0%9C">남은 과제</a></li><li class="toc-h4"><a href="#%EC%B6%9C%EC%B2%98">출처</a></li></ul></nav>
 
-<details class="work-toc-inline"><summary>목차</summary><ul><li class="toc-h3"><a href="#%EA%B0%9C%EC%9A%94">개요</a></li><li class="toc-h4"><a href="#%EB%AA%A9%ED%91%9C">목표</a></li><li class="toc-h4"><a href="#%EA%B2%B0%EA%B3%BC-%EC%9A%94%EC%95%BD">결과 요약</a></li><li class="toc-h4"><a href="#%EC%A0%9C%EC%95%BD">제약</a></li><li class="toc-h4"><a href="#%EC%A1%B4%EC%9E%AC-%ED%99%95%EB%A5%A0">존재 확률</a></li><li class="toc-h3"><a href="#%EC%84%A4%EA%B3%84">설계</a></li><li class="toc-h4"><a href="#%ED%95%98%EB%93%9C%EC%9B%A8%EC%96%B4">하드웨어</a></li><li class="toc-h4"><a href="#%EC%8B%9C%EC%8A%A4%ED%85%9C-%ED%9D%90%EB%A6%84">시스템 흐름</a></li><li class="toc-h4"><a href="#%EC%A2%8C%ED%91%9C-%EB%B3%80%ED%99%98">좌표 변환</a></li><li class="toc-h4"><a href="#%ED%99%95%EB%A5%A0-%EA%B8%B0%EC%96%B5">확률 기억</a></li><li class="toc-h3"><a href="#%EB%AC%B8%EC%A0%9C">문제</a></li><li class="toc-h4"><a href="#%EB%AC%B8%EC%A0%9C-%EA%B8%B0%EB%A1%9D">문제 기록</a></li><li class="toc-h4"><a href="#slam-%EC%A7%80%EB%8F%84">SLAM 지도</a></li><li class="toc-h4"><a href="#%EC%A7%80%EB%8F%84-%EB%B6%84%EB%A6%AC">지도 분리</a></li><li class="toc-h4"><a href="#%ED%86%B5%EB%A1%9C-%EC%9D%B4%EB%8F%99%EA%B8%B0">통로 이동기</a></li><li class="toc-h4"><a href="#%EB%AC%BC%EC%B2%B4-%EC%A4%91%EB%B3%B5-%EC%A0%80%EC%9E%A5">물체 중복 저장</a></li><li class="toc-h4"><a href="#%EB%A9%94%EB%AA%A8%EB%A6%AC">메모리</a></li><li class="toc-h3"><a href="#%EC%8B%A4%ED%97%98">실험</a></li><li class="toc-h4"><a href="#%EC%88%98%EC%A0%95-%EC%A0%84%ED%9B%84-%EB%B9%84%EA%B5%90">수정 전후 비교</a></li><li class="toc-h4"><a href="#11%EC%9B%94-28%EC%9D%BC-%EC%A3%BC%ED%96%89">11월 28일 주행</a></li><li class="toc-h4"><a href="#12%EC%9B%94-2%EC%9D%BC-%EC%A3%BC%ED%96%89">12월 2일 주행</a></li><li class="toc-h4"><a href="#%ED%95%9C%EA%B3%84">한계</a></li><li class="toc-h3"><a href="#%EC%A0%95%EB%A6%AC">정리</a></li><li class="toc-h4"><a href="#%EC%A0%95%EB%A6%AC-1">정리</a></li><li class="toc-h4"><a href="#%EB%82%A8%EC%9D%80-%EA%B3%BC%EC%A0%9C">남은 과제</a></li><li class="toc-h4"><a href="#%EC%B6%9C%EC%B2%98">출처</a></li></ul></details>
+<details class="work-toc-inline"><summary>목차</summary><ul><li class="toc-h3"><a href="#%EA%B0%9C%EC%9A%94">개요</a></li><li class="toc-h4"><a href="#%EB%AA%A9%ED%91%9C">목표</a></li><li class="toc-h4"><a href="#%EA%B2%B0%EA%B3%BC-%EC%9A%94%EC%95%BD">결과 요약</a></li><li class="toc-h4"><a href="#%EC%A0%9C%EC%95%BD">제약</a></li><li class="toc-h4"><a href="#%EC%A1%B4%EC%9E%AC-%ED%99%95%EB%A5%A0">존재 확률</a></li><li class="toc-h3"><a href="#%EC%84%A4%EA%B3%84">설계</a></li><li class="toc-h4"><a href="#%ED%95%98%EB%93%9C%EC%9B%A8%EC%96%B4">하드웨어</a></li><li class="toc-h4"><a href="#%EC%8B%9C%EC%8A%A4%ED%85%9C-%ED%9D%90%EB%A6%84">시스템 흐름</a></li><li class="toc-h4"><a href="#%EC%9D%B8%EC%8B%9D-%EB%AA%A8%EB%8D%B8">인식 모델</a></li><li class="toc-h4"><a href="#%EC%A2%8C%ED%91%9C-%EB%B3%80%ED%99%98">좌표 변환</a></li><li class="toc-h4"><a href="#%ED%99%95%EB%A5%A0-%EA%B8%B0%EC%96%B5">확률 기억</a></li><li class="toc-h4"><a href="#slam%EA%B3%BC-%ED%8C%8C%ED%8B%B0%ED%81%B4-%ED%95%84%ED%84%B0">SLAM과 파티클 필터</a></li><li class="toc-h3"><a href="#%EB%AC%B8%EC%A0%9C">문제</a></li><li class="toc-h4"><a href="#%EB%AC%B8%EC%A0%9C-%EA%B8%B0%EB%A1%9D">문제 기록</a></li><li class="toc-h4"><a href="#slam-%EC%A7%80%EB%8F%84">SLAM 지도</a></li><li class="toc-h4"><a href="#%EC%A7%80%EB%8F%84-%EB%B6%84%EB%A6%AC">지도 분리</a></li><li class="toc-h4"><a href="#%ED%86%B5%EB%A1%9C-%EC%9D%B4%EB%8F%99%EA%B8%B0">통로 이동기</a></li><li class="toc-h4"><a href="#%EB%AC%BC%EC%B2%B4-%EC%A4%91%EB%B3%B5-%EC%A0%80%EC%9E%A5">물체 중복 저장</a></li><li class="toc-h4"><a href="#%EB%A9%94%EB%AA%A8%EB%A6%AC">메모리</a></li><li class="toc-h3"><a href="#%EC%8B%A4%ED%97%98">실험</a></li><li class="toc-h4"><a href="#%EC%88%98%EC%A0%95-%EC%A0%84%ED%9B%84-%EB%B9%84%EA%B5%90">수정 전후 비교</a></li><li class="toc-h4"><a href="#11%EC%9B%94-28%EC%9D%BC-%EC%A3%BC%ED%96%89">11월 28일 주행</a></li><li class="toc-h4"><a href="#12%EC%9B%94-2%EC%9D%BC-%EC%A3%BC%ED%96%89">12월 2일 주행</a></li><li class="toc-h4"><a href="#%ED%95%9C%EA%B3%84">한계</a></li><li class="toc-h3"><a href="#%EC%A0%95%EB%A6%AC">정리</a></li><li class="toc-h4"><a href="#%EC%A0%95%EB%A6%AC-1">정리</a></li><li class="toc-h4"><a href="#%EB%82%A8%EC%9D%80-%EA%B3%BC%EC%A0%9C">남은 과제</a></li><li class="toc-h4"><a href="#%EC%B6%9C%EC%B2%98">출처</a></li></ul></details>
 
 <div class="work-post">
 
@@ -107,6 +107,16 @@ TurtleBot3 플레이트 3층 구조다. 센서 높이를 먼저 정하고 나머
 | 기타 | PyTorch, NumPy, OpenCV |
 | 직접 구현 | 확률 기억, 통로 지도, 자율 순찰, 통로 이동기 |
 
+#### 인식 모델
+
+물체 검출에는 ViT 기반 오픈 보캐퓰러리 모델인 NanoOWL을 사용했다. OWL-ViT B/32 백본을 TensorRT로 최적화해 Jetson Xavier NX에서 구동했다. 이미지를 고정 크기 패치 토큰으로 분할해 Vision Transformer 인코더로 시각 특징을 추출하고, 텍스트 프롬프트 임베딩과의 유사도로 경계 상자를 예측한다. 사전 고정 클래스에 묶이지 않아 컵, 노트북에 이어 12월 2일 시험에서 바나나를 재학습 없이 추가했다.
+
+검출 영역은 OpenCLIP ViT-B-32로 512차원 특징 벡터로 변환해 기억에 저장한다. 음성 질의가 들어오면 질의 텍스트 벡터 $q$와 기억 특징 벡터 $f_k$의 코사인 유사도에 존재 확률 $p_k$를 곱해 방문 순위를 정한다.
+
+$$\text{score}_k = \frac{q \cdot f_k}{\|q\|\|f_k\|} \cdot p_k$$
+
+물체 검출과 특징 추출 소요 시간은 평균 130 ms, 최대 158 ms다.
+
 #### 좌표 변환
 
 <div class="theme-figure">
@@ -132,21 +142,48 @@ TurtleBot3 플레이트 3층 구조다. 센서 높이를 먼저 정하고 나머
 
 | 항목 | 저장하는 값 | 갱신 방법 |
 | --- | --- | --- |
-| 무엇 | CLIP 이미지 특징, 512차원 벡터 | 질문 텍스트 특징과 비교 |
-| 어디 | 위치 μ, 불확실성 Σ | 관측마다 칼만 필터로 통합, 반복 관측 시 Σ 감소 |
-| 얼마나 확신 | 존재 확률 p, 로그 오즈 저장 | 베이즈 필터. 관측 +2.08, 시야 안 미관측 −1.50 |
+| 무엇 | CLIP 이미지 특징, 512차원 벡터 | 질문 텍스트 특징과 코사인 유사도 비교 |
+| 어디 | 위치 $\mu$, 불확실성 $\Sigma$ | 칼만 필터로 관측 통합, 반복 관측 시 $\Sigma$ 감소 |
+| 얼마나 확신 | 존재 확률 $p$, 로그 오즈 저장 | 이진 베이즈 필터. 관측 +2.08, 시야 안 미관측 −1.50 |
 
-갱신값은 검출 모델 가정에서 나온다.
+위치 추정은 정지 물체를 가정한 칼만 필터 갱신식을 따른다. 상태 전이 행렬을 항등 행렬로 두고, 새 관측 위치 $z_t$와 관측 노이즈 공분산 $Q_t$가 들어올 때마다 칼만 이득 $K_t$를 계산해 평균과 공분산을 갱신한다.
 
-- 물체가 있을 때 검출 확률 0.8, 없을 때 검출 확률 0.1.
-- 관측: ln 0.8/0.1 = +2.08.
-- 시야 안 미관측: ln 0.2/0.9 = −1.50.
+$$K_t = \Sigma_{t-1}(\Sigma_{t-1} + Q_t)^{-1}$$
+
+$$\mu_t = \mu_{t-1} + K_t(z_t - \mu_{t-1}), \qquad \Sigma_t = (I - K_t)\Sigma_{t-1}$$
+
+초기 구현은 초당 5프레임을 모두 독립 관측으로 처리해 위치 표준편차가 3 mm까지 과소 추정되는 필터 과신이 발생했다. 이후 로봇 이동 20 cm당 1회 갱신, 위치 표준편차 하한 3 cm, 관측 오차 방향 0.06 rad과 거리 0.05 m로 조정해 바나나 2개의 중복 기억을 4개에서 2개로 줄였다.
+
+존재 확률 $p$는 로그 오즈 $l_t = \ln \frac{p_t}{1 - p_t}$ 형태의 이진 베이즈 필터로 갱신한다.
+
+$$l_t = l_{t-1} + \ln \frac{P(z_t \mid m)}{P(z_t \mid \neg m)}, \qquad p_t = \frac{1}{1 + e^{-l_t}}$$
+
+검출 모델 가정은 물체가 있을 때 검출 확률 0.8, 없을 때 오검출 확률 0.1이다.
+
+- 관측 시 갱신값: $\ln \frac{0.8}{0.1} = +2.08$.
+- 시야 안 미관측 시 갱신값: $\ln \frac{0.2}{0.9} = -1.50$.
 
 유사도가 높아도 최근 관측되지 않은 위치는 순위가 내려간다. 옮겨진 물체의 이전 위치를 먼저 방문하는 경우가 줄어든다.
 
 ![[ad-fig3-memory.jpg|왼쪽 깊이 카메라 검출 화면 오른쪽 11월 28일 주행 기억 지도와 통로 이동기 경로]]
 
 왼쪽은 깊이 카메라 검출 화면, 오른쪽은 11월 28일 주행의 기억 지도. 점마다 존재 확률 p, 주황 선은 통로 이동기 경로다.
+
+#### SLAM과 파티클 필터
+
+사전 지도 작성에는 2D Graph SLAM인 Cartographer를 사용했다. 프론트엔드는 연속 LiDAR 스캔을 로컬 서브맵에 정합해 궤적 노드를 만들고, 백엔드는 루프 클로저 제약을 포함한 포즈 그래프의 비선형 최소제곱 오차를 최소화해 누적 드리프트를 보정한다.
+
+$$x^* = \arg\min_{x} \sum_{(i,j) \in \mathcal{C}} e_{ij}(x_i, x_j)^{\top} \Omega_{ij} e_{ij}(x_i, x_j)$$
+
+여기서 $x_i$, $x_j$는 궤적 노드 자세, $\mathcal{C}$는 제약 쌍 집합, $e_{ij}$는 정합 오차, $\Omega_{ij}$는 정보 행렬이다.
+
+주행 중 자기 위치 추정에는 파티클 필터 기반 AMCL을 사용했다. 지도 $m$ 위에서 로봇 자세 $x_t$의 사후 분포를 $M$개 가중 파티클 $\{x_t^{[i]}, w_t^{[i]}\}_{i=1}^{M}$로 근사한다.
+
+1. **예측**: 오도메트리 입력 $u_t$에 따라 각 파티클을 모션 모델 $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$로 전파한다.
+2. **가중치 갱신**: 현재 LiDAR 스캔 $z_t$와 원본 지도의 정합 우도로 $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$를 계산한다.
+3. **리샘플링**: 가중치에 비례해 파티클을 재표집한다.
+
+위치를 완전히 상실하면 지도 전체에 파티클을 균등 재분포시켜 복구하는 MCL 기반 재위치 기능을 수행하며, 1회 소요 시간은 9초다.
 
 ### 문제
 
