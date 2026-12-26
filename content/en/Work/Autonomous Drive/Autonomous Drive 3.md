@@ -37,14 +37,14 @@ The initial map had walls overlapping at several angles; start-point error after
 | Beam count varies per scan | SLAM discards over 60% of scans | Fix beam count at 240 |
 | Manual turns overshoot | Turn overshoot | Use only 4 commands: straight, left 90°, right 90°, stop |
 
-![[ad-slam.gif]]
+![[ad-slam.gif|Mapping run after fixes at 4x speed]]
 
 Mapping run after the fixes, 4x speed.
 
 - Start-point error: 8.8 m → 0.14 m
 - Map extent: 14.6 × 15.5 m → 13.9 × 7.8 m, duplicate walls removed
 
-![[ad-fig4-slam.png]]
+![[ad-fig4-slam.png|Initial SLAM map on the left and fixed map on the right]]
 
 Left: initial map. Right: map after the fixes.
 
@@ -60,7 +60,7 @@ Left: initial map. Right: map after the fixes.
 | Position error | 1.8 m | 3 cm, heading 2° |
 | Scan match rate | 38% | 86% |
 
-![[ad-fig5-maps.png]]
+![[ad-fig5-maps.png|Original map for localization on the left and aisle map for planning on the right]]
 
 Left: original map for localization. Right: aisle map for planning.
 
@@ -91,7 +91,7 @@ Each turn adds heading error, which accumulates with distance. Minimum turns mea
 
 - **Result**: 2 bananas on December 2, memories 4 → 2.
 
-![[ad-fig6-dup.png]]
+![[ad-fig6-dup.png|Duplicate memories before fix on November 28 showing split laptop on the left, and after fix on December 2 showing two bananas on the right]]
 
 Left: before, November 28, one laptop split into several memories. Right: after, December 2, two bananas as two memories.
 

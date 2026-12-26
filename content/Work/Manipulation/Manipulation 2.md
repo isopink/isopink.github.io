@@ -26,7 +26,7 @@ title: "Manipulation 2 : reBot B601-RS"
 | USB-CAN 어댑터 | UTC-T01, CANH와 CANL 연결, 종단 저항 120R |
 | 제어 PC | Windows 11 노트북 |
 
-![[ralph-rebot-wiring.jpg]]
+![[ralph-rebot-wiring.jpg|배선 중인 reBot B601-RS 로봇 팔과 제어 노트북 USB 허브 3D 출력 카메라 마운트]]
 
 배선 중인 reBot B601-RS. 왼쪽 USB 허브, 오른쪽 아래 제어 노트북. 테이블 위 보라색 부품은 3D 프린터로 출력한 카메라 마운트다.
 
@@ -67,7 +67,7 @@ ID 7을 0 rad에서 0.2 rad 단위로 14단계 이동했다.
 
 3.0 rad는 시험 상한이다. 기구 끝 도달 신호는 없었다.
 
-![[ralph-rebot-grip.jpg]]
+![[ralph-rebot-grip.jpg|손목 카메라 시점의 그리퍼 개방 범위, 왼쪽 0 rad 닫힘 오른쪽 3.0 rad 개방]]
 
 손목 카메라 시점. 왼쪽 0 rad 닫힘, 오른쪽 3.0 rad 개방.
 
@@ -108,7 +108,7 @@ ID 1~5에 같은 변위를 동시에 주고 원위치로 복귀시켰다. 3초 �
 - **조치**: 가동 범위 측정 중단. 토크 차단 시 팔 낙하 위험이 있어 자세 유지 해제와 재가동을 금지했다.
 - **원인 분석**: 당시 대시보드의 자동 정지 조건은 토크와 위치 오차뿐이었다. 온도는 감시 항목이 아니었다.
 
-![[ralph-rebot-j4-heat.jpg]]
+![[ralph-rebot-j4-heat.jpg|J4 모터 92도 과열 경고 화면과 토크 인가 상태]]
 
 과열 경고 화면. J4 모터 92 °C, 토크 인가 상태.
 
@@ -162,7 +162,7 @@ DM 기준으로는 ID 2와 3의 + 방향이 막혀 있어야 한다. RS에서는
 | 자세 표시 | URDF 정기구학으로 옆면과 윗면 자세 표시 |
 | 비상 정지 | Space 키 |
 
-![[ralph-rebot-desk.jpg]]
+![[ralph-rebot-desk.jpg|reBot B601-RS 제어 노트북과 작업 환경]]
 
 제어 노트북과 reBot 작업 환경.
 
@@ -170,7 +170,7 @@ Dream-1 실행 중 역기구학 계산에서 `SVD did not converge` 오류가 �
 
 #### 최종 시연
 
-![[ralph-rebot-final.gif]]
+![[ralph-rebot-final.gif|최종 시연 4배속 영상, 파란 블록 파지 실패]]
 
 최종 시연, 4배속.
 
@@ -182,12 +182,6 @@ Dream-1 실행 중 역기구학 계산에서 `SVD did not converge` 오류가 �
 1. 온도 경고와 자동 정지 연동 검증.
 2. 관절 1, 4, 5, 6 방향 확인, ID 6 점검.
 3. `dreamcli`가 Linux 전용이므로 WSL2 Ubuntu 22.04로 환경 이전 후 `dreamcli setup`부터 재진행.
-
-#### 비하인드
-
-![[ralph-rebot-ubuntu.jpg]]
-
-Codex 대회 중 몰래 Claude Code에 접속함.
 
 #### 출처
 

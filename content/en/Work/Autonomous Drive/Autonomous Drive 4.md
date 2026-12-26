@@ -41,7 +41,7 @@ Measured on the robot with the same method.
 
 Voice question during autonomous patrol. Patrol stopped; the robot drove to the banana and found it.
 
-![[ad-patrol.gif]]
+![[ad-patrol.gif|Memory map during autonomous patrol on December 2]]
 
 Memory map during autonomous patrol on December 2. The original 10x video at 4x speed.
 

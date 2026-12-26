@@ -28,7 +28,7 @@ Event day log, December 15. The arm used was a Seeed reBot B601-RS, not the SO-1
 | USB-CAN adapter | UTC-T01, CANH and CANL wired, 120R termination |
 | Control PC | Windows 11 laptop |
 
-![[ralph-rebot-wiring.jpg]]
+![[ralph-rebot-wiring.jpg|reBot B601-RS arm during wiring with USB hub, control laptop, and 3D-printed camera mounts]]
 
 reBot B601-RS during wiring. USB hub on the left, control laptop at bottom right. The purple parts on the table are 3D-printed camera mounts.
 
@@ -69,7 +69,7 @@ Moved ID 7 from 0 rad in 14 steps of 0.2 rad.
 
 3.0 rad is the test cap. No end-stop contact was detected.
 
-![[ralph-rebot-grip.jpg]]
+![[ralph-rebot-grip.jpg|Wrist camera view of gripper travel, 0 rad closed on the left and 3.0 rad open on the right]]
 
 Wrist camera view. Left: 0 rad, closed. Right: 3.0 rad, open.
 
@@ -110,7 +110,7 @@ No stop condition triggered in either test; position error stayed within 0.01 ra
 - **Action**: Range measurement stopped. Because cutting torque could drop the arm, releasing the hold and restarting were prohibited.
 - **Root cause**: The dashboard's automatic hold conditions at the time were torque and position error only. Temperature was not monitored.
 
-![[ralph-rebot-j4-heat.jpg]]
+![[ralph-rebot-j4-heat.jpg|Overheating warning screen showing J4 motor at 92 degrees Celsius with torque on]]
 
 Overheating warning screen. J4 motor at 92 °C, torque on.
 
@@ -164,7 +164,7 @@ Wrote `station.py`, a browser dashboard for manual control and Dream-1 execution
 | Pose view | Side and top views from URDF forward kinematics |
 | Emergency stop | Space key |
 
-![[ralph-rebot-desk.jpg]]
+![[ralph-rebot-desk.jpg|Control laptop and reBot B601-RS workspace]]
 
 Control laptop and reBot workspace.
 
@@ -172,7 +172,7 @@ During a Dream-1 run, the inverse kinematics step raised `SVD did not converge`.
 
 #### Final Demo
 
-![[ralph-rebot-final.gif]]
+![[ralph-rebot-final.gif|Final demo at 4x speed showing failed grasp of the blue block]]
 
 Final demo, 4× speed.
 
@@ -184,12 +184,6 @@ Final demo, 4× speed.
 1. Verify that temperature warnings trigger the automatic hold.
 2. Verify the directions of joints 1, 4, 5, and 6; inspect ID 6.
 3. `dreamcli` is Linux-only: move the environment to WSL2 Ubuntu 22.04 and restart from `dreamcli setup`.
-
-#### Behind the Scenes
-
-![[ralph-rebot-ubuntu.jpg]]
-
-Secretly logged into Claude Code during a Codex hackathon.
 
 #### References
 

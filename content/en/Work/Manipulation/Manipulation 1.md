@@ -15,7 +15,7 @@ Under construction.
 
 Participating in Ralphthon Physical Track 1, Zero Shot Robots, on December 15. The track controls physical robot arms with Dream Labs' Dream-1 model without task-specific training. This log covers hardware bring-up, calibration, WSL2 environment setup, and camera placement completed two days before the event.
 
-![[ralph-setup.jpg]]
+![[ralph-setup.jpg|SO-101 purple follower arm and black leader arm setup]]
 
 Purple arm: follower executing tasks. Black arm in front: leader operated by hand.
 
@@ -36,7 +36,7 @@ Only one arm appeared on initial connection. Cause: the second USB cable belonge
 
 Wrote `monitor.py` for live telemetry. Using `scservo_sdk` `GroupSyncRead`, it reads 8 bytes from address 56 to poll position 0 to 4095, speed, load, voltage, and temperature across all 12 joints at roughly 110 Hz. Two 640×480 camera feeds and joint states render in a single window.
 
-![[ralph-monitor.png]]
+![[ralph-monitor.png|Live telemetry window showing 12 SO-101 joint states and two camera feeds]]
 
 #### Calibration
 
@@ -46,11 +46,11 @@ Calibration records each joint's `homing_offset` along with its travel limits `r
 2. **Second attempt**: Ran `lerobot-calibrate` on both follower and leader, moving each joint through its full range manually. Calibration took about 1 minute per arm.
 3. **Verification**: Ran `lerobot-teleoperate` with `max_relative_target=10` and confirmed accurate tracking.
 
-![[ralph-teleop-2.gif]]
+![[ralph-teleop-2.gif|Follower arm moving into unintended poses after mismatched first calibration]]
 
 First attempt: mismatched leader travel ranges drive the follower into unintended poses.
 
-![[ralph-teleop.gif]]
+![[ralph-teleop.gif|Normal teleoperation tracking after full recalibration]]
 
 Teleoperation operating normally after full recalibration.
 
@@ -82,11 +82,11 @@ The wrist camera must meet two alignment constraints.
 
 When the jaws leave the frame, the model grasps beside the object or pushes it away. Adjusted the mount across several iterations until both constraints held.
 
-![[ralph-wrist.jpg]]
+![[ralph-wrist.jpg|Wrist camera view showing open gripper tips and target block]]
 
 Wrist camera view. The target block is visible beyond the open gripper jaws.
 
-![[ralph-table.jpg]]
+![[ralph-table.jpg|Overhead table camera view of the workspace]]
 
 Table camera view.
 

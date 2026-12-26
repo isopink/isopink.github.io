@@ -23,7 +23,7 @@ Under construction.
 
 - [[en/Work/Autonomous Drive/Autonomous Drive 4|Autonomous Drive 4 : Experiments]]
 
-- [[en/Work/Autonomous Drive/Autonomous Drive 5|Autonomous Drive 5 : Limits]]
+- [[en/Work/Autonomous Drive/Autonomous Drive 5|Autonomous Drive 5 : Summary]]
 
 </div>
 

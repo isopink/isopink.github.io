@@ -26,13 +26,24 @@ Three tiers of TurtleBot3 plates. Sensor heights were fixed first and the rest o
 - **LiDAR height**: The scan plane passes through the desk undersides, so desks register as walls. No desk-leg handling code is needed.
 - **Camera height**: At the default height the camera cannot see desktops; columns raise it to 0.815 m.
 
-![[ad-fig1-robot.jpg]]
+![[ad-fig1-robot.jpg|Robot hardware layout showing exploded view, before columns, and after columns]]
 
 From left: exploded view, before the columns, after the columns.
 
 #### System Flow
 
-![[ad-fig2-system.png]]
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig2-system-en.png|End-to-end system flow diagram for the autonomous object-memory robot]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig2-system-en-dark.png|End-to-end system flow diagram for the autonomous object-memory robot]]
+
+</div>
+</div>
 
 Solid boxes are modules we implemented; dashed boxes are existing models and tools.
 
@@ -53,6 +64,19 @@ Solid boxes are modules we implemented; dashed boxes are existing models and too
 | Implemented in-house | Probabilistic memory, aisle map, autonomous patrol, aisle mover |
 
 #### Coordinate Transform
+
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-coord-en.png|Coordinate transform from detected pixel coordinates through camera and robot frames to map coordinates]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-coord-en-dark.png|Coordinate transform from detected pixel coordinates through camera and robot frames to map coordinates]]
+
+</div>
+</div>
 
 Pixel coordinates u, v of the detection box and depth Z become one point in map coordinates.
 
@@ -76,7 +100,7 @@ The update values come from the detector model.
 
 Locations not observed recently drop in rank even with high similarity. Fewer visits to the former location of a moved object.
 
-![[ad-fig3-memory.jpg]]
+![[ad-fig3-memory.jpg|Depth camera detections on the left and November 28 memory map with aisle mover path on the right]]
 
 Left: depth camera detections. Right: memory map from the November 28 run. Each point shows existence probability p; the orange line is the aisle mover path.
 

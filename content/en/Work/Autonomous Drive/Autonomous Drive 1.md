@@ -19,7 +19,7 @@ A robot that patrols the lab, remembers the objects it sees, and on a voice ques
 - **Input**: English voice questions such as "Where is the cup?".
 - **Output**: visit candidate locations, re-observe, report whether the object was found.
 
-![[ad-drive.gif]]
+![[ad-drive.gif|December 2 test run with voice question during patrol and banana re-check, lab view on the left and memory map with path on the right]]
 
 December 2 test, 2x speed. Left: the lab. Right: memory map and driven path.
 
@@ -31,6 +31,8 @@ December 2 test, 2x speed. Left: the lab. Right: memory map and driven path.
 | Question during patrol, December 2 | Patrol stopped, banana found, existence probability 1.00 |
 | SLAM start-point error | 8.8 m → 0.14 m |
 | AMCL position error | 1.8 m → 3 cm |
+| False cup detections | 5 of 6 cup memories; real cup ranked first after repeated observation, Part 4 |
+| False laptop detections | Most of 19 laptop memories were monitors, Part 4 |
 
 #### Constraints
 
