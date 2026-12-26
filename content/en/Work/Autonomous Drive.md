@@ -16,63 +16,31 @@ Under construction.
 
 ### Overview
 
-#### Goal
+#### Background and Goal
 
-A robot that patrols the lab, remembers the objects it sees, and on a voice question drives to the remembered location and checks again. Final project for Intelligent Robotics, fall 2026, built by a team of two.
-
-- **Target objects**: cup, laptop. Banana added in the December 2 test.
-- **Input**: English voice questions such as "Where is the cup?".
-- **Output**: visit candidate locations, re-observe, report whether the object was found.
+Forgetting where an everyday object was left indoors is common. Built by a team of two for the fall 2026 Intelligent Robotics final project, this robot starts from that question. It patrols the lab on its own, remembers the objects it sees, and when asked something like "Where is the cup?" over voice, drives to the remembered candidate locations to check again and report the result. Initial targets were cups and laptops, with bananas added in the December 2 test.
 
 ![[ad-drive.gif|December 2 test run with voice question during patrol and banana re-check, lab view on the left and memory map with path on the right]]
 
-December 2 test, 2x speed. Left: the lab. Right: memory map and driven path.
+December 2 test played back at 2x speed. Left shows the lab run; right shows the accumulated memory map and driven path.
 
-#### Results
+Three clear constraints shaped the design from the start. First, narrow aisles between desks caused ROS 2's default Nav2 planner to fail frequently. Second, the 2D LiDAR scans only a single knee-high plane and cannot see cups or laptops on desktops. Third, the entire vision recognition and navigation stack had to run concurrently on a single 8 GB Jetson Xavier NX. Those three constraints dictated the stacked hardware layout, the custom aisle mover, and the model-loading cache eviction logic.
 
-| Item | Result |
-| --- | --- |
-| First full run, November 28 | 3 questions, 3 found |
-| Question during patrol, December 2 | Patrol stopped, banana found, existence probability 1.00 |
-| SLAM start-point error | 8.8 m → 0.14 m |
-| AMCL position error | 1.8 m → 3 cm |
-| False cup detections | 5 of 6 cup memories; real cup ranked first after repeated observation, see Experiments |
-| False laptop detections | Most of 19 laptop memories were monitors, see Experiments |
+People move objects, and vision detectors sometimes misclassify unrelated items as cups or laptops. Relying solely on the last observed position therefore cannot produce a reliable search order. Our approach attaches an existence probability $p$ to every memory. Re-observing an object raises $p$, while missing it inside the camera field of view lowers $p$. When a query arrives, visit priority multiplies semantic similarity between query and memory by $p$.
 
-#### Constraints
-
-| Constraint | Detail | Response |
-| --- | --- | --- |
-| Narrow aisles | Nav2 fails to plan in the aisles between desks | Aisle mover using only straight moves and 90° turns, see Issues |
-| Sensor height | A 2D LiDAR sees only a knee-high slice | LiDAR at desk-underside height, camera raised on a column, see Design |
-| Compute | Recognition and driving stack on one 8 GB Jetson | File cache dropped during model loading, see Issues |
-
-#### Existence Probability
-
-People move objects, and recognition models produce false detections. The last observed location alone cannot set the search order.
-
-Each memory stores an existence probability p. Re-observation raises p; a miss while the location is in view lowers p. Search order is semantic similarity times p.
+In live runs, the November 28 first full run answered all 3 voice questions and found every target. On December 2, the robot interrupted an ongoing autonomous patrol upon hearing a banana query, drove to the banana, and confirmed it with existence probability 1.00. Along the way, SLAM loop closure start-point error dropped from 8.8 m to 0.14 m, and AMCL position error dropped from 1.8 m to 3 cm. Lowering the detection threshold also exposed false positives, with 5 of 6 cup memories being false detections and most of 19 laptop memories being monitors, yet repeated observation still pushed the real cup to rank first. Both outcomes are recorded in the Experiments section.
 
 ### Design
 
-#### Hardware
+#### Three-Tier Hardware Built Around Sensor Heights
 
-Three tiers of TurtleBot3 plates. Sensor heights were fixed first and the rest of the layout followed.
-
-| Tier | Parts | Height and placement |
-| --- | --- | --- |
-| 3 | D455f depth camera | 0.815 m above the floor, sees desktops |
-| 2 | LDS-02 2D LiDAR | 0.35 m above the base plate, desk-underside height, 360° scan |
-| 1 | Wheels, OpenCR, battery, Jetson Xavier NX | Jetson between tiers 1 and 2 |
-
-- **LiDAR height**: The scan plane passes through the desk undersides, so desks register as walls. No desk-leg handling code is needed.
-- **Camera height**: At the default height the camera cannot see desktops; columns raise it to 0.815 m.
+The hardware stacks three TurtleBot3 plates. Rather than packing components first, we fixed the observation heights of the two sensors and arranged the rest around them. Tier 1 holds the wheels, OpenCR, and battery, with the Jetson Xavier NX mounted between tiers 1 and 2. On tier 2, the LDS-02 2D LiDAR sits 0.35 m above the base plate so its scan plane slices cleanly across desk undersides, turning desks into clean walls without separate desk-leg handling code. Because the D455f depth camera could not see desktops at the default height, columns lift it to tier 3 at 0.815 m above the floor.
 
 ![[ad-fig1-robot.jpg|Robot hardware layout showing exploded view, before columns, and after columns]]
 
-From left: exploded view, before the columns, after the columns.
+From left: exploded view, before adding the columns, and after raising the camera tier.
 
-#### System Flow
+#### System Flow from Patrol to Re-check
 
 <div class="theme-figure">
 <div class="theme-figure-light">
@@ -87,13 +55,7 @@ From left: exploded view, before the columns, after the columns.
 </div>
 </div>
 
-Solid boxes are modules we implemented; dashed boxes are existing models and tools.
-
-1. **Patrol and remember**: Recognize objects with NanoOWL and CLIP, locate them with D455f depth, store in probabilistic memory.
-2. **Voice question**: faster-whisper on a laptop converts speech to text and sends it to the robot.
-3. **Rank candidates**: Sort by semantic similarity × existence probability, take the top 3.
-4. **Move**: Localize with AMCL on the Cartographer map, drive to the candidate with the aisle map and aisle mover.
-5. **Re-check**: Re-recognize on arrival. Report if found, otherwise move to the next candidate.
+Solid boxes are modules we implemented; dashed boxes are existing models and tools. Operation splits into patrol before a query and search after a query. During patrol, NanoOWL and CLIP recognize objects in the frame while D455f depth maps them into probabilistic memory. When a user speaks a query, faster-whisper on a laptop converts speech to text and sends it to the robot. The robot ranks memories by semantic similarity times existence probability, picks the top 3 candidates, localizes with AMCL on the Cartographer map, and drives with the aisle mover. On arrival, the camera checks again, reporting if found or proceeding to the next candidate if not.
 
 | Area | Technology |
 | --- | --- |
@@ -105,17 +67,17 @@ Solid boxes are modules we implemented; dashed boxes are existing models and too
 | Other | PyTorch, NumPy, OpenCV |
 | Implemented in-house | Probabilistic memory, aisle map, autonomous patrol, aisle mover |
 
-#### Recognition Model
+#### ViT-Based Recognition Model and Semantic Matching
 
-Object detection uses NanoOWL, a ViT-based open-vocabulary detector with an OWL-ViT B/32 backbone optimized with TensorRT on Jetson Xavier NX. The image is split into fixed-size patch tokens, encoded with a Vision Transformer, and matched against text prompt embeddings to predict bounding boxes. Because classes are not fixed in advance, banana was added in the December 2 test without retraining.
+Object detection uses NanoOWL, a ViT-based open-vocabulary detector running an OWL-ViT B/32 backbone optimized with TensorRT on Jetson Xavier NX. The image is split into fixed-size patch tokens, encoded by a Vision Transformer, and matched against text prompt embeddings to predict bounding boxes. Because classes are not fixed in advance, adding banana in the December 2 test required only a prompt change with no retraining.
 
-Each detected region is encoded into a 512-dimensional vector with OpenCLIP ViT-B-32 and stored in memory. On a voice question, visit priority multiplies the cosine similarity between the query text vector $q$ and the stored feature vector $f_k$ by the existence probability $p_k$.
+Each detected crop is encoded into a 512-dimensional vector with OpenCLIP ViT-B-32 and stored in memory. When a voice query arrives, visit priority multiplies the cosine similarity between the query text vector $q$ and stored feature vector $f_k$ by existence probability $p_k$.
 
 $$\text{score}_k = \frac{q \cdot f_k}{\|q\|\|f_k\|} \cdot p_k$$
 
-Recognition and feature extraction take 130 ms on average and 158 ms maximum.
+On the robot, detection and feature extraction take 130 ms on average and 158 ms maximum.
 
-#### Coordinate Transform
+#### Coordinate Transform from Pixel to Map
 
 <div class="theme-figure">
 <div class="theme-figure-light">
@@ -130,156 +92,95 @@ Recognition and feature extraction take 130 ms on average and 158 ms maximum.
 </div>
 </div>
 
-Pixel coordinates u, v of the detection box and depth Z become one point in map coordinates.
+Finding a box in the image does not immediately tell the robot where to drive. Pixel coordinates $u, v$ and depth $Z$ pass through three homogeneous coordinate transforms to become a single point on the map. First, the inverse of the camera intrinsic matrix $K$ recovers 3D coordinates in the camera frame. Next, the mounting transform $B$ maps that point into the robot frame. Finally, applying the current robot pose $A$ estimated by AMCL places the object in the global map frame.
 
-1. Inverse of the camera intrinsic matrix K → camera coordinates
-2. Camera mounting pose B → robot coordinates
-3. AMCL robot pose A → map coordinates
+#### Probabilistic Memory with Kalman and Bayes Filters
 
-#### Probabilistic Memory
+Each memory stores three quantities: a 512-dimensional CLIP feature vector describing what it is, a position $\mu$ with uncertainty covariance $\Sigma$ describing where it is, and an existence probability $p$ expressing confidence.
 
-| Item | Stored value | Update |
-| --- | --- | --- |
-| What | CLIP image feature, 512-dimensional vector | Cosine similarity against the query text feature |
-| Where | Position $\mu$, uncertainty $\Sigma$ | Kalman filter at each observation; $\Sigma$ shrinks with repeated observation |
-| How sure | Existence probability $p$, stored as log-odds | Binary Bayes filter. Observed +2.08, in view but missed −1.50 |
-
-Position estimation uses the Kalman filter update for a stationary object. With the state transition matrix set to the identity, each new observation $z_t$ with measurement noise covariance $Q_t$ computes the Kalman gain $K_t$ to update the mean and covariance.
+Position estimation applies the Kalman filter update for a stationary object. With the state transition matrix set to the identity, each new observation $z_t$ with measurement noise covariance $Q_t$ computes the Kalman gain $K_t$ and updates both mean and covariance.
 
 $$K_t = \Sigma_{t-1}(\Sigma_{t-1} + Q_t)^{-1}$$
 
 $$\mu_t = \mu_{t-1} + K_t(z_t - \mu_{t-1}), \qquad \Sigma_t = (I - K_t)\Sigma_{t-1}$$
 
-The initial version treated all 5 frames per second as independent observations, causing filter overconfidence with position standard deviation dropping to 3 mm. Switching to one update per 20 cm of robot motion, a 3 cm standard deviation floor, and observation noise of 0.06 rad bearing and 0.05 m range reduced duplicate memories for 2 bananas from 4 to 2.
-
-Existence probability $p$ is updated with a binary Bayes filter in log-odds form $l_t = \ln \frac{p_t}{1 - p_t}$.
+Existence probability $p$ is updated using a binary Bayes filter in log-odds form $l_t = \ln \frac{p_t}{1 - p_t}$.
 
 $$l_t = l_{t-1} + \ln \frac{P(z_t \mid m)}{P(z_t \mid \neg m)}, \qquad p_t = \frac{1}{1 + e^{-l_t}}$$
 
-The detector model assumes detection probability 0.8 when present and false-positive probability 0.1 when absent.
-
-- Observed update: $\ln \frac{0.8}{0.1} = +2.08$.
-- In view but missed update: $\ln \frac{0.2}{0.9} = -1.50$.
-
-Locations not observed recently drop in rank even with high similarity. Fewer visits to the former location of a moved object.
+Assuming detection probability 0.8 when present and false-positive probability 0.1 when absent, each observation adds $\ln \frac{0.8}{0.1} = +2.08$ to the log-odds, while a miss inside the camera view adds $\ln \frac{0.2}{0.9} = -1.50$. Locations that go unobserved naturally drop in rank even when similarity is high, reducing wasted visits to places from which objects were already moved.
 
 ![[ad-fig3-memory.jpg|Depth camera detections on the left and November 28 memory map with aisle mover path on the right]]
 
-Left: depth camera detections. Right: memory map from the November 28 run. Each point shows existence probability p; the orange line is the aisle mover path.
+Left shows live depth camera detections; right shows the November 28 memory map. Each point records existence probability $p$, and the orange line traces the aisle mover path.
 
 #### Graph SLAM and Particle Filter
 
-Offline mapping uses Cartographer, a 2D Graph SLAM system. The front end matches consecutive LiDAR scans into local submaps to form trajectory nodes, while the back end minimizes nonlinear least-squares pose-graph error over loop-closure constraints to correct accumulated drift.
+The prior map is built offline using Cartographer, a 2D Graph SLAM system. Its front end matches consecutive LiDAR scans into local submaps to create trajectory nodes, while its back end minimizes nonlinear least-squares pose-graph error across loop-closure constraints to correct accumulated drift.
 
 $$x^* = \arg\min_{x} \sum_{(i,j) \in \mathcal{C}} e_{ij}(x_i, x_j)^{\top} \Omega_{ij} e_{ij}(x_i, x_j)$$
 
-Here $x_i$ and $x_j$ are trajectory node poses, $\mathcal{C}$ is the set of constraint pairs, $e_{ij}$ is the registration error, and $\Omega_{ij}$ is the information matrix.
+Here $x_i$ and $x_j$ are trajectory node poses, $\mathcal{C}$ is the set of constraint pairs, $e_{ij}$ is the registration error vector, and $\Omega_{ij}$ is the information matrix.
 
-Online localization uses AMCL, a particle filter over the known map $m$. The posterior over robot pose $x_t$ is approximated by $M$ weighted particles $\{x_t^{[i]}, w_t^{[i]}\}_{i=1}^{M}$.
-
-1. **Prediction**: Propagate each particle with the motion model $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$ given odometry $u_t$.
-2. **Weight update**: Score each particle by scan-to-map likelihood $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$ using the current LiDAR scan $z_t$.
-3. **Resampling**: Draw particles in proportion to their importance weights.
-
-After complete localization loss, MCL relocalization redistributes particles across the full map to recover pose in 9 seconds per run.
+Online localization over the map $m$ uses AMCL, a particle filter that approximates the pose posterior over $x_t$ with $M$ weighted particles $\{x_t^{[i]}, w_t^{[i]}\}_{i=1}^{M}$ in three steps per cycle. Odometry $u_t$ propagates each particle via the motion model $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$. Scan-to-map likelihood with the current LiDAR scan $z_t$ updates weights as $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$. Finally, resampling draws particles in proportion to their weights so they cluster around the true pose. If localization is completely lost, an MCL global relocalization routine redistributes particles uniformly across the map and recovers pose in about 9 seconds per run.
 
 ### Issues
 
-#### Issue Log
+#### 39 Issues Encountered on the Real Robot
 
-Period: from deployment on the robot, November 20, to the first full run, November 28. 39 issues in total.
+Between November 20, when code first moved onto the real robot, and November 28, when the first full run succeeded, we logged 39 issues. Software accounted for 21, more than half. Network and tooling issues such as lab Wi-Fi certificates and Jetson SSH accounted for 7, hardware issues such as the reversed LiDAR and battery drain accounted for 6, and middleware issues such as ROS node discovery failures and Jetson clock skew accounted for 5. Eleven issues landed on November 27 alone, the day before the first full run. Below are the five that most shaped final performance.
 
-| Category | Count | Examples |
-| --- | --- | --- |
-| Software | 21 | Rotation missing from odometry, duplicate object entries, recognition worker out of memory |
-| Network and tooling | 7 | Lab Wi-Fi certificate, Jetson SSH access |
-| Hardware | 6 | LiDAR mounted backwards, battery drain, camera intrinsics |
-| Middleware | 5 | ROS nodes failing to discover each other, Jetson clock errors |
+#### Fixing an 8.8 m SLAM Map Drift
 
-Peak day: November 27, 11 issues. Below are the 5 with the largest effect on results.
-
-#### SLAM Map
-
-The initial map had walls overlapping at several angles; start-point error after one loop was 8.8 m.
-
-| Cause | Symptom | Fix |
-| --- | --- | --- |
-| LiDAR mounted backwards | Objects ahead observed at 185° | Rotate scan by 180° |
-| Rotation missing from odometry | Wheels turn, logged rotation 0° | Compute rotation from wheel angles |
-| Beam count varies per scan | SLAM discards over 60% of scans | Fix beam count at 240 |
-| Manual turns overshoot | Turn overshoot | Use only 4 commands: straight, left 90°, right 90°, stop |
+The first lab map had walls overlapping at multiple angles, with an 8.8 m start-point error after one loop. Digging through the logs revealed four stacked causes. The LiDAR was mounted backwards, placing forward obstacles at 185°, so we rotated scans by 180°. Odometry logged 0° rotation even while the wheels turned, so we computed yaw directly from wheel angles. Varying beam counts per scan caused Cartographer to discard over 60% of scans, which vanished once we fixed beam count to 240. Finally, manual turns repeatedly overshot, so we restricted teleop mapping to four commands: straight, left 90°, right 90°, and stop.
 
 ![[ad-slam.gif|Mapping run after fixes at 4x speed]]
 
-Mapping run after the fixes, 4x speed.
+Mapping run repeated after applying all four fixes, played at 4x speed.
 
-- Start-point error: 8.8 m → 0.14 m
-- Map extent: 14.6 × 15.5 m → 13.9 × 7.8 m, duplicate walls removed
+The result was dramatic. Loop closure start-point error dropped from 8.8 m to 0.14 m, and the inflated map bounds shrank from 14.6 × 15.5 m to 13.9 × 7.8 m as duplicate walls vanished.
 
 ![[ad-fig4-slam.png|Initial SLAM map on the left and fixed map on the right]]
 
-Left: initial map. Right: map after the fixes.
+Left: initial map with overlapping walls. Right: map after all four fixes.
 
-#### Map Split
+#### Separating Localization and Planning Maps
 
-- **Cause**: Planning on the original map treats unobserved gray areas as free space; paths leave the map.
-- **Fix 1**: Aisle map for planning, keeping only the area within 0.5 m of the driven trajectory.
-- **Side effect**: Localizing on the aisle map makes everything outside the aisles a wall, so the scan matches anywhere. Position error 1.8 m.
-- **Fix 2**: Localize on the original map, plan on the aisle map.
+With a clean map, path planning broke next. Planning directly on the original map treated unobserved gray space as free, routing paths outside the lab walls. We built a separate aisle map retaining only cells within 0.5 m of the driven trajectory.
 
-| Item | Before | After |
-| --- | --- | --- |
-| Position error | 1.8 m | 3 cm, heading 2° |
-| Scan match rate | 38% | 86% |
+Using that aisle map for localization introduced an unexpected failure: everything outside the aisles appeared as walls, so LiDAR scans matched almost anywhere and AMCL error ballooned to 1.8 m. Splitting the roles fixed it. Localizing on the original map while planning on the aisle map cut position error from 1.8 m to 3 cm with 2° heading error, raising scan match rate from 38% to 86%.
 
 ![[ad-fig5-maps.png|Original map for localization on the left and aisle map for planning on the right]]
 
-Left: original map for localization. Right: aisle map for planning.
+Left: original map used for localization. Right: narrowed aisle map used for planning.
 
-A global scan-matching recovery tool handles complete loss of position. 9 seconds per run.
+#### Replacing Nav2 with an Aisle Mover in Narrow Passages
 
-#### Aisle Mover
+Even after splitting maps, Nav2 frequently failed to plan through narrow desk aisles or stopped 0.31 m short of the goal. We abandoned free-curve navigation and built an aisle mover limited to straight segments and 90° turns.
 
-- **Cause**: Nav2 fails to plan in the aisles between desks or stops 0.31 m short of the goal.
-- **Fix**: Aisle mover using only straight moves and 90° turns.
+The logic stays simple and predictable. An A\* search over the aisle map generates paths consisting solely of straight segments and 90° corners, picking the path with the fewest turns. Because every turn injects heading error that compounds over travel distance, minimizing turns directly minimizes drift. During execution, the robot aligns to an axis using AMCL, drives straight to the next corner, repeats, and checks ±15° left and right three times upon arrival.
 
-1. **Path search**: A\* on the aisle map over straight segments and 90° turns, minimum-turn path selected.
-2. **Drive**: Turn to the axis direction using the AMCL pose, drive straight to the next corner, repeat.
-3. **Arrival check**: Re-observe 3 times at ±15° left and right.
+#### Filter Overconfidence and Duplicate Memories at 5 fps
 
-Each turn adds heading error, which accumulates with distance. Minimum turns means minimum error.
+Opening the November 28 memory file revealed the same objects split across multiple entries. One laptop became several distinct memories from different angles, and a single cup accumulated 223 observations with existence probability 0.9999 and an unrealistically tight 3 mm position standard deviation.
 
-#### Duplicate Objects
-
-- **Symptom**: The same object seen from a new angle is stored as a new memory. In the November 28 memory file one laptop was split across several memories. One cup: 223 observations, existence probability 0.9999, position standard deviation 3 mm.
-- **Cause**: Filter overconfidence. Near-identical frames at 5 per second counted as independent evidence, underestimating uncertainty. Small position differences judged as different objects.
-
-| Fix | Detail |
-| --- | --- |
-| Same-object test | Merge memories with the same name within 0.6 m |
-| Evidence count | One probability update per 20 cm of robot motion |
-| Uncertainty floor | Position standard deviation at least 3 cm |
-| Observation noise | Bearing 0.03 → 0.06 rad, range 0.02 → 0.05 m |
-
-- **Result**: 2 bananas on December 2, memories 4 → 2.
+The culprit was Kalman filter overconfidence. Treating nearly identical frames at 5 fps as independent pieces of evidence collapsed position uncertainty $\Sigma$, causing slight observation jitter to register as brand-new objects. Fixing it meant counting independent evidence rather than raw frames. We switched updates to once per 20 cm of robot motion, merged same-label memories within 0.6 m, enforced a 3 cm position standard deviation floor, and relaxed observation noise from 0.03 rad to 0.06 rad in bearing and from 0.02 m to 0.05 m in range. On December 2, two bananas that previously split into 4 memories consolidated cleanly into 2.
 
 ![[ad-fig6-dup.png|Duplicate memories before fix on November 28 showing split laptop on the left, and after fix on December 2 showing two bananas on the right]]
 
-Left: before, November 28, one laptop split into several memories. Right: after, December 2, two bananas as two memories.
+Left: November 28 before fixes, showing one laptop split across memories. Right: December 2 after fixes, showing two bananas stored as two memories.
 
-#### Memory
+#### File Cache Blocking GPU Memory on an 8 GB Jetson
 
-- **Symptom**: Recognition worker failed GPU memory allocation 3 of 4 times.
-- **Figures**: One worker uses about 4.65 GB. `free` shows 2.0 GB available; the GPU can use 0.15 GB.
-- **Cause**: File cache holding about 2.4 GB. The Jetson CPU and GPU share memory, but the GPU cannot reclaim file cache.
-- **Fix**: Continuously drop the file cache of the model file during loading.
-- **Result**: 4 consecutive successes; worker restarts without a reboot.
+The most surprising bottleneck was memory. One recognition worker uses roughly 4.65 GB, yet GPU allocation failed 3 of every 4 launches. Oddly, `free` reported 2.0 GB available while the GPU could access only 0.15 GB.
+
+Linux file cache was holding roughly 2.4 GB. Although CPU and GPU share physical RAM on Jetson, the GPU cannot reclaim page cache automatically. Dropping the model file's page cache continuously during loading stabilized launches to 4 consecutive successes and enabled worker restarts without rebooting.
 
 ### Experiments
 
-#### Before and After
+#### Before-and-After Measurements
 
-Measured on the robot with the same method.
+All five fixes were verified on the physical robot using identical measurement procedures. SLAM scan usage rose from 38% to 100% with zero warnings, and a 90° in-place turn that previously logged 0° registered 90.5°, matching the 88.5° LiDAR reference. Updating the camera focal length $f_x$ from the placeholder 615 to the measured 386.98 eliminated roughly 60% bearing error.
 
 | Measure | Before | After |
 | --- | --- | --- |
@@ -290,73 +191,31 @@ Measured on the robot with the same method.
 | Camera focal length fx | 615, placeholder, about 60% bearing error | 386.98, measured |
 | Recognition worker restart | Reboot required | Succeeds without reboot |
 
-- Recognition and feature extraction time: 130 ms average, 158 ms maximum.
+#### Two Full Live Runs
 
-#### November 28 Run
+The complete system ran end to end twice, on November 28 and December 2. During the November 28 first full run, all 3 voice questions succeeded with 2 to 3 turns per move and 93 to 112 seconds from query to confirmation.
 
-| Item | Result |
-| --- | --- |
-| Questions | 3 |
-| Goal reached and object found | 3 / 3 |
-| Turns per move | 2 to 3 |
-| Question to find | 93 to 112 s |
-
-#### December 2 Run
-
-Voice question during autonomous patrol. Patrol stopped; the robot drove to the banana and found it.
+On December 2, the robot handled voice queries mid-patrol. It visited 13 waypoints connecting the upper and lower aisles, stopping 4 seconds at each to look for "a yellow banana" and "a cup" while querying monitor, router, and switch as confuser labels to discard. Because a lying banana scored below 0.15, the shared detection threshold was lowered to 0.08. When "Where is the banana?" arrived mid-patrol, the robot canceled its patrol goal, switched to search within 1 second, drove to the banana, and confirmed it with existence probability 1.00. Effective detection range was about 1 m for the banana, while a tumbler registered as a cup at 0.5 m with score 0.32.
 
 ![[ad-patrol.gif|Memory map during autonomous patrol on December 2]]
 
-Memory map during autonomous patrol on December 2. The original 10x video at 4x speed.
+Memory map growing live during the December 2 autonomous patrol. Original 10x video played at 4x speed.
 
-| Item | Setting and result |
-| --- | --- |
-| Patrol route | 13 points linking the upper and lower aisles, 4 s stop each |
-| Targets | "a yellow banana", "a cup" |
-| Confuser filtering | Monitor, router, switch queried and excluded |
-| Detection threshold | 0.08; a lying banana scored below 0.15 |
-| Question handling | Patrol goal canceled, switch to search after 1 s |
-| Question result | "Where is the banana?", found with existence probability 1.00 |
-| Recognition range | Banana within about 1 m; tumbler detected as a cup at 0.5 m, score 0.32 |
+#### Four Limitations Revealed in Testing
 
-#### Limitations
+Four clear limitations remained. Near the map edge around $x = 7$ m, sparse features caused AMCL to lose localization, so that region was excluded from patrol routes. Turning introduced motion blur and false detections, so memory updates paused during rotation and objects were placed near aisles.
 
-| Limitation | Figure | Current handling |
-| --- | --- | --- |
-| Position loss at the map edge | Near x = 7 m | Excluded from the patrol route |
-| False cup detections | 5 of 6 cup memories | Separated by repeated observation |
-| Monitors detected as laptops | Most of 19 laptop memories | Also query "computer monitor" and discard those boxes |
-| Observation while turning | Motion blur | No memory updates while turning; objects placed near aisles |
-
-- **Ranking under false detections**: After repeated observation the real cup rose from p 0.06 to 0.5 and ranked first. False memories stayed at p 0.07 to 0.20.
-- **Open issue**: One detection threshold for all objects. Lowering it to 0.08 for the banana increased false cup detections.
+False positives were the most visible issue. Monitors were mistaken for laptops, filling most of the 19 laptop memories, and lowering the global detection threshold to 0.08 for the banana produced 5 false detections out of 6 cup memories. Even there, probabilistic memory worked as designed: one-off false detections lingered at $p$ between 0.07 and 0.20, while repeated observations raised the real cup from 0.06 to 0.5 and kept it ranked first.
 
 ### Summary
 
-#### Summary
+#### Outcomes and Remaining Work
 
-- **Scope**: Voice question, candidate ranking, motion, and re-check run end to end in the lab.
-- **Implemented in-house**: Probabilistic memory, aisle map, aisle mover, autonomous patrol. Existing recognition models and mapping tools.
-- **Existence probability**: False memories at p 0.07 to 0.20; repeatedly observed real objects ranked first.
-- **Issue log**: 39 issues. Five, in mapping, localization, motion, memory, and compute memory, measured before and after with the same method.
+The full pipeline from voice query through candidate ranking, autonomous navigation, and arrival re-check ran end to end in the lab. Open-source models handled recognition and SLAM, while probabilistic memory, the aisle map, the aisle mover, and autonomous patrol were implemented for the lab's constraints. Five core problems out of 39 logged issues were measured identically before and after fixes, moving SLAM start-point error from 8.8 m to 0.14 m, AMCL position error from 1.8 m to 3 cm, duplicate banana memories from 4 to 2, and worker launches to 4 consecutive successes.
 
-| Key figure | Before | After |
-| --- | --- | --- |
-| SLAM start-point error | 8.8 m | 0.14 m |
-| AMCL position error | 1.8 m | 3 cm |
-| Memories for 2 bananas | 4 | 2 |
-| Recognition worker launch | 1 of 4 succeeded | 4 consecutive successes |
-
-#### Remaining Work
-
-| Item | Goal |
-| --- | --- |
-| Per-object detection thresholds | Replace the shared 0.08 threshold to reduce false detections |
-| Localization at the map edge | Stabilize AMCL near x = 7 m, widen the patrol range |
-| Observation while turning | Allow memory updates while turning, remove object placement constraints |
+Three tasks remain for future iterations. First, split the shared 0.08 detection threshold into per-object thresholds to preserve banana recall while cutting false cup detections. Second, stabilize AMCL near $x = 7$ m to expand patrol coverage. Third, mitigate motion blur or slow rotation so memory updates can stay active while turning.
 
 #### Sources
-
 
 - S. Thrun, W. Burgard, and D. Fox, Probabilistic Robotics. MIT Press, 2005.
 - A. Radford et al., "Learning transferable visual models from natural language supervision," in Proc. ICML, 2021.
