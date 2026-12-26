@@ -65,6 +65,19 @@ $$\text{score}_k = \frac{q \cdot f_k}{\|q\|\|f_k\|} \cdot p_k$$
 
 실제 로봇에서 물체 검출부터 특징 추출까지 걸린 시간은 평균 130 ms, 길어도 158 ms였다.
 
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-nanoowl-v2.png|ViT 기반 NanoOWL 패치와 텍스트 질의 유사도 행렬, 혼동 물체 상자 제외, 512차원 특징 저장 구조 도식]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-nanoowl-v2-dark.png|ViT 기반 NanoOWL 패치와 텍스트 질의 유사도 행렬, 혼동 물체 상자 제외, 512차원 특징 저장 구조 도식]]
+
+</div>
+</div>
+
 #### 픽셀 하나를 지도 좌표로 옮기기
 
 <div class="theme-figure">
@@ -98,6 +111,19 @@ $$l_t = l_{t-1} + \ln \frac{P(z_t \mid m)}{P(z_t \mid \neg m)}, \qquad p_t = \fr
 
 물체가 실제로 있을 때 검출될 확률을 0.8, 없을 때 오검출될 확률을 0.1로 잡았다. 계산해 보면 물체가 보일 때마다 로그 오즈에 $+2.08$이 쌓이고, 시야 안에 있어야 할 자리에서 안 보이면 $-1.50$이 깎인다. 의미 유사도가 아무리 높아도 최근에 안 보인 자리는 자연스럽게 뒤로 밀리니, 이미 치워진 옛날 자리를 먼저 찾아가는 헛수고가 확 줄어든다.
 
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-kalman-v2.webp|정지 상태 칼만 필터 공분산 융합과 베이즈 로그 오즈 시그모이드 갱신, 표준편차 3 cm 하한 애니메이션]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-kalman-v2-dark.webp|정지 상태 칼만 필터 공분산 융합과 베이즈 로그 오즈 시그모이드 갱신, 표준편차 3 cm 하한 애니메이션]]
+
+</div>
+</div>
+
 ![[ad-fig3-memory.jpg|왼쪽 깊이 카메라 검출 화면 오른쪽 11월 28일 주행 기억 지도와 통로 이동기 경로]]
 
 왼쪽이 깊이 카메라 검출 화면, 오른쪽이 11월 28일 주행에서 쌓인 기억 지도다. 점마다 존재 확률 $p$가 찍혀 있고 주황 선이 통로 이동기가 잡은 경로다.
@@ -110,7 +136,33 @@ $$x^* = \arg\min_{x} \sum_{(i,j) \in \mathcal{C}} e_{ij}(x_i, x_j)^{\top} \Omega
 
 여기서 $x_i$와 $x_j$는 궤적 노드의 자세, $\mathcal{C}$는 제약 쌍 집합, $e_{ij}$는 정합 오차, $\Omega_{ij}$는 정보 행렬이다.
 
-지도 $m$이 준비되면 주행 중 자기 위치는 파티클 필터 기반 AMCL이 맡는다. 로봇 자세 $x_t$의 사후 분포를 $M$개 가중 파티클 $\{x_t^{[i]}, w_t^{[i]}\}_{i=1}^{M}$로 근사한다. 오도메트리 입력 $u_t$로 각 파티클을 $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$처럼 흩뿌린 뒤, 현재 LiDAR 스캔 $z_t$가 원본 지도와 얼마나 잘 맞는지로 가중치 $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$를 매기고, 그 비율대로 리샘플링한다. 혹시 주행 중 완전히 길을 잃어도 지도 전체에 파티클을 고르게 다시 뿌려 위치를 찾는 MCL 기반 재위치 기능을 붙여 뒀다. 한 번 복구하는 데 약 9초가 걸린다.
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-graphslam-v2.png|Cartographer 2D 포즈 그래프의 보정 전 누적 오차 8.8 m 궤적과 루프 폐합 0.14 m 최적화 경로 비교 도식]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-graphslam-v2-dark.png|Cartographer 2D 포즈 그래프의 보정 전 누적 오차 8.8 m 궤적과 루프 폐합 0.14 m 최적화 경로 비교 도식]]
+
+</div>
+</div>
+
+지도 $m$이 준비되면 주행 중 자기 위치는 파티클 필터 기반 AMCL이 맡는다. 로봇 자세 $x_t$의 사후 분포를 $J$개 가중 파티클 $\{x_t^{[i]}, w_t^{[i]}\}_{i=1}^{J}$로 근사한다. 오도메트리 입력 $u_t$로 각 파티클을 $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$처럼 흩뿌린 뒤, 현재 LiDAR 스캔 $z_t$가 원본 지도와 얼마나 잘 맞는지로 가중치 $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$를 매기고, 저분산 $1/J$ 간격으로 리샘플링한다. 혹시 주행 중 완전히 길을 잃어도 지도 전체에 파티클을 고르게 다시 뿌려 위치를 찾는 MCL 기반 재위치 기능을 붙여 뒀다. 한 번 복구하는 데 약 9초가 걸린다.
+
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-amcl-v2.webp|240빔 스캔 기반 AMCL 파티클 가중치 갱신과 저분산 1/J 재표본화 룰러 애니메이션]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-amcl-v2-dark.webp|240빔 스캔 기반 AMCL 파티클 가중치 갱신과 저분산 1/J 재표본화 룰러 애니메이션]]
+
+</div>
+</div>
 
 ### 실기에서 쏟아진 39건의 문제
 

@@ -67,6 +67,19 @@ $$\text{score}_k = \frac{q \cdot f_k}{\|q\|\|f_k\|} \cdot p_k$$
 
 On the real robot, detection plus feature extraction took 130 ms on average and 158 ms at worst.
 
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-nanoowl-v2-en.png|ViT-based NanoOWL patch-to-text similarity matrix, confuser box exclusion, and 512-dimensional feature storage diagram]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-nanoowl-v2-en-dark.png|ViT-based NanoOWL patch-to-text similarity matrix, confuser box exclusion, and 512-dimensional feature storage diagram]]
+
+</div>
+</div>
+
 #### Turning a Single Pixel into a Map Coordinate
 
 <div class="theme-figure">
@@ -100,6 +113,19 @@ $$l_t = l_{t-1} + \ln \frac{P(z_t \mid m)}{P(z_t \mid \neg m)}, \qquad p_t = \fr
 
 We assumed detection probability 0.8 when an object is actually there and false-positive probability 0.1 when it isn't. That works out to $+2.08$ added to log-odds whenever we spot it, and $-1.50$ subtracted whenever it's missing inside our field of view. Even a strong similarity score drifts downward if we haven't seen the object lately, cutting down wasted trips to old spots.
 
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-kalman-v2-en.webp|Animated stationary Kalman covariance fusion, binary Bayes log-odds sigmoid update, and 3 cm standard deviation floor]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-kalman-v2-en-dark.webp|Animated stationary Kalman covariance fusion, binary Bayes log-odds sigmoid update, and 3 cm standard deviation floor]]
+
+</div>
+</div>
+
 ![[ad-fig3-memory.jpg|Depth camera detections on the left and November 28 memory map with aisle mover path on the right]]
 
 Left: live depth camera detections. Right: the memory map built on November 28. Each dot carries its existence probability $p$, and the orange line traces the aisle mover's path.
@@ -112,7 +138,33 @@ $$x^* = \arg\min_{x} \sum_{(i,j) \in \mathcal{C}} e_{ij}(x_i, x_j)^{\top} \Omega
 
 Here $x_i$ and $x_j$ are trajectory node poses, $\mathcal{C}$ is the set of constraint pairs, $e_{ij}$ is the registration error, and $\Omega_{ij}$ is the information matrix.
 
-Once map $m$ is ready, AMCL takes over online localization with a particle filter that approximates the pose posterior over $x_t$ using $M$ weighted particles $\{x_t^{[i]}, w_t^{[i]}\}_{i=1}^{M}$. Odometry $u_t$ scatters particles via $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$, scan-to-map likelihood with the current LiDAR scan $z_t$ weights them as $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$, and resampling draws the next generation in proportion to those weights. If the robot ever loses track of where it is entirely, our MCL global relocalization scatters particles uniformly across the full map and recovers pose in about 9 seconds.
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-graphslam-v2-en.png|Comparison of Cartographer 2D pose graph before optimization with 8.8 m drift and after loop closure at 0.14 m]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-graphslam-v2-en-dark.png|Comparison of Cartographer 2D pose graph before optimization with 8.8 m drift and after loop closure at 0.14 m]]
+
+</div>
+</div>
+
+Once map $m$ is ready, AMCL takes over online localization with a particle filter that approximates the pose posterior over $x_t$ using $J$ weighted particles $\{x_t^{[i]}, w_t^{[i]}\}_{i=1}^{J}$. Odometry $u_t$ scatters particles via $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$, scan-to-map likelihood with the current LiDAR scan $z_t$ weights them as $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$, and low-variance resampling draws the next generation at $1/J$ intervals. If the robot ever loses track of where it is entirely, our MCL global relocalization scatters particles uniformly across the full map and recovers pose in about 9 seconds.
+
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-amcl-v2-en.webp|Animated AMCL particle weight update from 240-beam LiDAR scan and low-variance 1/J resampling ruler]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-amcl-v2-en-dark.webp|Animated AMCL particle weight update from 240-beam LiDAR scan and low-variance 1/J resampling ruler]]
+
+</div>
+</div>
 
 ### 39 Bugs the Real Robot Threw at Us
 
