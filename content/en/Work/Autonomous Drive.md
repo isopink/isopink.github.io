@@ -81,12 +81,12 @@ From left: exploded view, before the columns, after the columns.
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig2-system-motion-en.webp|Animated system flow from patrol and memory, voice query, candidate ranking, movement, and re-check through a retry loop to finding report]]
+![[ad-fig2-system-motion-slow-en.webp|Animated system flow from patrol and memory, voice query, candidate ranking, movement, and re-check through a retry loop to finding report]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig2-system-motion-en-dark.webp|Animated system flow from patrol and memory, voice query, candidate ranking, movement, and re-check through a retry loop to finding report]]
+![[ad-fig2-system-motion-slow-en-dark.webp|Animated system flow from patrol and memory, voice query, candidate ranking, movement, and re-check through a retry loop to finding report]]
 
 </div>
 </div>
@@ -124,12 +124,12 @@ Recognition and feature extraction take 130 ms on average and 158 ms maximum.
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig-coord-motion-en.webp|Animated coordinate transform from pixel coordinates u, v and depth Z through camera intrinsics inverse, mounting pose B, and robot pose A to map coordinates]]
+![[ad-fig-coord-motion-slow-en.webp|Animated coordinate transform from pixel coordinates u, v and depth Z through camera intrinsics inverse, mounting pose B, and robot pose A to map coordinates]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig-coord-motion-en-dark.webp|Animated coordinate transform from pixel coordinates u, v and depth Z through camera intrinsics inverse, mounting pose B, and robot pose A to map coordinates]]
+![[ad-fig-coord-motion-slow-en-dark.webp|Animated coordinate transform from pixel coordinates u, v and depth Z through camera intrinsics inverse, mounting pose B, and robot pose A to map coordinates]]
 
 </div>
 </div>

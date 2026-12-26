@@ -79,12 +79,12 @@ TurtleBot3 플레이트 3층 구조다. 센서 높이를 먼저 정하고 나머
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig2-system-motion.webp|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 애니메이션]]
+![[ad-fig2-system-motion-slow.webp|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 애니메이션]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig2-system-motion-dark.webp|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 애니메이션]]
+![[ad-fig2-system-motion-slow-dark.webp|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 애니메이션]]
 
 </div>
 </div>
@@ -122,12 +122,12 @@ $$\text{score}_k = \frac{q \cdot f_k}{\|q\|\|f_k\|} \cdot p_k$$
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig-coord-motion.webp|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 애니메이션]]
+![[ad-fig-coord-motion-slow.webp|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 애니메이션]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig-coord-motion-dark.webp|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 애니메이션]]
+![[ad-fig-coord-motion-slow-dark.webp|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 애니메이션]]
 
 </div>
 </div>
