@@ -15,9 +15,9 @@ description: "W"
 
 <div class="post-list">
 
-- <a href="/Work/Autonomous-Drive/">Autonomous Drive</a>
+- [[Work/Autonomous Drive|Autonomous Drive]]
 
-- <a href="/Work/Manipulation/">Manipulation</a>
+- [[Work/Manipulation|Manipulation]]
 
 </div>
 

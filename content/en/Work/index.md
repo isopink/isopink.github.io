@@ -15,9 +15,9 @@ Under construction.
 
 <div class="post-list">
 
-- <a href="/en/Work/Autonomous-Drive/">Autonomous Drive</a>
+- [[en/Work/Autonomous Drive|Autonomous Drive]]
 
-- <a href="/en/Work/Manipulation/">Manipulation</a>
+- [[en/Work/Manipulation|Manipulation]]
 
 </div>
 
