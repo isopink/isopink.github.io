@@ -10,6 +10,29 @@ $col: 640px;
 
 :root[saved-theme="dark"] {
   --w-accent: #e5534b;
+
+  article .work-post {
+    color: #dcd9d2;
+
+    .work-lead,
+    .work-caption p {
+      color: #9a968e;
+    }
+
+    strong {
+      color: #f0ede6;
+    }
+
+    .bayes-lab {
+      .bayes-lab-actions button {
+        color: #dcd9d2;
+
+        &:hover {
+          color: #f2f2f2;
+        }
+      }
+    }
+  }
 }
 
 :root[saved-theme="dark"],
@@ -328,36 +351,21 @@ article {
     margin-top: 2.2em;
   }
 
-  // ── Work 상단 CSS 전용 스크롤 진행선 ───────────────
-  .work-progress {
-    display: none;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .work-progress {
-      display: block;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--w-accent);
-      transform-origin: left center;
-      transform: scaleX(0);
-      z-index: 60;
-      pointer-events: none;
-      animation: work-progress-grow linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-
-  @keyframes work-progress-grow {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-
   // ── Work 단일 문서 절 분절 및 쇼케이스 마감 ─────────
   .work-post {
+    font-size: 1rem;
+    line-height: 1.75;
+
+    p {
+      margin: 0 0 1.35em;
+      word-break: keep-all;
+    }
+
+    li,
+    blockquote {
+      word-break: keep-all;
+    }
+
     .work-lead {
       margin: -1.35rem 0 2.5rem;
       padding-bottom: 1.5rem;
@@ -386,7 +394,20 @@ article {
     p:has(> img),
     p:has(> video),
     p:has(> picture) {
-      margin: 2rem 0 0.9rem;
+      margin: 2rem 0 0.85rem;
+    }
+
+    .work-caption {
+      margin: -0.3rem 0 2rem;
+
+      p {
+        margin: 0;
+        font-size: 0.84375rem;
+        line-height: 1.55;
+        color: var(--gray);
+        text-align: center;
+        word-break: keep-all;
+      }
     }
 
     .theme-figure {
@@ -397,20 +418,24 @@ article {
       }
     }
 
+    .theme-figure + .work-caption {
+      margin-top: -1.25rem;
+    }
+
     @media (min-width: 960px) {
       .theme-figure {
-        width: min(820px, calc(100vw - 3rem));
+        width: min(780px, calc(100vw - 3rem));
         margin-left: 50%;
         transform: translateX(-50%);
       }
     }
 
-    // 수식 플레이트 마감
+    // 수식 여백 마감 (빨간 세로줄·배경 박스 제거)
     .katex-display {
-      padding: 0.95rem 1.15rem;
-      margin: 1.65rem 0;
-      background: var(--highlight);
-      border-left: 2px solid var(--w-accent);
+      padding: 0.5rem 0;
+      margin: 1.75rem 0;
+      background: transparent;
+      border: 0;
     }
 
     // 표 마감 (헤어라인 + 고정폭 숫자)
@@ -437,27 +462,20 @@ article {
       }
     }
 
-    // 인터랙티브 베이즈 로그 오즈 위젯 (외부 의존성 0)
+    // 인터랙티브 베이즈 로그 오즈 도표 (무채색 실선 마감, 외부 의존성 0)
     .bayes-lab {
-      margin: 1.75rem 0 2rem;
-      padding: 1.15rem 1.2rem;
+      margin: 1.85rem 0 2.15rem;
+      padding: 1rem 1.15rem;
       border: 1px solid var(--lightgray);
-      background: var(--highlight);
+      border-radius: 0;
+      background: transparent;
       text-align: left;
 
       .bayes-lab-head {
         display: flex;
         align-items: baseline;
         gap: 0.55rem;
-        margin-bottom: 0.9rem;
-      }
-
-      .bayes-lab-kicker {
-        font-family: var(--codeFont);
-        font-size: 0.6875rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        color: var(--w-accent);
+        margin-bottom: 0.85rem;
       }
 
       .bayes-lab-title {
@@ -470,7 +488,7 @@ article {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.75rem;
-        margin-bottom: 0.85rem;
+        margin-bottom: 0.8rem;
       }
 
       .bayes-lab-stat {
@@ -485,7 +503,7 @@ article {
 
         strong {
           font-family: var(--codeFont);
-          font-size: 1.05rem;
+          font-size: 1rem;
           font-weight: 600;
           color: var(--dark);
           font-variant-numeric: tabular-nums;
@@ -493,50 +511,50 @@ article {
       }
 
       .bayes-lab-bar {
-        height: 4px;
+        height: 2px;
         background: var(--lightgray);
-        margin-bottom: 0.95rem;
+        margin-bottom: 0.9rem;
         overflow: hidden;
       }
 
       .bayes-lab-fill {
         height: 100%;
-        background: var(--w-accent);
+        background: var(--darkgray);
         transition: width 0.25s ease;
       }
 
       .bayes-lab-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 0.7rem;
+        gap: 0.45rem;
+        margin-bottom: 0.65rem;
 
         button {
           appearance: none;
           cursor: pointer;
-          padding: 0.42rem 0.78rem;
-          border: 1px solid var(--darkgray);
+          padding: 0.38rem 0.72rem;
+          border: 1px solid var(--lightgray);
           border-radius: 0;
           background: transparent;
-          color: var(--dark);
+          color: var(--darkgray);
           font-family: var(--bodyFont);
           font-size: 0.8125rem;
           line-height: 1.2;
           transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
           &:hover {
-            background: var(--w-accent);
-            border-color: var(--w-accent);
-            color: #ffffff;
+            background: var(--highlight);
+            border-color: var(--dark);
+            color: var(--dark);
           }
 
           &.is-reset {
-            border-color: var(--lightgray);
+            border-color: transparent;
             color: var(--gray);
 
             &:hover {
               background: transparent;
-              border-color: var(--darkgray);
+              border-color: var(--lightgray);
               color: var(--dark);
             }
           }
@@ -564,16 +582,6 @@ article {
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.35;
-
-      &::before {
-        content: "";
-        display: inline-block;
-        width: 3px;
-        height: 0.9em;
-        background: var(--w-accent);
-        margin-right: 0.55rem;
-        vertical-align: -0.08em;
-      }
 
       &:first-of-type {
         margin-top: 0.5rem;
@@ -712,8 +720,8 @@ article {
       }
 
       .work-card-arrow {
-        color: var(--w-accent);
-        transform: translateX(4px);
+        color: var(--dark);
+        transform: translateX(2px);
       }
     }
   }
@@ -1058,6 +1066,21 @@ article .section-intro {
     h3 { font-size: 1.025rem; }
 
     .work-post {
+      font-size: 1rem;
+      line-height: 1.75;
+
+      p,
+      li,
+      blockquote {
+        text-align: left;
+        word-break: keep-all;
+      }
+
+      .work-caption p {
+        font-size: 0.8125rem;
+        text-align: center;
+      }
+
       .work-lead {
         margin: -0.75rem 0 2rem;
         padding-bottom: 1.2rem;

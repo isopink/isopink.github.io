@@ -366,6 +366,39 @@ function expandThemeFigures(mdBody) {
   });
 }
 
+const CAPTIONED_MEDIA = new Set([
+  "ad-drive.gif",
+  "ad-fig1-robot.jpg",
+  "ad-fig3-memory.jpg",
+  "ad-slam.gif",
+  "ad-fig4-slam.png",
+  "ad-fig5-maps.png",
+  "ad-fig6-dup.png",
+  "ad-patrol.gif",
+  "ralph-setup.jpg",
+  "ralph-teleop-2.gif",
+  "ralph-teleop.gif",
+  "ralph-wrist.jpg",
+  "ralph-table.jpg",
+  "ralph-rebot-wiring.jpg",
+  "ralph-rebot-grip.jpg",
+  "ralph-rebot-j4-heat.jpg",
+  "ralph-rebot-desk.jpg",
+  "ralph-rebot-final.gif",
+]);
+
+function wrapWorkCaptions(mdBody) {
+  return mdBody.replace(
+    /(!\[\[([^\]|#]+?)(?:[|#][^\]]*)?\]\])(\r?\n[ \t]*\r?\n)([^\r\n][^\r\n]*(?:\r?\n[^\r\n][^\r\n]*)*)/g,
+    (full, img, target, gap, para) => {
+      const file = path.basename(target.trim()).toLowerCase();
+      if (!CAPTIONED_MEDIA.has(file)) return full;
+      if (/^\s*(?:#|!|\||<|\$\$|[-*+]\s|\d+\.\s)/.test(para)) return full;
+      return `${img}${gap}<div class="work-caption">\n\n${para.trim()}\n\n</div>`;
+    },
+  );
+}
+
 function buildBayesLab(en) {
   const title = en ? "Interactive Log-Odds Update" : "존재 확률 로그 오즈 실험";
   const lLabel = en ? "log-odds l<sub>t</sub>" : "로그 오즈 l<sub>t</sub>";
@@ -398,8 +431,6 @@ function renderWorkShowcase(list, emptyText, backHref, backLabel, toggleTarget, 
   if (list.length === 0 && !introBlock) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
   for (let i = 0; i < list.length; i++) {
     const p = list[i];
-    const num = String(i + 1).padStart(2, "0");
-    const ym = formatWorkDate(p.date);
     const coverHtml = p.cover
       ? [
           '<div class="work-card-media">',
@@ -466,7 +497,9 @@ for (const file of allFiles) {
   const rawTrimmed = body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD";
   const isWorkPost = section === "Work";
   const withWidgets = isWorkPost
-    ? rawTrimmed.replace(/(!\[\[ad-fig-kalman-v2[^\]]*\]\])/, (m) => `${m}\n\n${buildBayesLab(en)}`)
+    ? wrapWorkCaptions(
+        rawTrimmed.replace(/(!\[\[ad-fig-kalman-v2[^\]]*\]\])/, (m) => `${m}\n\n${buildBayesLab(en)}`),
+      )
     : rawTrimmed;
   const cleanBody = expandThemeFigures(withWidgets);
   const workDesc = isWorkPost ? plain(fmValue(fm, "description")) : "";
@@ -475,7 +508,6 @@ for (const file of allFiles) {
   const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${workBody}\n\n</div>` : workBody;
   const notice = en ? enNoticeBlock : koNoticeBlock;
   const parts = [toggle];
-  if (isWorkPost) parts.push('<div class="work-progress" aria-hidden="true"></div>');
   if (notice) parts.push(notice);
   if (prevLink) parts.push(prevLink);
   parts.push(wrappedBody);
