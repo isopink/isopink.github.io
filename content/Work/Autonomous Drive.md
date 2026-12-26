@@ -1,8 +1,12 @@
 ---
 title: "Where Is My Cup"
 date: 2026-12-12
+description: "실습실을 순찰하며 물건을 확률로 기억하고, 음성 질문에 직접 찾아가 확인하는 로봇."
+cover: "work-cover-cup.png"
 ---
 <div class="lang-toggle"><a href="/en/Work/Autonomous-Drive">EN</a></div>
+
+<div class="work-progress" aria-hidden="true"></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -11,6 +15,8 @@ date: 2026-12-12
 </div></div>
 
 <div class="work-post">
+
+<p class="work-lead">실습실을 순찰하며 물건을 확률로 기억하고, 음성 질문에 직접 찾아가 확인하는 로봇.</p>
 
 ### 물건 찾는 로봇의 출발
 
@@ -123,6 +129,8 @@ $$l_t = l_{t-1} + \ln \frac{P(z_t \mid m)}{P(z_t \mid \neg m)}, \qquad p_t = \fr
 
 </div>
 </div>
+
+<div class="bayes-lab" data-l="0" data-n="0" data-hist="0.50"><div class="bayes-lab-head"><span class="bayes-lab-title">존재 확률 로그 오즈 실험</span></div><div class="bayes-lab-readout"><div class="bayes-lab-stat"><span>로그 오즈 l<sub>t</sub></span><strong data-out="l">0.00</strong></div><div class="bayes-lab-stat"><span>존재 확률 p<sub>t</sub></span><strong data-out="p">0.500</strong></div><div class="bayes-lab-stat"><span>갱신 횟수</span><strong data-out="n">0</strong></div></div><div class="bayes-lab-bar" aria-hidden="true"><div class="bayes-lab-fill" style="width:50%"></div></div><div class="bayes-lab-actions"><button type="button" onclick="var r=this.closest('.bayes-lab'),l=parseFloat(r.dataset.l)+(2.08),n=parseInt(r.dataset.n,10)+1,p=1/(1+Math.exp(-l)),h=(r.dataset.hist+' → '+p.toFixed(2)).split(' → ').slice(-6).join(' → ');r.dataset.l=l.toFixed(4);r.dataset.n=n;r.dataset.hist=h;r.querySelector('[data-out=l]').textContent=(l>=0?'+':'')+l.toFixed(2);r.querySelector('[data-out=p]').textContent=p.toFixed(3);r.querySelector('[data-out=n]').textContent=n;r.querySelector('.bayes-lab-fill').style.width=(p*100).toFixed(1)+'%';r.querySelector('[data-out=h]').textContent=h;">관측 +2.08</button><button type="button" onclick="var r=this.closest('.bayes-lab'),l=parseFloat(r.dataset.l)+(-1.5),n=parseInt(r.dataset.n,10)+1,p=1/(1+Math.exp(-l)),h=(r.dataset.hist+' → '+p.toFixed(2)).split(' → ').slice(-6).join(' → ');r.dataset.l=l.toFixed(4);r.dataset.n=n;r.dataset.hist=h;r.querySelector('[data-out=l]').textContent=(l>=0?'+':'')+l.toFixed(2);r.querySelector('[data-out=p]').textContent=p.toFixed(3);r.querySelector('[data-out=n]').textContent=n;r.querySelector('.bayes-lab-fill').style.width=(p*100).toFixed(1)+'%';r.querySelector('[data-out=h]').textContent=h;">시야 안 미관측 −1.50</button><button type="button" class="is-reset" onclick="var r=this.closest('.bayes-lab');r.dataset.l='0';r.dataset.n='0';r.dataset.hist='0.50';r.querySelector('[data-out=l]').textContent='0.00';r.querySelector('[data-out=p]').textContent='0.500';r.querySelector('[data-out=n]').textContent='0';r.querySelector('.bayes-lab-fill').style.width='50%';r.querySelector('[data-out=h]').textContent='0.50';">초기화</button></div><div class="bayes-lab-trail" data-out="h">0.50</div></div>
 
 ![[ad-fig3-memory.jpg|왼쪽 깊이 카메라 검출 화면 오른쪽 11월 28일 주행 기억 지도와 통로 이동기 경로]]
 

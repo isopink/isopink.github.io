@@ -328,8 +328,229 @@ article {
     margin-top: 2.2em;
   }
 
-  // ── Work 단일 문서 절 분절 ─────────────────────────
+  // ── Work 상단 CSS 전용 스크롤 진행선 ───────────────
+  .work-progress {
+    display: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .work-progress {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--w-accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 60;
+      pointer-events: none;
+      animation: work-progress-grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  @keyframes work-progress-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  // ── Work 단일 문서 절 분절 및 쇼케이스 마감 ─────────
   .work-post {
+    .work-lead {
+      margin: -1.35rem 0 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--lightgray);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--gray);
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    // 미디어 프레임 통일: 0px 날카로운 모서리 + 1px 헤어라인 보더, 세로 사진 높이 제한(잘림 없음)
+    img,
+    video,
+    picture > img {
+      border-radius: 0;
+      border: 1px solid var(--lightgray);
+      box-sizing: border-box;
+      width: auto;
+      max-width: 100%;
+      max-height: 560px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    p:has(> img),
+    p:has(> video),
+    p:has(> picture) {
+      margin: 2rem 0 0.9rem;
+    }
+
+    .theme-figure {
+      margin: 2rem 0;
+
+      img {
+        max-height: none;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .theme-figure {
+        width: min(820px, calc(100vw - 3rem));
+        margin-left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    // 수식 플레이트 마감
+    .katex-display {
+      padding: 0.95rem 1.15rem;
+      margin: 1.65rem 0;
+      background: var(--highlight);
+      border-left: 2px solid var(--w-accent);
+    }
+
+    // 표 마감 (헤어라인 + 고정폭 숫자)
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.75rem 0;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+
+      th,
+      td {
+        padding: 0.65rem 0.75rem;
+        border: 0;
+        border-bottom: 1px solid var(--lightgray);
+        text-align: left;
+      }
+
+      th {
+        font-weight: 600;
+        color: var(--dark);
+        border-top: 1px solid var(--darkgray);
+        border-bottom: 1px solid var(--darkgray);
+      }
+    }
+
+    // 인터랙티브 베이즈 로그 오즈 위젯 (외부 의존성 0)
+    .bayes-lab {
+      margin: 1.75rem 0 2rem;
+      padding: 1.15rem 1.2rem;
+      border: 1px solid var(--lightgray);
+      background: var(--highlight);
+      text-align: left;
+
+      .bayes-lab-head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.55rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .bayes-lab-kicker {
+        font-family: var(--codeFont);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--w-accent);
+      }
+
+      .bayes-lab-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .bayes-lab-readout {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .bayes-lab-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+
+        span {
+          font-size: 0.75rem;
+          color: var(--gray);
+        }
+
+        strong {
+          font-family: var(--codeFont);
+          font-size: 1.05rem;
+          font-weight: 600;
+          color: var(--dark);
+          font-variant-numeric: tabular-nums;
+        }
+      }
+
+      .bayes-lab-bar {
+        height: 4px;
+        background: var(--lightgray);
+        margin-bottom: 0.95rem;
+        overflow: hidden;
+      }
+
+      .bayes-lab-fill {
+        height: 100%;
+        background: var(--w-accent);
+        transition: width 0.25s ease;
+      }
+
+      .bayes-lab-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.7rem;
+
+        button {
+          appearance: none;
+          cursor: pointer;
+          padding: 0.42rem 0.78rem;
+          border: 1px solid var(--darkgray);
+          border-radius: 0;
+          background: transparent;
+          color: var(--dark);
+          font-family: var(--bodyFont);
+          font-size: 0.8125rem;
+          line-height: 1.2;
+          transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+          &:hover {
+            background: var(--w-accent);
+            border-color: var(--w-accent);
+            color: #ffffff;
+          }
+
+          &.is-reset {
+            border-color: var(--lightgray);
+            color: var(--gray);
+
+            &:hover {
+              background: transparent;
+              border-color: var(--darkgray);
+              color: var(--dark);
+            }
+          }
+        }
+      }
+
+      .bayes-lab-trail {
+        font-family: var(--codeFont);
+        font-size: 0.75rem;
+        color: var(--gray);
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
     h3, h4 {
       scroll-margin-top: 2rem;
     }
@@ -368,6 +589,132 @@ article {
       font-weight: 600;
       line-height: 1.45;
       color: var(--dark);
+    }
+  }
+
+  // ── /Work/ 쇼케이스 목록 (Who/Writing 비간섭) ────────
+  .work-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .work-card {
+    position: relative;
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid var(--lightgray);
+
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0.5rem;
+    }
+
+    .work-card-media {
+      margin: 0 0 1.05rem;
+      border: 1px solid var(--lightgray);
+      border-radius: 0;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      transition: border-color 0.2s ease;
+
+      .theme-figure,
+      .theme-figure-light,
+      .theme-figure-dark,
+      p {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border: 0;
+        border-radius: 0;
+        transition: transform 0.35s ease;
+      }
+    }
+
+    .work-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 0.45rem;
+      font-family: var(--codeFont);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--gray);
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    .work-card-no {
+      color: var(--w-accent);
+      font-weight: 600;
+    }
+
+    .work-card-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 0 0 0.45rem;
+      text-align: left;
+
+      a,
+      a.internal {
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: -0.02em;
+        color: var(--dark);
+        text-decoration: none;
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+        }
+      }
+
+      .work-card-arrow {
+        font-family: var(--codeFont);
+        font-size: 0.95rem;
+        color: var(--gray);
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+    }
+
+    .work-card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--darkgray);
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    &:hover {
+      .work-card-media {
+        border-color: var(--darkgray);
+
+        img {
+          transform: scale(1.015);
+        }
+      }
+
+      .work-card-title a,
+      .work-card-title a.internal {
+        opacity: 1;
+      }
+
+      .work-card-arrow {
+        color: var(--w-accent);
+        transform: translateX(4px);
+      }
     }
   }
 

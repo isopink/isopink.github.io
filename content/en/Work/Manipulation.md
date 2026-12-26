@@ -1,8 +1,12 @@
 ---
 title: "Zero-Shot Arm"
 date: 2026-12-14
+description: "Bringing up two robot arms with zero-shot Dream-1 control, from pre-event calibration to a 92 °C motor scare."
+cover: "work-cover-arm-en.png"
 ---
 <div class="lang-toggle"><a href="/Work/Manipulation">KR</a></div>
+
+<div class="work-progress" aria-hidden="true"></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -13,6 +17,8 @@ Under construction.
 <div class="en-body" lang="en">
 
 <div class="work-post">
+
+<p class="work-lead">Bringing up two robot arms with zero-shot Dream-1 control, from pre-event calibration to a 92 °C motor scare.</p>
 
 ### Overview and Pre-event Setup
 
@@ -66,7 +72,7 @@ Overhead table camera view of the whole workspace.
 
 #### Event Day, a Completely Different Arm
 
-When we arrived on December 15, the arm waiting on the desk wasn't the SO-101 we had prepped on — it was a Seeed reBot B601-RS. Seven RobStride motors sit on IDs 1 to 7 with ID 7 driving the gripper, fed by a 48 V, 12.5 A Mean Well LRS-600-48 power supply over a 1 Mbps CAN bus with host ID `0xFD`. We wired CANH and CANL with 120R termination into a UTC-T01 USB-CAN adapter plugged straight into a Windows 11 laptop.
+When we arrived on December 15, the arm waiting on the desk wasn't the SO-101 we had prepped on. It was a Seeed reBot B601-RS. Seven RobStride motors sit on IDs 1 to 7 with ID 7 driving the gripper, fed by a 48 V, 12.5 A Mean Well LRS-600-48 power supply over a 1 Mbps CAN bus with host ID `0xFD`. We wired CANH and CANL with 120R termination into a UTC-T01 USB-CAN adapter plugged straight into a Windows 11 laptop.
 
 ![[ralph-rebot-wiring.jpg|reBot B601-RS arm during wiring with USB hub, control laptop, and 3D-printed camera mounts]]
 
@@ -97,7 +103,7 @@ We got complacent on the very next test. Commanding a 360° turn on ID 6 in 90°
 | 4.758 rad | 4.757 rad | 0.66 |
 | 6.328 rad | 6.184 rad | 14.00, aborted |
 
-Simultaneous motion across IDs 1 to 5 — 3 s out, 1 s hold, 3 s back with limits at torque 8 and 0.08 rad error — passed both +0.1 rad and +0.3 rad within 0.01 rad error. Even standing completely still afterward, though, ID 3 held torque 2.0 and ID 4 held torque 1.6 just fighting gravity.
+Simultaneous motion across IDs 1 to 5, moving 3 s out, holding 1 s, and returning 3 s with limits at torque 8 and 0.08 rad error, passed both +0.1 rad and +0.3 rad within 0.01 rad error. Even standing completely still afterward, though, ID 3 held torque 2.0 and ID 4 held torque 1.6 just fighting gravity.
 
 #### Motor 4 Overheating at 92 °C
 
@@ -110,6 +116,19 @@ The overheating warning screen captured in the moment: J4 sitting at 92 °C with
 ### Dream-1 Integration and Dashboard
 
 #### API Setup and Browser Control Station
+
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[arm-fig-dream1-motion-en.webp|Animated Dream-1 control loop from 320x176 dual camera input through 48x7 trajectory chunk output to 50 Hz dashboard safety limits]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[arm-fig-dream1-motion-en-dark.webp|Animated Dream-1 control loop from 320x176 dual camera input through 48x7 trajectory chunk output to 50 Hz dashboard safety limits]]
+
+</div>
+</div>
 
 Once the hardware calmed down, we hooked up Dream-1. Using the library's `seeed_faas` configuration for reBot B601-DM let the client compute inverse kinematics from end-effector poses to joint angles. The catch was that the base model assumes a bimanual YAM setup, so we mapped our single arm to the right side and padded the missing left arm with its rest pose and a black frame. Passing the reBot config cleared the missing `embodiment` error, swapping `state.right_gripper` for `state.right_grip` resolved key rejection, and adding up to 3 automatic retries carried us past two SSL drops caused by the server closing idle sessions after roughly 10 seconds.
 

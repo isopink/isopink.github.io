@@ -128,6 +128,7 @@ foreach ($md in (Get-ChildItem -LiteralPath $contentDir -Filter *.md -Recurse -F
     $raw = [System.IO.File]::ReadAllText($md.FullName)
     $targets = @([regex]::Matches($raw, '!\[\[([^\]|#]+)') | ForEach-Object { $_.Groups[1].Value })
     $targets += @([regex]::Matches($raw, '!\[[^\]]*\]\((?!https?:)<?([^)>]+)>?\)') | ForEach-Object { [uri]::UnescapeDataString($_.Groups[1].Value) })
+    $targets += @([regex]::Matches($raw, '(?mi)^cover[ \t]*:[ \t]*["'']?([^"''\r\n]+)["'']?') | ForEach-Object { $_.Groups[1].Value })
     foreach ($t in $targets) {
         $fname = ($t.Trim() -split '[\\/]')[-1]
         if ($fname -match $mediaExts) { [void]$referenced.Add($fname) }

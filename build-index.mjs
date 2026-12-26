@@ -253,8 +253,9 @@ for (const file of allFiles) {
   const { fm, body } = splitFrontmatter(fs.readFileSync(file, "utf8"));
   const title = (fmValue(fm, "title") || path.basename(rel)).replace(/\|/g, "/");
   const desc = plain(fmValue(fm, "description"));
+  const cover = fmValue(fm, "cover");
   const preview = desc ? (desc.length > PREVIEW_MAX ? desc.slice(0, PREVIEW_MAX).trimEnd() + "…" : desc) : previewFrom(body);
-  const entry = { rel, title, preview, body, date: postDate(fm, sub.toLowerCase()) };
+  const entry = { rel, title, desc, cover, preview, body, date: postDate(fm, sub.toLowerCase()) };
   const segs = sub.split("/");
   const section = isWhoRel(sub) ? "Who" : isWorkRel(sub) ? "Work" : "Writing";
   if (en) enRelMap.set(sub.toLowerCase(), rel);
@@ -365,6 +366,67 @@ function expandThemeFigures(mdBody) {
   });
 }
 
+function buildBayesLab(en) {
+  const title = en ? "Interactive Log-Odds Update" : "존재 확률 로그 오즈 실험";
+  const lLabel = en ? "log-odds l<sub>t</sub>" : "로그 오즈 l<sub>t</sub>";
+  const pLabel = en ? "probability p<sub>t</sub>" : "존재 확률 p<sub>t</sub>";
+  const nLabel = en ? "updates" : "갱신 횟수";
+  const obsBtn = en ? "Observe +2.08" : "관측 +2.08";
+  const missBtn = en ? "Missed −1.50" : "시야 안 미관측 −1.50";
+  const resetBtn = en ? "Reset" : "초기화";
+  const update = (delta) =>
+    `var r=this.closest('.bayes-lab'),l=parseFloat(r.dataset.l)+(${delta}),n=parseInt(r.dataset.n,10)+1,p=1/(1+Math.exp(-l)),h=(r.dataset.hist+' → '+p.toFixed(2)).split(' → ').slice(-6).join(' → ');r.dataset.l=l.toFixed(4);r.dataset.n=n;r.dataset.hist=h;r.querySelector('[data-out=l]').textContent=(l>=0?'+':'')+l.toFixed(2);r.querySelector('[data-out=p]').textContent=p.toFixed(3);r.querySelector('[data-out=n]').textContent=n;r.querySelector('.bayes-lab-fill').style.width=(p*100).toFixed(1)+'%';r.querySelector('[data-out=h]').textContent=h;`;
+  const reset = `var r=this.closest('.bayes-lab');r.dataset.l='0';r.dataset.n='0';r.dataset.hist='0.50';r.querySelector('[data-out=l]').textContent='0.00';r.querySelector('[data-out=p]').textContent='0.500';r.querySelector('[data-out=n]').textContent='0';r.querySelector('.bayes-lab-fill').style.width='50%';r.querySelector('[data-out=h]').textContent='0.50';`;
+  return [
+    '<div class="bayes-lab" data-l="0" data-n="0" data-hist="0.50">',
+    `<div class="bayes-lab-head"><span class="bayes-lab-title">${title}</span></div>`,
+    `<div class="bayes-lab-readout"><div class="bayes-lab-stat"><span>${lLabel}</span><strong data-out="l">0.00</strong></div><div class="bayes-lab-stat"><span>${pLabel}</span><strong data-out="p">0.500</strong></div><div class="bayes-lab-stat"><span>${nLabel}</span><strong data-out="n">0</strong></div></div>`,
+    '<div class="bayes-lab-bar" aria-hidden="true"><div class="bayes-lab-fill" style="width:50%"></div></div>',
+    `<div class="bayes-lab-actions"><button type="button" onclick="${update(2.08)}">${obsBtn}</button><button type="button" onclick="${update(-1.5)}">${missBtn}</button><button type="button" class="is-reset" onclick="${reset}">${resetBtn}</button></div>`,
+    '<div class="bayes-lab-trail" data-out="h">0.50</div>',
+    "</div>",
+  ].join("");
+}
+
+function formatWorkDate(d) {
+  if (!d || isNaN(d.getTime())) return "";
+  return `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+function renderWorkShowcase(list, emptyText, backHref, backLabel, toggleTarget, toggleLabel, introBlock = "", noticeBlock = "", en = false) {
+  const lines = [START, "", langToggleBlock(toggleTarget, toggleLabel), ""];
+  if (noticeBlock) lines.push(noticeBlock, "");
+  if (introBlock) lines.push(introBlock, "");
+  lines.push('<div class="work-showcase">', "");
+  if (list.length === 0 && !introBlock) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
+  for (let i = 0; i < list.length; i++) {
+    const p = list[i];
+    const num = String(i + 1).padStart(2, "0");
+    const ym = formatWorkDate(p.date);
+    const coverHtml = p.cover
+      ? [
+          '<div class="work-card-media">',
+          "",
+          expandThemeFigures(`![[${p.cover}|${escHtml(p.title)} ${en ? "cover" : "대표 이미지"}]]`),
+          "",
+          "</div>",
+          "",
+        ].join("\n")
+      : "";
+    lines.push(
+      '<div class="work-card">',
+      "",
+      coverHtml + `<div class="work-card-title"><a href="${toHref(p.rel)}">${escHtml(p.title)}</a><span class="work-card-arrow" aria-hidden="true">→</span></div>`,
+      p.desc ? `<p class="work-card-desc">${escHtml(p.desc)}</p>` : "",
+      "",
+      "</div>",
+      "",
+    );
+  }
+  lines.push("</div>", "", `<p class="back-link"><a href="${backHref}">${backLabel}</a></p>`, "", END, "");
+  return lines.join("\n");
+}
+
 function buildHomeNoticeBlock(content) {
   if (!content) return "";
   return `<div class="home-notice"><div class="notice-text">\n\n${content}\n\n</div></div>`;
@@ -404,12 +466,19 @@ for (const file of allFiles) {
   const bottomNav = nextAnchor
     ? `<div class="back-link back-link-row"><a href="${parentHref}">${escHtml(parentLabel)}</a>${nextAnchor}</div>`
     : back;
-  const cleanBody = expandThemeFigures(body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD");
+  const rawTrimmed = body.replace(/^\s+/, "").replace(/\s*$/, "") || "TBD";
   const isWorkPost = section === "Work";
-  const workBody = isWorkPost ? `<div class="work-post">\n\n${cleanBody}\n\n</div>` : cleanBody;
+  const withWidgets = isWorkPost
+    ? rawTrimmed.replace(/(!\[\[ad-fig-kalman-v2[^\]]*\]\])/, (m) => `${m}\n\n${buildBayesLab(en)}`)
+    : rawTrimmed;
+  const cleanBody = expandThemeFigures(withWidgets);
+  const workDesc = isWorkPost ? plain(fmValue(fm, "description")) : "";
+  const workLead = workDesc ? `<p class="work-lead">${escHtml(workDesc)}</p>\n\n` : "";
+  const workBody = isWorkPost ? `<div class="work-post">\n\n${workLead}${cleanBody}\n\n</div>` : cleanBody;
   const wrappedBody = en ? `<div class="en-body" lang="en">\n\n${workBody}\n\n</div>` : workBody;
   const notice = en ? enNoticeBlock : koNoticeBlock;
   const parts = [toggle];
+  if (isWorkPost) parts.push('<div class="work-progress" aria-hidden="true"></div>');
   if (notice) parts.push(notice);
   if (prevLink) parts.push(prevLink);
   parts.push(wrappedBody);
@@ -592,7 +661,7 @@ const koWorkIntro = buildSectionToggle(koWorkContent, "소개", false);
 const koWritingIntro = buildSectionToggle(koWritingContent, "소개", false);
 upsertSection(indexPath, siteName, siteName, koHomeNav);
 upsertSection(whoIndexPath, "Who", siteName, renderPostList(koWhoPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Who/index", "EN", koWhoBio, koNoticeBlock));
-upsertSection(workIndexPath, "Work", siteName, renderPostList(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "Home", "en/Work/index", "EN", koWorkIntro, koNoticeBlock));
+upsertSection(workIndexPath, "Work", siteName, renderWorkShowcase(koWorkPosts, "아직 올라온 작업이 없습니다.", "/", "Home", "en/Work/index", "EN", koWorkIntro, koNoticeBlock, false));
 upsertSection(writingIndexPath, "Writing", siteName, renderPostList(koWritingPosts, "아직 올라온 글이 없습니다.", "/", "Home", "en/Writing/index", "EN", koWritingIntro, koNoticeBlock));
 
 // ── 영어 페이지 (/en) ─────────────────────────────
@@ -617,7 +686,7 @@ const enWorkIntro = buildSectionToggle(enWorkContent, "About", true);
 const enWritingIntro = buildSectionToggle(enWritingContent, "About", true);
 upsertSection(enIndexPath, siteName, siteName, enHomeNav);
 upsertSection(enWhoIndexPath, "Who", siteName, renderPostList(enWhoPosts, "No posts yet.", "/en/", "Home", "Who/index", "KR", enWhoBio, enNoticeBlock));
-upsertSection(enWorkIndexPath, "Work", siteName, renderPostList(enWorkPosts, "No works yet.", "/en/", "Home", "Work/index", "KR", enWorkIntro, enNoticeBlock));
+upsertSection(enWorkIndexPath, "Work", siteName, renderWorkShowcase(enWorkPosts, "No works yet.", "/en/", "Home", "Work/index", "KR", enWorkIntro, enNoticeBlock, true));
 upsertSection(enWritingIndexPath, "Writing", siteName, renderPostList(enWritingPosts, "No writings yet.", "/en/", "Home", "Writing/index", "KR", enWritingIntro, enNoticeBlock));
 
 if (datesDirty) {

@@ -1,8 +1,12 @@
 ---
 title: "Zero-Shot Arm"
 date: 2026-12-14
+description: "별도 학습 없는 Dream-1 모델로 사전 미팅부터 대회 당일까지 두 로봇 팔을 붙잡은 기록."
+cover: "work-cover-arm.png"
 ---
 <div class="lang-toggle"><a href="/en/Work/Manipulation">EN</a></div>
+
+<div class="work-progress" aria-hidden="true"></div>
 
 <div class="home-notice"><div class="notice-text">
 
@@ -11,6 +15,8 @@ date: 2026-12-14
 </div></div>
 
 <div class="work-post">
+
+<p class="work-lead">별도 학습 없는 Dream-1 모델로 사전 미팅부터 대회 당일까지 두 로봇 팔을 붙잡은 기록.</p>
 
 ### 개요와 사전 준비
 
@@ -108,6 +114,19 @@ ID 1부터 5까지 동시에 움직이는 시험에서는 3초 이동, 1초 유�
 ### Dream-1 연동과 대시보드
 
 #### API 연결과 브라우저 대시보드 구축
+
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[arm-fig-dream1-motion.webp|320x176 양안 카메라 입력에서 Dream-1 역기구학 48x7 청크 출력, 50 Hz 대시보드 안전 제한까지 이어지는 제어 루프 애니메이션]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[arm-fig-dream1-motion-dark.webp|320x176 양안 카메라 입력에서 Dream-1 역기구학 48x7 청크 출력, 50 Hz 대시보드 안전 제한까지 이어지는 제어 루프 애니메이션]]
+
+</div>
+</div>
 
 하드웨어를 겨우 진정시키고 Dream-1을 붙였다. Dream Labs 라이브러리에 들어 있는 reBot B601-DM 설정 `seeed_faas`를 쓰면 손끝 자세를 관절 각도로 바꾸는 역기구학을 클라이언트에서 계산할 수 있다. 문제는 기본 모델이 양팔 로봇인 YAM 기준이라는 점이었다. 실제 팔 한 대를 오른팔로 넣고, 없는 왼팔은 휴식 자세와 검은 화면으로 채워 넣었다. `embodiment` 누락 오류는 reBot 설정을 같이 넘겨 풀었고, 거부되던 `state.right_gripper` 키는 `state.right_grip`으로 바꿨다. 서버가 10초쯤 요청이 없으면 세션을 닫아 버려 닫힌 연결을 재사용하다 SSL이 두 번 끊겼는데, 최대 3회 자동 재시도를 걸어 넘겼다.
 
