@@ -17,7 +17,7 @@ Under construction.
 
 - [[en/Work/Autonomous Drive|Where Is My Cup]]
 
-- [[en/Work/Manipulation|Zero Shot Arm]]
+- [[en/Work/Manipulation|Zero-Shot Arm]]
 
 </div>
 

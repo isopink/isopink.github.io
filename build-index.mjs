@@ -542,6 +542,7 @@ const WORK_ORDER = [
   "Where Is My Cup",
   "Autonomous Drive",
   "Autonomous Flight",
+  "Zero-Shot Arm",
   "Zero Shot Arm",
   "Manipulation",
   "Sim2Real",

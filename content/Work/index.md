@@ -17,7 +17,7 @@ description: "W"
 
 - [[Work/Autonomous Drive|Where Is My Cup]]
 
-- [[Work/Manipulation|Zero Shot Arm]]
+- [[Work/Manipulation|Zero-Shot Arm]]
 
 </div>
 

@@ -1,5 +1,5 @@
 ---
-title: "Zero Shot Arm"
+title: "Zero-Shot Arm"
 date: 2026-12-14
 ---
 <div class="lang-toggle"><a href="/Work/Manipulation">KR</a></div>
@@ -84,7 +84,7 @@ Joint testing started with the gripper. Stepping ID 7 from 0 rad by 0.2 rad acro
 
 Wrist camera view of gripper travel: 0 rad closed on the left, 3.0 rad open on the right.
 
-### Collision, Overheating, and Control Stack
+### Collision and Overheating
 
 #### Wrist ID 6 Collision
 
@@ -107,7 +107,9 @@ That holding load triggered the second incident. During range measurement with t
 
 Overheating warning screen showing J4 at 92 °C with torque active.
 
-#### Dream-1 API Integration and Dashboard
+### Dream-1 Integration and Dashboard
+
+#### API Setup and Browser Control Station
 
 With the hardware stabilized, we connected Dream-1 using the library's `seeed_faas` configuration for client-side inverse kinematics. Because the base model expects a bimanual YAM setup, our single arm mapped to the right arm while the left filled with its rest pose and a black frame. Passing the reBot configuration resolved missing `embodiment` errors, switching `state.right_gripper` to `state.right_grip` on a 0-to-1 scale fixed key rejection, and adding up to 3 automatic retries absorbed two SSL disconnects caused by the server closing idle sessions after roughly 10 seconds.
 
