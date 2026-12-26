@@ -15,9 +15,9 @@ Under construction.
 
 <div class="post-list">
 
-- [[en/Work/Autonomous Drive|Autonomous Drive]]
+- [[en/Work/Autonomous Drive|Where Is My Cup]]
 
-- [[en/Work/Manipulation|Manipulation]]
+- [[en/Work/Manipulation|Zero Shot Arm]]
 
 </div>
 

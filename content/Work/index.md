@@ -15,9 +15,9 @@ description: "W"
 
 <div class="post-list">
 
-- [[Work/Autonomous Drive|Autonomous Drive]]
+- [[Work/Autonomous Drive|Where Is My Cup]]
 
-- [[Work/Manipulation|Manipulation]]
+- [[Work/Manipulation|Zero Shot Arm]]
 
 </div>
 

@@ -1,5 +1,5 @@
 ---
-title: "Manipulation"
+title: "Zero Shot Arm"
 date: 2026-12-14
 ---
 <div class="lang-toggle"><a href="/Work/Manipulation">KR</a></div>
@@ -9,10 +9,6 @@ date: 2026-12-14
 Under construction.
 
 </div></div>
-
-<nav class="work-toc" aria-label="Contents"><div class="work-toc-title">Contents</div><ul><li class="toc-h3"><a href="#so-101">SO-101</a></li><li class="toc-h4"><a href="#overview">Overview</a></li><li class="toc-h4"><a href="#hardware">Hardware</a></li><li class="toc-h4"><a href="#monitoring">Monitoring</a></li><li class="toc-h4"><a href="#calibration">Calibration</a></li><li class="toc-h4"><a href="#control-model">Control Model</a></li><li class="toc-h4"><a href="#wsl2-environment">WSL2 Environment</a></li><li class="toc-h4"><a href="#camera-placement">Camera Placement</a></li><li class="toc-h4"><a href="#pre-event-status">Pre-event Status</a></li><li class="toc-h3"><a href="#rebot-b601-rs">reBot B601-RS</a></li><li class="toc-h4"><a href="#overview-1">Overview</a></li><li class="toc-h4"><a href="#hardware-1">Hardware</a></li><li class="toc-h4"><a href="#cameras">Cameras</a></li><li class="toc-h4"><a href="#can-bring-up">CAN Bring-up</a></li><li class="toc-h4"><a href="#gripper">Gripper</a></li><li class="toc-h4"><a href="#wrist-collision">Wrist Collision</a></li><li class="toc-h4"><a href="#simultaneous-motion">Simultaneous Motion</a></li><li class="toc-h4"><a href="#motor-4-overheating">Motor 4 Overheating</a></li><li class="toc-h4"><a href="#dream-1-integration">Dream-1 Integration</a></li><li class="toc-h4"><a href="#joint-directions">Joint Directions</a></li><li class="toc-h4"><a href="#dashboard">Dashboard</a></li><li class="toc-h4"><a href="#final-demo">Final Demo</a></li><li class="toc-h4"><a href="#next-steps">Next Steps</a></li><li class="toc-h4"><a href="#references">References</a></li></ul></nav>
-
-<details class="work-toc-inline"><summary>Contents</summary><ul><li class="toc-h3"><a href="#so-101">SO-101</a></li><li class="toc-h4"><a href="#overview">Overview</a></li><li class="toc-h4"><a href="#hardware">Hardware</a></li><li class="toc-h4"><a href="#monitoring">Monitoring</a></li><li class="toc-h4"><a href="#calibration">Calibration</a></li><li class="toc-h4"><a href="#control-model">Control Model</a></li><li class="toc-h4"><a href="#wsl2-environment">WSL2 Environment</a></li><li class="toc-h4"><a href="#camera-placement">Camera Placement</a></li><li class="toc-h4"><a href="#pre-event-status">Pre-event Status</a></li><li class="toc-h3"><a href="#rebot-b601-rs">reBot B601-RS</a></li><li class="toc-h4"><a href="#overview-1">Overview</a></li><li class="toc-h4"><a href="#hardware-1">Hardware</a></li><li class="toc-h4"><a href="#cameras">Cameras</a></li><li class="toc-h4"><a href="#can-bring-up">CAN Bring-up</a></li><li class="toc-h4"><a href="#gripper">Gripper</a></li><li class="toc-h4"><a href="#wrist-collision">Wrist Collision</a></li><li class="toc-h4"><a href="#simultaneous-motion">Simultaneous Motion</a></li><li class="toc-h4"><a href="#motor-4-overheating">Motor 4 Overheating</a></li><li class="toc-h4"><a href="#dream-1-integration">Dream-1 Integration</a></li><li class="toc-h4"><a href="#joint-directions">Joint Directions</a></li><li class="toc-h4"><a href="#dashboard">Dashboard</a></li><li class="toc-h4"><a href="#final-demo">Final Demo</a></li><li class="toc-h4"><a href="#next-steps">Next Steps</a></li><li class="toc-h4"><a href="#references">References</a></li></ul></details>
 
 <div class="en-body" lang="en">
 
