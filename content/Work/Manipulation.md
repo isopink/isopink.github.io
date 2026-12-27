@@ -2,7 +2,6 @@
 title: "Zero-Shot Arm"
 date: 2026-12-14
 description: "별도 학습 없는 Dream-1 모델로 사전 미팅부터 대회 당일까지 두 로봇 팔을 붙잡은 기록."
-cover: "work-cover-arm.png"
 ---
 <div class="lang-toggle"><a href="/en/Work/Manipulation">EN</a></div>
 
@@ -138,19 +137,6 @@ ID 1부터 5까지 동시에 움직이는 시험에서는 3초 이동, 1초 유�
 </div>
 
 ### Dream-1 연동과 대시보드
-
-<div class="theme-figure">
-<div class="theme-figure-light">
-
-![[arm-fig-dream1-motion.webp|320x176 양안 카메라 입력에서 Dream-1 역기구학 48x7 청크 출력, 50 Hz 대시보드 안전 제한까지 이어지는 제어 루프 애니메이션]]
-
-</div>
-<div class="theme-figure-dark">
-
-![[arm-fig-dream1-motion-dark.webp|320x176 양안 카메라 입력에서 Dream-1 역기구학 48x7 청크 출력, 50 Hz 대시보드 안전 제한까지 이어지는 제어 루프 애니메이션]]
-
-</div>
-</div>
 
 하드웨어를 겨우 진정시키고 Dream-1을 붙였다. Dream Labs 라이브러리에 들어 있는 reBot B601-DM 설정 `seeed_faas`를 쓰면 손끝 자세를 관절 각도로 바꾸는 역기구학을 클라이언트에서 계산할 수 있다.
 

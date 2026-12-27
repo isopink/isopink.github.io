@@ -431,20 +431,10 @@ function renderWorkShowcase(list, emptyText, backHref, backLabel, toggleTarget, 
   if (list.length === 0 && !introBlock) lines.push(`<p class="empty-list">${emptyText}</p>`, "");
   for (let i = 0; i < list.length; i++) {
     const p = list[i];
-    const coverHtml = p.cover
-      ? [
-          '<div class="work-card-media">',
-          "",
-          expandThemeFigures(`![[${p.cover}|${escHtml(p.title)} ${en ? "cover" : "대표 이미지"}]]`),
-          "",
-          "</div>",
-          "",
-        ].join("\n")
-      : "";
     lines.push(
       '<div class="work-card">',
       "",
-      coverHtml + `<div class="work-card-title"><a href="${toHref(p.rel)}">${escHtml(p.title)}</a><span class="work-card-arrow" aria-hidden="true">→</span></div>`,
+      `<div class="work-card-title"><a href="${toHref(p.rel)}">${escHtml(p.title)}</a><span class="work-card-arrow" aria-hidden="true">→</span></div>`,
       p.desc ? `<p class="work-card-desc">${escHtml(p.desc)}</p>` : "",
       "",
       "</div>",
@@ -498,7 +488,7 @@ for (const file of allFiles) {
   const isWorkPost = section === "Work";
   const withWidgets = isWorkPost
     ? wrapWorkCaptions(
-        rawTrimmed.replace(/(!\[\[ad-fig-kalman-v2[^\]]*\]\])/, (m) => `${m}\n\n${buildBayesLab(en)}`),
+        rawTrimmed.replace(/(!\[\[ad-fig3-memory\.jpg[^\]]*\]\])/, (m) => `${buildBayesLab(en)}\n\n${m}`),
       )
     : rawTrimmed;
   const cleanBody = expandThemeFigures(withWidgets);

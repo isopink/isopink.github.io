@@ -2,7 +2,6 @@
 title: "Zero-Shot Arm"
 date: 2026-12-14
 description: "Bringing up two robot arms with zero-shot Dream-1 control, from pre-event calibration to a 92 °C motor scare."
-cover: "work-cover-arm-en.png"
 ---
 <div class="lang-toggle"><a href="/Work/Manipulation">KR</a></div>
 
@@ -140,19 +139,6 @@ The overheating warning screen captured in the moment: J4 sitting at 92 °C with
 </div>
 
 ### Dream-1 Integration and Dashboard
-
-<div class="theme-figure">
-<div class="theme-figure-light">
-
-![[arm-fig-dream1-motion-en.webp|Animated Dream-1 control loop from 320x176 dual camera input through 48x7 trajectory chunk output to 50 Hz dashboard safety limits]]
-
-</div>
-<div class="theme-figure-dark">
-
-![[arm-fig-dream1-motion-en-dark.webp|Animated Dream-1 control loop from 320x176 dual camera input through 48x7 trajectory chunk output to 50 Hz dashboard safety limits]]
-
-</div>
-</div>
 
 Once the hardware calmed down, we hooked up Dream-1. Using the library's `seeed_faas` configuration for reBot B601-DM let the client compute inverse kinematics from end-effector poses to joint angles.
 

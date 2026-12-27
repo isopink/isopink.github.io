@@ -2,7 +2,6 @@
 title: "Where Is My Cup"
 date: 2026-12-12
 description: "실습실을 순찰하며 물건을 확률로 기억하고, 음성 질문에 직접 찾아가 확인하는 로봇."
-cover: "work-cover-cup.png"
 ---
 <div class="lang-toggle"><a href="/en/Work/Autonomous-Drive">EN</a></div>
 
@@ -55,12 +54,12 @@ TurtleBot3 플레이트를 3층으로 쌓았다. 부품을 먼저 얹고 나중�
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig2-system-motion-slow.webp|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 애니메이션]]
+![[ad-fig2-system-v2.png|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 도식]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig2-system-motion-slow-dark.webp|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 애니메이션]]
+![[ad-fig2-system-v2-dark.png|순찰과 기억, 음성 질문, 후보 순위, 이동, 재확인, 1차 미발견 재시도 루프와 2차 발견 보고 흐름 도식]]
 
 </div>
 </div>
@@ -99,12 +98,12 @@ $$\text{score}_k = \frac{q \cdot f_k}{\|q\|\|f_k\|} \cdot p_k$$
 <div class="theme-figure">
 <div class="theme-figure-light">
 
-![[ad-fig-coord-motion-slow.webp|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 애니메이션]]
+![[ad-fig-coord.png|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 도식]]
 
 </div>
 <div class="theme-figure-dark">
 
-![[ad-fig-coord-motion-slow-dark.webp|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 애니메이션]]
+![[ad-fig-coord-dark.png|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 도식]]
 
 </div>
 </div>
@@ -128,19 +127,6 @@ $$l_t = l_{t-1} + \ln \frac{P(z_t \mid m)}{P(z_t \mid \neg m)}, \qquad p_t = \fr
 물체가 실제로 있을 때 검출될 확률을 0.8, 없을 때 오검출될 확률을 0.1로 잡았다. 계산해 보면 물체가 보일 때마다 로그 오즈에 $+2.08$이 쌓이고, 시야 안에 있어야 할 자리에서 안 보이면 $-1.50$이 깎인다.
 
 의미 유사도가 아무리 높아도 최근에 안 보인 자리는 자연스럽게 뒤로 밀린다. 이미 치워진 옛날 자리를 먼저 찾아가는 헛수고가 확 줄어든다.
-
-<div class="theme-figure">
-<div class="theme-figure-light">
-
-![[ad-fig-kalman-v2.webp|정지 상태 칼만 필터 공분산 융합과 베이즈 로그 오즈 시그모이드 갱신, 표준편차 3 cm 하한 애니메이션]]
-
-</div>
-<div class="theme-figure-dark">
-
-![[ad-fig-kalman-v2-dark.webp|정지 상태 칼만 필터 공분산 융합과 베이즈 로그 오즈 시그모이드 갱신, 표준편차 3 cm 하한 애니메이션]]
-
-</div>
-</div>
 
 <div class="bayes-lab" data-l="0" data-n="0" data-hist="0.50"><div class="bayes-lab-head"><span class="bayes-lab-title">존재 확률 로그 오즈 실험</span></div><div class="bayes-lab-readout"><div class="bayes-lab-stat"><span>로그 오즈 l<sub>t</sub></span><strong data-out="l">0.00</strong></div><div class="bayes-lab-stat"><span>존재 확률 p<sub>t</sub></span><strong data-out="p">0.500</strong></div><div class="bayes-lab-stat"><span>갱신 횟수</span><strong data-out="n">0</strong></div></div><div class="bayes-lab-bar" aria-hidden="true"><div class="bayes-lab-fill" style="width:50%"></div></div><div class="bayes-lab-actions"><button type="button" data-bayes="obs">관측 +2.08</button><button type="button" data-bayes="miss">시야 안 미관측 −1.50</button><button type="button" class="is-reset" data-bayes="reset">초기화</button></div><div class="bayes-lab-trail" data-out="h">0.50</div></div>
 
@@ -176,19 +162,6 @@ $$x^* = \arg\min_{x} \sum_{(i,j) \in \mathcal{C}} e_{ij}(x_i, x_j)^{\top} \Omega
 오도메트리 입력 $u_t$로 각 파티클을 $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$처럼 흩뿌린 뒤, 현재 LiDAR 스캔 $z_t$가 원본 지도와 얼마나 잘 맞는지로 가중치 $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$를 매기고 저분산 $1/J$ 간격으로 리샘플링한다.
 
 혹시 주행 중 완전히 길을 잃어도 지도 전체에 파티클을 고르게 다시 뿌려 위치를 찾는 MCL 기반 재위치 기능을 붙여 뒀다. 한 번 복구하는 데 약 9초가 걸린다.
-
-<div class="theme-figure">
-<div class="theme-figure-light">
-
-![[ad-fig-amcl-v2.webp|240빔 스캔 기반 AMCL 파티클 가중치 갱신과 저분산 1/J 재표본화 룰러 애니메이션]]
-
-</div>
-<div class="theme-figure-dark">
-
-![[ad-fig-amcl-v2-dark.webp|240빔 스캔 기반 AMCL 파티클 가중치 갱신과 저분산 1/J 재표본화 룰러 애니메이션]]
-
-</div>
-</div>
 
 ### 실기에서 쏟아진 39건의 문제
 

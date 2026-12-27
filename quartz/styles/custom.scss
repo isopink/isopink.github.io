@@ -600,50 +600,22 @@ article {
     }
   }
 
-  // ── /Work/ 쇼케이스 목록 (Who/Writing 비간섭) ────────
+  // ── /Work/ 쇼케이스 목록 (Who/Writing 비간섭, 썸네일 없음) ──
   .work-showcase {
     display: flex;
     flex-direction: column;
-    gap: 2.75rem;
+    gap: 1.75rem;
     margin-top: 0.75rem;
   }
 
   .work-card {
     position: relative;
-    padding-bottom: 2.25rem;
+    padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--lightgray);
 
     &:last-child {
       border-bottom: 0;
       padding-bottom: 0.5rem;
-    }
-
-    .work-card-media {
-      margin: 0 0 1.05rem;
-      border: 1px solid var(--lightgray);
-      border-radius: 0;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      transition: border-color 0.2s ease;
-
-      .theme-figure,
-      .theme-figure-light,
-      .theme-figure-dark,
-      p {
-        margin: 0;
-        width: 100%;
-        height: 100%;
-      }
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        border: 0;
-        border-radius: 0;
-        transition: transform 0.35s ease;
-      }
     }
 
     .work-card-meta {
@@ -706,14 +678,6 @@ article {
     }
 
     &:hover {
-      .work-card-media {
-        border-color: var(--darkgray);
-
-        img {
-          transform: scale(1.015);
-        }
-      }
-
       .work-card-title a,
       .work-card-title a.internal {
         opacity: 1;
