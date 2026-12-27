@@ -97,6 +97,8 @@ On the real robot, detection plus feature extraction took 130 ms on average and 
 </div>
 </div>
 
+A bounding box on the screen doesn't tell the wheels where to go. Pixel coordinates $u, v$ and depth $Z$ have to go through three transforms to land on the map.
+
 <div class="theme-figure">
 <div class="theme-figure-light">
 
@@ -109,8 +111,6 @@ On the real robot, detection plus feature extraction took 130 ms on average and 
 
 </div>
 </div>
-
-A bounding box on the screen doesn't tell the wheels where to go. Pixel coordinates $u, v$ and depth $Z$ have to go through three transforms to land on the map.
 
 First the inverse camera intrinsic matrix $K$ lifts the pixel into 3D camera coordinates. Then the mounting transform $B$ shifts it into the robot frame, and AMCL's current robot pose $A$ drops it into the global map frame.
 

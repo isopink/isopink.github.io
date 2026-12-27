@@ -17,14 +17,14 @@ Under construction.
 
 <div class="work-card">
 
-<div class="work-card-title"><a href="/en/Work/Autonomous-Drive">Where Is My Cup</a><span class="work-card-arrow" aria-hidden="true">→</span></div>
+<div class="work-card-title"><a href="/en/Work/Autonomous-Drive">Where Is My Cup</a></div>
 <p class="work-card-desc">A robot that patrols a lab, remembers objects with probability, and drives back to verify them on voice command.</p>
 
 </div>
 
 <div class="work-card">
 
-<div class="work-card-title"><a href="/en/Work/Manipulation">Zero-Shot Arm</a><span class="work-card-arrow" aria-hidden="true">→</span></div>
+<div class="work-card-title"><a href="/en/Work/Manipulation">Zero-Shot Arm</a></div>
 <p class="work-card-desc">Bringing up two robot arms with zero-shot Dream-1 control, from pre-event calibration to a 92 °C motor scare.</p>
 
 </div>

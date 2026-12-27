@@ -434,7 +434,7 @@ function renderWorkShowcase(list, emptyText, backHref, backLabel, toggleTarget, 
     lines.push(
       '<div class="work-card">',
       "",
-      `<div class="work-card-title"><a href="${toHref(p.rel)}">${escHtml(p.title)}</a><span class="work-card-arrow" aria-hidden="true">→</span></div>`,
+      `<div class="work-card-title"><a href="${toHref(p.rel)}">${escHtml(p.title)}</a></div>`,
       p.desc ? `<p class="work-card-desc">${escHtml(p.desc)}</p>` : "",
       "",
       "</div>",
