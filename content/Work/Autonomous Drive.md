@@ -1,5 +1,5 @@
 ---
-title: "Where Is My Cup"
+title: "Bayesian Object Search"
 date: 2026-12-12
 description: "실습실을 순찰하며 물건을 확률로 기억하고, 음성 질문에 직접 찾아가 확인하는 로봇."
 ---
@@ -294,14 +294,21 @@ $$x^* = \arg\min_{x} \sum_{(i,j) \in \mathcal{C}} e_{ij}(x_i, x_j)^{\top} \Omega
 
 ### 출처
 
-- S. Thrun, W. Burgard, and D. Fox, Probabilistic Robotics. MIT Press, 2005.
-- A. Radford et al., "Learning transferable visual models from natural language supervision," in Proc. ICML, 2021.
-- M. Minderer et al., "Simple open-vocabulary object detection with vision transformers," in Proc. ECCV, 2022.
-- W. Hess, D. Kohler, H. Rapp, and D. Andor, "Real-time loop closure in 2D LIDAR SLAM," in Proc. ICRA, 2016.
-- S. Macenski, F. Martín, R. White, and J. Ginés Clavero, "The Marathon 2: A navigation system," in Proc. IROS, 2020.
-- A. Radford et al., "Robust speech recognition via large-scale weak supervision," in Proc. ICML, 2023.
-- 지능형로봇 강의자료, 서울시립대학교, 2026년 2학기.
-- J. M. Correia Marques, A. Zhai, S. Wang, and K. Hauser, "On the overconfidence problem in semantic 3D mapping," in Proc. ICRA, 2024.
+[1] S. Thrun, W. Burgard, and D. Fox, Probabilistic Robotics. MIT Press, 2005.
+
+[2] A. Radford et al., "Learning transferable visual models from natural language supervision," in Proc. ICML, 2021.
+
+[3] M. Minderer et al., "Simple open-vocabulary object detection with vision transformers," in Proc. ECCV, 2022.
+
+[4] W. Hess, D. Kohler, H. Rapp, and D. Andor, "Real-time loop closure in 2D LIDAR SLAM," in Proc. ICRA, 2016.
+
+[5] S. Macenski, F. Martín, R. White, and J. Ginés Clavero, "The Marathon 2: A navigation system," in Proc. IROS, 2020.
+
+[6] A. Radford et al., "Robust speech recognition via large-scale weak supervision," in Proc. ICML, 2023.
+
+[7] 지능형로봇 강의자료, 서울시립대학교, 2026년 2학기.
+
+[8] J. M. Correia Marques, A. Zhai, S. Wang, and K. Hauser, "On the overconfidence problem in semantic 3D mapping," in Proc. ICRA, 2024.
 
 </div>
 

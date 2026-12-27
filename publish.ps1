@@ -9,7 +9,8 @@ $ErrorActionPreference = 'Continue'
 $vault = $env:VAULT_PATH
 if (-not $vault) {
     $gdriveKo = "G:\$([char]0xB0B4) $([char]0xB4DC)$([char]0xB77C)$([char]0xC774)$([char]0xBE0C)\S.lee"
-    $candidates = @('C:\Users\W11\Desktop\S.Lee', $gdriveKo, 'G:\My Drive\S.lee', (Join-Path $HOME 'Desktop\S.Lee'))
+    $gdriveOtherKo = "G:\$([char]0xB2E4)$([char]0xB978) $([char]0xCEF4)$([char]0xD4E8)$([char]0xD130)\$([char]0xB0B4) $([char]0xB178)$([char]0xD2B8)$([char]0xBD81)\S.Lee"
+    $candidates = @('C:\Users\W11\Desktop\S.Lee', $gdriveKo, $gdriveOtherKo, 'G:\My Drive\S.lee', (Join-Path $HOME 'Desktop\S.Lee'))
     $vault = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 }
 if (-not $vault) { Write-Host 'ERROR: vault folder not found. Set VAULT_PATH.'; exit 1 }

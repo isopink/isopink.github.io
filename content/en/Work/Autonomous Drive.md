@@ -1,5 +1,5 @@
 ---
-title: "Where Is My Cup"
+title: "Bayesian Object Search"
 date: 2026-12-12
 description: "A robot that patrols a lab, remembers objects with probability, and drives back to verify them on voice command."
 ---
@@ -296,14 +296,21 @@ We ended up with a robot that runs end to end in the lab, from voice question th
 
 ### Sources
 
-- S. Thrun, W. Burgard, and D. Fox, Probabilistic Robotics. MIT Press, 2005.
-- A. Radford et al., "Learning transferable visual models from natural language supervision," in Proc. ICML, 2021.
-- M. Minderer et al., "Simple open-vocabulary object detection with vision transformers," in Proc. ECCV, 2022.
-- W. Hess, D. Kohler, H. Rapp, and D. Andor, "Real-time loop closure in 2D LIDAR SLAM," in Proc. ICRA, 2016.
-- S. Macenski, F. Martín, R. White, and J. Ginés Clavero, "The Marathon 2: A navigation system," in Proc. IROS, 2020.
-- A. Radford et al., "Robust speech recognition via large-scale weak supervision," in Proc. ICML, 2023.
-- Intelligent Robotics lecture notes, University of Seoul, fall 2026.
-- J. M. Correia Marques, A. Zhai, S. Wang, and K. Hauser, "On the overconfidence problem in semantic 3D mapping," in Proc. ICRA, 2024.
+[1] S. Thrun, W. Burgard, and D. Fox, Probabilistic Robotics. MIT Press, 2005.
+
+[2] A. Radford et al., "Learning transferable visual models from natural language supervision," in Proc. ICML, 2021.
+
+[3] M. Minderer et al., "Simple open-vocabulary object detection with vision transformers," in Proc. ECCV, 2022.
+
+[4] W. Hess, D. Kohler, H. Rapp, and D. Andor, "Real-time loop closure in 2D LIDAR SLAM," in Proc. ICRA, 2016.
+
+[5] S. Macenski, F. Martín, R. White, and J. Ginés Clavero, "The Marathon 2: A navigation system," in Proc. IROS, 2020.
+
+[6] A. Radford et al., "Robust speech recognition via large-scale weak supervision," in Proc. ICML, 2023.
+
+[7] Intelligent Robotics lecture notes, University of Seoul, fall 2026.
+
+[8] J. M. Correia Marques, A. Zhai, S. Wang, and K. Hauser, "On the overconfidence problem in semantic 3D mapping," in Proc. ICRA, 2024.
 
 </div>
 

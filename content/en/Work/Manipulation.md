@@ -1,5 +1,5 @@
 ---
-title: "Zero-Shot Arm"
+title: "Zero-Shot Manipulation"
 date: 2026-12-14
 description: "Bringing up two robot arms with zero-shot Dream-1 control, from pre-event calibration to a 92 °C motor scare."
 ---
@@ -189,8 +189,9 @@ If we take another swing at it, the order is obvious: verify that dashboard temp
 
 ### References
 
-- Dream Labs, "Dream-1 Documentation," docs.dreamlabs.ai, 2026.
-- Seeed Studio, "reBot B601-RS Getting Started," wiki.seeedstudio.com, 2026.
+[1] Dream Labs, "Dream-1 Documentation," docs.dreamlabs.ai, 2026.
+
+[2] Seeed Studio, "reBot B601-RS Getting Started," wiki.seeedstudio.com, 2026.
 
 </div>
 

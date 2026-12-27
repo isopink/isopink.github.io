@@ -1,5 +1,5 @@
 ---
-title: "Zero-Shot Arm"
+title: "Zero-Shot Manipulation"
 date: 2026-12-14
 description: "별도 학습 없는 Dream-1 모델로 사전 미팅부터 대회 당일까지 두 로봇 팔을 붙잡은 기록."
 ---
@@ -187,8 +187,9 @@ ID 1부터 5까지 동시에 움직이는 시험에서는 3초 이동, 1초 유�
 
 ### 출처
 
-- Dream Labs, "Dream-1 Documentation," docs.dreamlabs.ai, 2026.
-- Seeed Studio, "reBot B601-RS Getting Started," wiki.seeedstudio.com, 2026.
+[1] Dream Labs, "Dream-1 Documentation," docs.dreamlabs.ai, 2026.
+
+[2] Seeed Studio, "reBot B601-RS Getting Started," wiki.seeedstudio.com, 2026.
 
 </div>
 

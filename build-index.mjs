@@ -435,7 +435,6 @@ function renderWorkShowcase(list, emptyText, backHref, backLabel, toggleTarget, 
       '<div class="work-card">',
       "",
       `<div class="work-card-title"><a href="${toHref(p.rel)}">${escHtml(p.title)}</a></div>`,
-      p.desc ? `<p class="work-card-desc">${escHtml(p.desc)}</p>` : "",
       "",
       "</div>",
       "",
@@ -627,10 +626,10 @@ for (const sf of subFolderMap.values()) {
 }
 
 const WORK_ORDER = [
-  "Where Is My Cup",
+  "Bayesian Object Search",
   "Autonomous Drive",
   "Autonomous Flight",
-  "Zero-Shot Arm",
+  "Zero-Shot Manipulation",
   "Zero Shot Arm",
   "Manipulation",
   "Sim2Real",
