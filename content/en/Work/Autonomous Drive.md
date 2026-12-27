@@ -130,6 +130,19 @@ We assumed detection probability 0.8 when an object is actually there and false-
 
 Even a strong similarity score drifts downward if we haven't seen the object lately. Wasted trips to old spots drop right away.
 
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-kalman-static-en.png|Stationary 2D Kalman covariance convergence and binary Bayes log-odds update diagram]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-kalman-static-en-dark.png|Stationary 2D Kalman covariance convergence and binary Bayes log-odds update diagram]]
+
+</div>
+</div>
+
 <div class="bayes-lab" data-l="0" data-n="0" data-hist="0.50"><div class="bayes-lab-head"><span class="bayes-lab-title">Interactive Log-Odds Update</span></div><div class="bayes-lab-readout"><div class="bayes-lab-stat"><span>log-odds l<sub>t</sub></span><strong data-out="l">0.00</strong></div><div class="bayes-lab-stat"><span>probability p<sub>t</sub></span><strong data-out="p">0.500</strong></div><div class="bayes-lab-stat"><span>updates</span><strong data-out="n">0</strong></div></div><div class="bayes-lab-bar" aria-hidden="true"><div class="bayes-lab-fill" style="width:50%"></div></div><div class="bayes-lab-actions"><button type="button" data-bayes="obs">Observe +2.08</button><button type="button" data-bayes="miss">Missed −1.50</button><button type="button" class="is-reset" data-bayes="reset">Reset</button></div><div class="bayes-lab-trail" data-out="h">0.50</div></div>
 
 ![[ad-fig3-memory.jpg|Depth camera detections on the left and November 28 memory map with aisle mover path on the right]]
@@ -164,6 +177,19 @@ Once map $m$ is ready, AMCL takes over online localization with a particle filte
 Odometry $u_t$ scatters particles via $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$, scan-to-map likelihood with the current LiDAR scan $z_t$ weights them as $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$, and low-variance resampling draws the next generation at $1/J$ intervals.
 
 If the robot ever loses track of where it is entirely, our MCL global relocalization scatters particles uniformly across the full map and recovers pose in about 9 seconds.
+
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-amcl-static-en.png|AMCL particle weight update from 240-beam scan and low-variance 1/J resampling diagram]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-amcl-static-en-dark.png|AMCL particle weight update from 240-beam scan and low-variance 1/J resampling diagram]]
+
+</div>
+</div>
 
 ### 39 Bugs the Real Robot Threw at Us
 

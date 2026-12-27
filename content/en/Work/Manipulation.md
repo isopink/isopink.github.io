@@ -150,6 +150,19 @@ One more quirk popped up between variants: `seeed_faas` targets the DM model whe
 
 To keep manual control and Dream-1 runs under one roof, I wrote `station.py`, a single-process browser dashboard polling CAN, cameras, and Dream-1 at 50 Hz. It caps joint speed at 0.5 rad/s and gripper speed at 1.0 rad/s, auto-holds on torque or 0.25 rad error limits, bounds Dream-1 motion to ±0.6 rad around the start pose, and listens for Space-key emergency stop.
 
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[arm-fig-dream1-static-en.png|Static diagram of Dream-1 API control loop from 320x176 dual camera input and 48x7 trajectory chunk output to 50 Hz station.py safety limits]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[arm-fig-dream1-static-en-dark.png|Static diagram of Dream-1 API control loop from 320x176 dual camera input and 48x7 trajectory chunk output to 50 Hz station.py safety limits]]
+
+</div>
+</div>
+
 Execution stays locked until joint directions, torque, and the overhead camera are confirmed, while URDF forward kinematics plots live side and top views. When an inverse-kinematics `SVD did not converge` error struck mid-run, the dashboard caught it and held the arm safely in place.
 
 ![[ralph-rebot-desk.jpg|Control laptop and reBot B601-RS workspace]]

@@ -148,6 +148,19 @@ ID 1부터 5까지 동시에 움직이는 시험에서는 3초 이동, 1초 유�
 
 수동 조작과 Dream-1 실행을 한 화면에서 잡으려고 브라우저 대시보드 `station.py`를 짰다. 단일 프로세스가 50 Hz로 CAN 버스와 카메라, Dream-1을 함께 돌린다. 관절 속도 0.5 rad/s와 그리퍼 1.0 rad/s 제한, 토크나 위치 오차 0.25 rad 초과 시 자세 유지, 시작 자세 기준 ±0.6 rad 이동 제한, 그리고 Space 키 비상 정지를 넣었다.
 
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[arm-fig-dream1-static.png|320x176 양안 카메라 입력에서 Dream-1 역기구학 48x7 청크 출력, station.py 50 Hz 안전 제어 루프까지 이어지는 정적 도식]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[arm-fig-dream1-static-dark.png|320x176 양안 카메라 입력에서 Dream-1 역기구학 48x7 청크 출력, station.py 50 Hz 안전 제어 루프까지 이어지는 정적 도식]]
+
+</div>
+</div>
+
 관절 방향 확인, 토크 인가, 위쪽 카메라 연결이 끝나기 전엔 실행 버튼이 안 눌리게 잠갔고 URDF 정기구학으로 옆면과 윗면 자세를 실시간으로 띄웠다. 실행 중 역기구학에서 `SVD did not converge` 오류가 한 번 떴을 때도 대시보드가 바로 자세 유지로 잡아 줘서 팔을 지켰다.
 
 ![[ralph-rebot-desk.jpg|reBot B601-RS 제어 노트북과 작업 환경]]

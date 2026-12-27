@@ -128,6 +128,19 @@ $$l_t = l_{t-1} + \ln \frac{P(z_t \mid m)}{P(z_t \mid \neg m)}, \qquad p_t = \fr
 
 의미 유사도가 아무리 높아도 최근에 안 보인 자리는 자연스럽게 뒤로 밀린다. 이미 치워진 옛날 자리를 먼저 찾아가는 헛수고가 확 줄어든다.
 
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-kalman-static.png|정지 상태 2차원 칼만 필터 공분산 수렴과 베이즈 로그 오즈 존재 확률 갱신 도식]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-kalman-static-dark.png|정지 상태 2차원 칼만 필터 공분산 수렴과 베이즈 로그 오즈 존재 확률 갱신 도식]]
+
+</div>
+</div>
+
 <div class="bayes-lab" data-l="0" data-n="0" data-hist="0.50"><div class="bayes-lab-head"><span class="bayes-lab-title">존재 확률 로그 오즈 실험</span></div><div class="bayes-lab-readout"><div class="bayes-lab-stat"><span>로그 오즈 l<sub>t</sub></span><strong data-out="l">0.00</strong></div><div class="bayes-lab-stat"><span>존재 확률 p<sub>t</sub></span><strong data-out="p">0.500</strong></div><div class="bayes-lab-stat"><span>갱신 횟수</span><strong data-out="n">0</strong></div></div><div class="bayes-lab-bar" aria-hidden="true"><div class="bayes-lab-fill" style="width:50%"></div></div><div class="bayes-lab-actions"><button type="button" data-bayes="obs">관측 +2.08</button><button type="button" data-bayes="miss">시야 안 미관측 −1.50</button><button type="button" class="is-reset" data-bayes="reset">초기화</button></div><div class="bayes-lab-trail" data-out="h">0.50</div></div>
 
 ![[ad-fig3-memory.jpg|왼쪽 깊이 카메라 검출 화면 오른쪽 11월 28일 주행 기억 지도와 통로 이동기 경로]]
@@ -162,6 +175,19 @@ $$x^* = \arg\min_{x} \sum_{(i,j) \in \mathcal{C}} e_{ij}(x_i, x_j)^{\top} \Omega
 오도메트리 입력 $u_t$로 각 파티클을 $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$처럼 흩뿌린 뒤, 현재 LiDAR 스캔 $z_t$가 원본 지도와 얼마나 잘 맞는지로 가중치 $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$를 매기고 저분산 $1/J$ 간격으로 리샘플링한다.
 
 혹시 주행 중 완전히 길을 잃어도 지도 전체에 파티클을 고르게 다시 뿌려 위치를 찾는 MCL 기반 재위치 기능을 붙여 뒀다. 한 번 복구하는 데 약 9초가 걸린다.
+
+<div class="theme-figure">
+<div class="theme-figure-light">
+
+![[ad-fig-amcl-static.png|Cartographer 원본 지도 위 240빔 스캔 AMCL 파티클 가중치 갱신과 저분산 1/J 재표본화 도식]]
+
+</div>
+<div class="theme-figure-dark">
+
+![[ad-fig-amcl-static-dark.png|Cartographer 원본 지도 위 240빔 스캔 AMCL 파티클 가중치 갱신과 저분산 1/J 재표본화 도식]]
+
+</div>
+</div>
 
 ### 실기에서 쏟아진 39건의 문제
 
