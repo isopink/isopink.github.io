@@ -6,7 +6,13 @@
 param([switch]$DryRun)
 $ErrorActionPreference = 'Continue'
 
-$vault    = 'C:\Users\W11\Desktop\S.Lee'
+$vault = $env:VAULT_PATH
+if (-not $vault) {
+    $gdriveKo = "G:\$([char]0xB0B4) $([char]0xB4DC)$([char]0xB77C)$([char]0xC774)$([char]0xBE0C)\S.lee"
+    $candidates = @('C:\Users\W11\Desktop\S.Lee', $gdriveKo, 'G:\My Drive\S.lee', (Join-Path $HOME 'Desktop\S.Lee'))
+    $vault = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+}
+if (-not $vault) { Write-Host 'ERROR: vault folder not found. Set VAULT_PATH.'; exit 1 }
 $repo     = $PSScriptRoot
 $sections = @('Who', 'Work', 'Writing')
 
