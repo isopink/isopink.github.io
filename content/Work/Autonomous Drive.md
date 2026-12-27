@@ -82,33 +82,7 @@ $$\text{score}_k = \frac{q \cdot f_k}{\|q\|\|f_k\|} \cdot p_k$$
 
 실제 로봇에서 물체 검출부터 특징 추출까지 걸린 시간은 평균 130 ms, 길어도 158 ms였다.
 
-<div class="theme-figure">
-<div class="theme-figure-light">
-
-![[ad-fig-nanoowl-v2.png|ViT 기반 NanoOWL 패치와 텍스트 질의 유사도 행렬, 혼동 물체 상자 제외, 512차원 특징 저장 구조 도식]]
-
-</div>
-<div class="theme-figure-dark">
-
-![[ad-fig-nanoowl-v2-dark.png|ViT 기반 NanoOWL 패치와 텍스트 질의 유사도 행렬, 혼동 물체 상자 제외, 512차원 특징 저장 구조 도식]]
-
-</div>
-</div>
-
 카메라 화면에 바운딩 박스가 떴다고 로봇이 거기로 갈 수 있는 건 아니다. 픽셀 좌표 $u, v$와 깊이 값 $Z$를 세 번의 좌표 변환을 거쳐 지도 위 한 점으로 옮겨야 한다.
-
-<div class="theme-figure">
-<div class="theme-figure-light">
-
-![[ad-fig-coord.png|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 도식]]
-
-</div>
-<div class="theme-figure-dark">
-
-![[ad-fig-coord-dark.png|검출 픽셀 좌표 u, v, 깊이 Z가 내부 행렬 역변환, 장착 위치 B, 로봇 자세 A를 거쳐 지도 좌표로 변환되는 도식]]
-
-</div>
-</div>
 
 먼저 카메라 내부 행렬 $K$의 역행렬로 카메라 기준 3차원 좌표를 복원한다. 이어서 로봇 몸체에 카메라가 달린 장착 변환 $B$를 곱해 로봇 좌표로 바꾼 뒤, 마지막으로 AMCL이 추정한 현재 로봇 자세 $A$를 얹어야 비로소 전역 지도 좌표가 나온다.
 
@@ -128,19 +102,6 @@ $$l_t = l_{t-1} + \ln \frac{P(z_t \mid m)}{P(z_t \mid \neg m)}, \qquad p_t = \fr
 
 의미 유사도가 아무리 높아도 최근에 안 보인 자리는 자연스럽게 뒤로 밀린다. 이미 치워진 옛날 자리를 먼저 찾아가는 헛수고가 확 줄어든다.
 
-<div class="theme-figure">
-<div class="theme-figure-light">
-
-![[ad-fig-kalman-static.png|정지 상태 2차원 칼만 필터 공분산 수렴과 베이즈 로그 오즈 존재 확률 갱신 도식]]
-
-</div>
-<div class="theme-figure-dark">
-
-![[ad-fig-kalman-static-dark.png|정지 상태 2차원 칼만 필터 공분산 수렴과 베이즈 로그 오즈 존재 확률 갱신 도식]]
-
-</div>
-</div>
-
 <div class="bayes-lab" data-l="0" data-n="0" data-hist="0.50"><div class="bayes-lab-head"><span class="bayes-lab-title">존재 확률 로그 오즈 실험</span></div><div class="bayes-lab-readout"><div class="bayes-lab-stat"><span>로그 오즈 l<sub>t</sub></span><strong data-out="l">0.00</strong></div><div class="bayes-lab-stat"><span>존재 확률 p<sub>t</sub></span><strong data-out="p">0.500</strong></div><div class="bayes-lab-stat"><span>갱신 횟수</span><strong data-out="n">0</strong></div></div><div class="bayes-lab-bar" aria-hidden="true"><div class="bayes-lab-fill" style="width:50%"></div></div><div class="bayes-lab-actions"><button type="button" data-bayes="obs">관측 +2.08</button><button type="button" data-bayes="miss">시야 안 미관측 −1.50</button><button type="button" class="is-reset" data-bayes="reset">초기화</button></div><div class="bayes-lab-trail" data-out="h">0.50</div></div>
 
 ![[ad-fig3-memory.jpg|왼쪽 깊이 카메라 검출 화면 오른쪽 11월 28일 주행 기억 지도와 통로 이동기 경로]]
@@ -157,37 +118,11 @@ $$x^* = \arg\min_{x} \sum_{(i,j) \in \mathcal{C}} e_{ij}(x_i, x_j)^{\top} \Omega
 
 여기서 $x_i$와 $x_j$는 궤적 노드의 자세, $\mathcal{C}$는 제약 쌍 집합, $e_{ij}$는 정합 오차, $\Omega_{ij}$는 정보 행렬이다.
 
-<div class="theme-figure">
-<div class="theme-figure-light">
-
-![[ad-fig-graphslam-v2.png|Cartographer 2D 포즈 그래프의 보정 전 누적 오차 8.8 m 궤적과 루프 폐합 0.14 m 최적화 경로 비교 도식]]
-
-</div>
-<div class="theme-figure-dark">
-
-![[ad-fig-graphslam-v2-dark.png|Cartographer 2D 포즈 그래프의 보정 전 누적 오차 8.8 m 궤적과 루프 폐합 0.14 m 최적화 경로 비교 도식]]
-
-</div>
-</div>
-
 지도 $m$이 준비되면 주행 중 자기 위치는 파티클 필터 기반 AMCL이 맡는다. 로봇 자세 $x_t$의 사후 분포를 $J$개 가중 파티클 $\{x_t^{[i]}, w_t^{[i]}\}_{i=1}^{J}$로 근사한다.
 
 오도메트리 입력 $u_t$로 각 파티클을 $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$처럼 흩뿌린 뒤, 현재 LiDAR 스캔 $z_t$가 원본 지도와 얼마나 잘 맞는지로 가중치 $w_t^{[i]} \propto p(z_t \mid x_t^{[i]}, m)$를 매기고 저분산 $1/J$ 간격으로 리샘플링한다.
 
 혹시 주행 중 완전히 길을 잃어도 지도 전체에 파티클을 고르게 다시 뿌려 위치를 찾는 MCL 기반 재위치 기능을 붙여 뒀다. 한 번 복구하는 데 약 9초가 걸린다.
-
-<div class="theme-figure">
-<div class="theme-figure-light">
-
-![[ad-fig-amcl-static.png|Cartographer 원본 지도 위 240빔 스캔 AMCL 파티클 가중치 갱신과 저분산 1/J 재표본화 도식]]
-
-</div>
-<div class="theme-figure-dark">
-
-![[ad-fig-amcl-static-dark.png|Cartographer 원본 지도 위 240빔 스캔 AMCL 파티클 가중치 갱신과 저분산 1/J 재표본화 도식]]
-
-</div>
-</div>
 
 ### 실기에서 쏟아진 39건의 문제
 
